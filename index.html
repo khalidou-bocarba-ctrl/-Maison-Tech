@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Luxe | Premium Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f8f7f3;color:#171717}
+header{background:#111;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:3px}
+.cart{font-size:13px}
+.hero{text-align:center;padding:85px 20px;background:#171717;color:white}
+.hero p{color:#c5b995;letter-spacing:4px;font-size:11px}
+.hero h1{font-family:Georgia,serif;font-size:43px;font-weight:normal;margin:20px 0}
+.hero button{background:#c5b995;color:#111;border:0;padding:15px 27px;margin-top:20px;cursor:pointer}
+section{padding:55px 6%}
+h2{text-align:center;font-family:Georgia,serif;font-weight:normal;font-size:29px;margin-bottom:35px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+.product{text-align:center;background:white;padding-bottom:22px}
+.product .photo{height:220px;display:flex;align-items:center;justify-content:center;font-size:60px;background:#e8e5de}
+.product h3{font-family:Georgia,serif;margin:18px 0 8px}
+.product p{color:#777;font-size:13px}
+.product button{margin-top:15px;padding:11px 20px;background:#171717;color:white;border:0;cursor:pointer}
+footer{background:#111;color:#aaa;text-align:center;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MAISON LUXE</div>
+<div class="cart">BAG (<span id="count">0</span>)</div>
+</header>
+
+<div class="hero">
+<p>THE ART OF ELEGANCE</p>
+<h1>Luxury, Redefined.</h1>
+<p>Discover timeless essentials.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+</div>
+
+<section id="shop">
+<h2>Our Collection</h2>
+<div class="products">
+<div class="product">
+<div class="photo">⌚</div>
+<h3>Classic Timepiece</h3>
+<p>$49.00</p>
+<button onclick="add()">ADD TO BAG</button>
+</div>
+<div class="product">
+<div class="photo">👜</div>
+<h3>Signature Bag</h3>
+<p>$59.00</p>
+<button onclick="add()">ADD TO BAG</button>
+</div>
+<div class="product">
+<div class="photo">🕶️</div>
+<h3>Essential Shades</h3>
+<p>$29.00</p>
+<button onclick="add()">ADD TO BAG</button>
+</div>
+</div>
+</section>
+
+<footer>
+MAISON LUXE · DEMO STORE<br><br>
+Elegance in every detail.
+</footer>
+
+<script>
+let count=0;
+function add(){
+count++;
+document.getElementById('count').textContent=count;
+}
+</script>
+</body>
+</html>
