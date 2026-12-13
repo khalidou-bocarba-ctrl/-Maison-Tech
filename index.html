@@ -3,33 +3,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maison Luxe | Premium Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAISON LUXE | Premium Collection</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f8f7f3;color:#171717}
 header{background:#111;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:Georgia,serif;font-size:23px;letter-spacing:3px}
-.cart{font-size:13px}
-.hero{text-align:center;padding:85px 20px;background:#171717;color:white}
+.cartbtn{background:none;border:1px solid #c5b995;color:white;padding:10px 15px;cursor:pointer}
+.hero{text-align:center;padding:90px 20px;background:#171717;color:white}
 .hero p{color:#c5b995;letter-spacing:4px;font-size:11px}
-.hero h1{font-family:Georgia,serif;font-size:43px;font-weight:normal;margin:20px 0}
-.hero button{background:#c5b995;color:#111;border:0;padding:15px 27px;margin-top:20px;cursor:pointer}
+.hero h1{font-family:Georgia,serif;font-size:45px;font-weight:normal;margin:25px 0}
+.hero button{background:#c5b995;border:0;padding:16px 28px;margin-top:25px;cursor:pointer}
 section{padding:55px 6%}
-h2{text-align:center;font-family:Georgia,serif;font-weight:normal;font-size:29px;margin-bottom:35px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
-.product{text-align:center;background:white;padding-bottom:22px}
-.product .photo{height:220px;display:flex;align-items:center;justify-content:center;font-size:60px;background:#e8e5de}
-.product h3{font-family:Georgia,serif;margin:18px 0 8px}
-.product p{color:#777;font-size:13px}
-.product button{margin-top:15px;padding:11px 20px;background:#171717;color:white;border:0;cursor:pointer}
+h2{text-align:center;font-family:Georgia,serif;font-weight:normal;font-size:30px;margin-bottom:35px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
+.product{background:white;text-align:center;padding-bottom:22px}
+.product img{width:100%;height:230px;object-fit:cover}
+.product h3{font-family:Georgia,serif;margin:18px 0 9px}
+.price{color:#987e48;font-weight:bold}
+.product button,.checkout{margin-top:15px;padding:12px 22px;background:#171717;color:white;border:0;cursor:pointer}
+.product button:hover,.checkout:hover{background:#987e48}
+#cartPanel{display:none;background:white;margin:20px 6%;padding:25px;border:1px solid #ddd}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.cartrow button{padding:4px 9px;margin-left:5px}
+.total{font-weight:bold;text-align:right;margin-top:20px}
+.close{float:right;background:none;border:0;font-size:18px}
 footer{background:#111;color:#aaa;text-align:center;padding:30px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">MAISON LUXE</div>
-<div class="cart">BAG (<span id="count">0</span>)</div>
+<button class="cartbtn" onclick="toggleCart()">
+BAG (<span id="count">0</span>)
+</button>
 </header>
 
 <div class="hero">
@@ -42,37 +50,94 @@ footer{background:#111;color:#aaa;text-align:center;padding:30px;font-size:12px}
 <section id="shop">
 <h2>Our Collection</h2>
 <div class="products">
+
 <div class="product">
-<div class="photo">⌚</div>
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Classic watch">
 <h3>Classic Timepiece</h3>
-<p>$49.00</p>
-<button onclick="add()">ADD TO BAG</button>
+<p class="price">$49.00</p>
+<button onclick="add(1)">ADD TO BAG</button>
 </div>
+
 <div class="product">
-<div class="photo">👜</div>
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600" alt="Luxury handbag">
 <h3>Signature Bag</h3>
-<p>$59.00</p>
-<button onclick="add()">ADD TO BAG</button>
+<p class="price">$59.00</p>
+<button onclick="add(2)">ADD TO BAG</button>
 </div>
+
 <div class="product">
-<div class="photo">🕶️</div>
+<img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600" alt="Sunglasses">
 <h3>Essential Shades</h3>
-<p>$29.00</p>
-<button onclick="add()">ADD TO BAG</button>
+<p class="price">$29.00</p>
+<button onclick="add(3)">ADD TO BAG</button>
 </div>
+
 </div>
 </section>
 
+<div id="cartPanel">
+<button class="close" onclick="toggleCart()">CLOSE ✕</button>
+<h2>Your Shopping Bag</h2>
+<div id="items"></div>
+<div class="total" id="total">Total: $0.00</div>
+<p style="text-align:right;font-size:12px;color:#777;margin-top:8px">
+Demo cart – no real orders or payments.
+</p>
+</div>
+
 <footer>
-MAISON LUXE · DEMO STORE<br><br>
-Elegance in every detail.
+MAISON LUXE<br><br>
+ELEGANCE IN EVERY DETAIL.
 </footer>
 
 <script>
-let count=0;
-function add(){
-count++;
-document.getElementById('count').textContent=count;
+const products=[
+{id:1,name:"Classic Timepiece",price:49},
+{id:2,name:"Signature Bag",price:59},
+{id:3,name:"Essential Shades",price:29}
+];
+let cart={};
+
+function add(id){
+cart[id]=(cart[id]||0)+1;
+render();
+document.getElementById("cartPanel").style.display="block";
+}
+
+function change(id,amount){
+cart[id]+=amount;
+if(cart[id]<=0) delete cart[id];
+render();
+}
+
+function render(){
+let count=Object.values(cart).reduce((a,b)=>a+b,0);
+document.getElementById("count").textContent=count;
+let html="";
+let total=0;
+
+products.forEach(p=>{
+if(cart[p.id]){
+let subtotal=p.price*cart[p.id];
+total+=subtotal;
+html+=`<div class="cartrow">
+<span>${p.name}<br>$${p.price.toFixed(2)} × ${cart[p.id]}</span>
+<span>
+<button onclick="change(${p.id},-1)">−</button>
+<button onclick="change(${p.id},1)">+</button>
+</span></div>`;
+}
+});
+
+document.getElementById("items").innerHTML=
+html||"<p>Your bag is empty.</p>";
+document.getElementById("total").textContent=
+"Total: $"+total.toFixed(2);
+}
+
+function toggleCart(){
+let panel=document.getElementById("cartPanel");
+panel.style.display=panel.style.display==="block"?"none":"block";
 }
 </script>
 </body>
