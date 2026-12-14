@@ -1,4 +1,6 @@
-
 name = "luxury-store"
 main = "worker.js"
 compatibility_date = "2026-12-14"
+
+[vars]
+ENVIRONMENT = "production"
