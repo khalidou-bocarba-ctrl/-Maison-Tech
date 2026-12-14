@@ -1,365 +1,905 @@
 
+
 <!DOCTYPE html>
+
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAISON LUXE | Technologie & Élégance</title>
-  <meta name="description" content="Découvrez la sélection d'accessoires technologiques MAISON LUXE.">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f7f5f0;
-      color: #171717;
-    }
+<meta charset="UTF-8">
 
-    header {
-      background: #111;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    .logo {
-      font-size: 25px;
-      letter-spacing: 4px;
-      color: #d6b56d;
-      font-weight: bold;
-    }
+<meta name="theme-color" content="#080808">
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
+<title>MAISON LUXE | Boutique technologique</title>
 
-    .hero {
-      min-height: 420px;
-      background: linear-gradient(120deg, #171717, #35302a);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 55px 20px;
-    }
+<style>
 
-    .hero h1 {
-      font-size: clamp(35px, 6vw, 58px);
-      letter-spacing: 3px;
-      margin-bottom: 18px;
-    }
+:root{--bg:#090909;--panel:#141414;--gold:#c6a15b;--white:#f5f1e8;--muted:#aaa;--line:#303030}
 
-    .hero p {
-      color: #ddd;
-      font-size: 17px;
-      margin-bottom: 28px;
-    }
+*{box-sizing:border-box}
 
-    .gold-button {
-      background: #d6b56d;
-      color: #111;
-      padding: 14px 27px;
-      border: none;
-      text-decoration: none;
-      font-weight: bold;
-      cursor: pointer;
-      display: inline-block;
-    }
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 
-    .section {
-      padding: 65px 7%;
-    }
+button,input,select,textarea{font:inherit}
 
-    .section h2 {
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+button{cursor:pointer}
 
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 38px;
-    }
+header{position:sticky;top:0;z-index:10;background:#090909f5;border-bottom:1px solid var(--line)}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 25px;
-    }
+.nav{max-width:1200px;margin:auto;padding:15px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 
-    .product {
-      background: white;
-      padding: 15px;
-      border: 1px solid #e8e3d9;
-      transition: transform .2s;
-    }
+.logo{font-family:Georgia,serif;color:var(--gold);font-size:22px;letter-spacing:4px;font-weight:bold}
 
-    .product:hover {
-      transform: translateY(-5px);
-    }
+nav{display:flex;gap:8px;flex-wrap:wrap}
 
-    .product-image {
-      height: 210px;
-      background: #efede8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
+nav button{background:none;border:0;color:white;padding:8px;font-size:13px}
 
-    .product-image svg {
-      width: 80%;
-      height: 80%;
-    }
+nav button:hover{color:var(--gold)}
 
-    .product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+.container{max-width:1200px;margin:auto;padding:35px 4%}
 
-    .product h3 {
-      font-size: 17px;
-      margin-bottom: 9px;
-    }
+.hero{padding:90px 8%;min-height:420px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 50%,#4b3a21,#17130d 35%,#090909 75%)}
 
-    .price {
-      color: #a17a31;
-      font-size: 19px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
+.hero-content{max-width:620px}
 
-    .add-button {
-      width: 100%;
-      padding: 12px;
-      background: #171717;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
 
-    .add-button:hover {
-      background: #a17a31;
-    }
+h1,h2,h3{font-family:Georgia,serif}
 
-    .about {
-      background: #eae6dc;
-      text-align: center;
-      padding: 55px 8%;
-    }
+h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:20px 0}
 
-    .about p {
-      max-width: 650px;
-      margin: 15px auto 0;
-      line-height: 1.7;
-      color: #555;
-    }
+h2{font-size:32px}
 
-    .cart {
-      background: white;
-      padding: 25px;
-      margin-top: 35px;
-      border: 1px solid #e8e3d9;
-    }
+p{line-height:1.6}
 
-    .cart h3 {
-      margin-bottom: 15px;
-    }
+.muted{color:var(--muted)}
 
-    .cart p {
-      margin: 8px 0;
-    }
+.btn{background:var(--gold);color:#111;border:1px solid var(--gold);padding:11px 17px;font-weight:bold;border-radius:2px}
 
-    footer {
-      background: #111;
-      color: #aaa;
-      padding: 28px 7%;
-      text-align: center;
-      font-size: 13px;
-    }
+.btn:hover{background:transparent;color:var(--gold)}
 
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
+.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 14px}
 
-      nav a {
-        margin: 0 8px;
-      }
+.btn-danger{background:#612626;color:white;border:0;padding:9px}
 
-      .section {
-        padding: 45px 5%;
-      }
-    }
-  </style>
+.btn-small{padding:8px 11px;font-size:12px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+
+.product-img{width:100%;height:205px;object-fit:cover;background:#222;display:block}
+
+.placeholder{height:205px;display:grid;place-items:center;background:radial-gradient(circle,#493b26,#15120e 70%);color:var(--gold);font:50px Georgia}
+
+.card-body{padding:16px}
+
+.card h3{margin:5px 0}
+
+.price{color:var(--gold);font-weight:bold;font-size:18px}
+
+.tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:2px}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.actions button{font-size:12px}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+
+.toolbar>*{flex:1;min-width:140px}
+
+input,select,textarea{background:#202020;color:white;border:1px solid #444;padding:12px;width:100%;border-radius:2px}
+
+textarea{min-height:100px}
+
+label{display:block;margin:12px 0 5px;color:#ddd;font-size:13px}
+
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:15px 0}
+
+.page{display:none;min-height:65vh}
+
+.page.active{display:block}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.stat{background:#1b1b1b;border:1px solid var(--line);padding:17px}
+
+.stat strong{display:block;color:var(--gold);font-size:25px;margin-top:8px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+
+th{color:var(--gold)}
+
+.table-wrap{overflow-x:auto}
+
+footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:13px}
+
+footer button{background:none;color:var(--gold);border:0;margin:8px}
+
+.notice{border-left:3px solid var(--gold);padding:12px;background:#1b1812;color:#ddd}
+
+.hidden{display:none!important}
+
+.badge{color:var(--gold);font-size:12px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+
+.qty{width:75px}
+
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:60px 6%}}
+
+@media(max-width:480px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.nav{align-items:flex-start}.logo{font-size:19px}nav button{padding:7px 5px}.container{padding:25px 4%}}
+
+</style>
+
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">MAISON LUXE</div>
-    <nav>
-      <a href="#accueil">Accueil</a>
-      <a href="#boutique">Boutique</a>
-      <a href="#apropos">À propos</a>
-      <a href="#panier">Panier (<span id="cart-count">0</span>)</a>
-    </nav>
-  </header>
+<header>
 
-  <section class="hero" id="accueil">
-    <h1>TECHNOLOGIE & ÉLÉGANCE</h1>
-    <p>Des accessoires modernes pour un quotidien plus intelligent.</p>
-    <a href="#boutique" class="gold-button">DÉCOUVRIR LA COLLECTION</a>
-  </section>
+<div class="nav">
 
-  <section class="section" id="boutique">
-    <h2>Notre Collection</h2>
-    <p class="subtitle">Une sélection d'accessoires technologiques.</p>
+<div class="logo">MAISON LUXE</div>
 
-    <div class="products">
+<nav>
 
-      <article class="product">
-        <div class="product-image">
-          <svg viewBox="0 0 200 150" aria-label="Illustration support ordinateur">
-            <path d="M45 115 L80 35 L125 35 L155 115 Z" fill="#777"/>
-            <path d="M35 118 H165 L150 130 H50 Z" fill="#333"/>
-            <rect x="75" y="42" width="50" height="5" fill="#d6b56d"/>
-          </svg>
-        </div>
-        <h3>Support ordinateur pliable</h3>
-        <p class="price">$39.99</p>
-        <button class="add-button" onclick="addToCart('Support ordinateur pliable',39.99)">Ajouter au panier</button>
-      </article>
+<button onclick="page('home')">Accueil</button>
 
-      <article class="product">
-        <div class="product-image">
-          <svg viewBox="0 0 200 150" aria-label="Illustration support téléphone">
-            <path d="M75 115 L105 55 L130 115 Z" fill="#555"/>
-            <rect x="91" y="25" width="40" height="75" rx="7" fill="#222"/>
-            <rect x="96" y="31" width="30" height="61" rx="3" fill="#aaa"/>
-            <circle cx="111" cy="96" r="2" fill="#d6b56d"/>
-          </svg>
-        </div>
-        <h3>Support téléphone métallique</h3>
-        <p class="price">$24.99</p>
-        <button class="add-button" onclick="addToCart('Support téléphone métallique',24.99)">Ajouter au panier</button>
-      </article>
+<button onclick="page('shop')">Boutique</button>
 
-      <article class="product">
-        <div class="product-image">
-          <svg viewBox="0 0 200 150" aria-label="Illustration organisateur de câbles">
-            <rect x="35" y="55" width="130" height="45" rx="12" fill="#333"/>
-            <path d="M55 55 V100 M85 55 V100 M115 55 V100 M145 55 V100" stroke="#d6b56d" stroke-width="5"/>
-            <path d="M55 55 C45 20 80 20 80 45" stroke="#777" stroke-width="5" fill="none"/>
-          </svg>
-        </div>
-        <h3>Organisateur de câbles</h3>
-        <p class="price">$14.99</p>
-        <button class="add-button" onclick="addToCart('Organisateur de câbles',14.99)">Ajouter au panier</button>
-      </article>
+<button onclick="page('favorites')">Favoris ♥</button>
 
-      <article class="product">
-        <div class="product-image">
-          <svg viewBox="0 0 200 150" aria-label="Illustration pochette technologique">
-            <rect x="35" y="35" width="130" height="85" rx="12" fill="#555"/>
-            <path d="M40 65 H160" stroke="#d6b56d" stroke-width="4"/>
-            <rect x="75" y="78" width="50" height="25" rx="5" fill="#333"/>
-            <path d="M90 35 V25 H110 V35" stroke="#333" stroke-width="5" fill="none"/>
-          </svg>
-        </div>
-        <h3>Pochette de rangement tech</h3>
-        <p class="price">$29.99</p>
-        <button class="add-button" onclick="addToCart('Pochette de rangement tech',29.99)">Ajouter au panier</button>
-      </article>
+<button onclick="page('cart')">Panier (<span id="cartCount">0</span>)</button>
 
-      <article class="product">
-        <div class="product-image">
-         <img
-  src="https://cf.cjdropshipping.com/eba5f6e8-9b22-4d3d-aa8e-9b7856b4b22f.png"
-  alt="Station de recharge magnétique 3-en-1"
-  style="width:100%;height:100%;object-fit:contain;"
->
+<button onclick="page('orders')">Commandes</button>
 
-        </div>
-        <h3>Station de recharge 3-en-1</h3>
-        <p class="price">$49.99</p>
-        <button class="add-button" onclick="addToCart('Station de recharge 3-en-1',49.99)">Ajouter au panier</button>
-      </article>
+<button onclick="page('contact')">Contact</button>
 
-    </div>
+<button onclick="page('admin')">Administration</button>
 
-    <div class="cart" id="panier">
-      <h3>Mon panier</h3>
-      <div id="cart-items">Votre panier est vide.</div>
-      <p><strong>Total : $<span id="cart-total">0.00</span></strong></p>
-      <p><small>Panier de démonstration : aucune commande ni aucun paiement réel n'est effectué.</small></p>
-    </div>
-  </section>
+</nav>
 
-  <section class="about" id="apropos">
-    <h2>À propos de MAISON LUXE</h2>
-    <p>
-      MAISON LUXE est une boutique de démonstration dédiée aux accessoires
-      technologiques modernes. Notre univers associe simplicité, élégance
-      et innovation pour présenter une sélection d'objets utiles au quotidien.
-    </p>
-  </section>
+</div>
 
-  <footer>
-    <p>© 2026 MAISON LUXE — Tous droits réservés.</p>
-    <p>Boutique de démonstration.</p>
-  </footer>
+</header>
 
-  <script>
-    let cart = [];
+<main>
 
-    function addToCart(name, price) {
-      cart.push({ name, price });
-      updateCart();
-    }
+<section id="home" class="page active">
 
-    function updateCart() {
-      const items = document.getElementById("cart-items");
-      const total = document.getElementById("cart-total");
-      const count = document.getElementById("cart-count");
+<div class="hero">
 
-      count.textContent = cart.length;
+<div class="hero-content">
 
-      if (cart.length === 0) {
-        items.textContent = "Votre panier est vide.";
-      } else {
-        items.innerHTML = cart.map((item, index) =>
-          `<p>${item.name} — $${item.price.toFixed(2)}
-          <button onclick="removeFromCart(${index})">Retirer</button></p>`
-        ).join("");
-      }
+<div class="eyebrow">TECHNOLOGY · ELEGANCE · INNOVATION</div>
 
-      const sum = cart.reduce((acc, item) => acc + item.price, 0);
-      total.textContent = sum.toFixed(2);
-    }
+<h1>La technologie avec distinction.</h1>
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCart();
-    }
-  </script>
+<p>Découvrez une sélection d'accessoires technologiques modernes, élégants et fonctionnels.</p>
+
+<button class="btn" onclick="page('shop')">DÉCOUVRIR LA COLLECTION</button>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>Nos produits sélectionnés</h2>
+
+<p class="muted">Une sélection de notre boutique.</p>
+
+<div id="featured" class="grid"></div>
+
+</div>
+
+</section>
+
+<section id="shop" class="page">
+
+<div class="container">
+
+<h2>Notre boutique</h2>
+
+<p class="muted">Explorez notre collection.</p>
+
+<div class="toolbar">
+
+<input id="search" placeholder="Rechercher un produit..." oninput="renderShop()">
+
+<select id="category" onchange="renderShop()">
+
+<option value="">Toutes les catégories</option>
+
+<option>Chargeurs</option><option>Audio</option><option>Accessoires</option><option>Montres</option>
+
+</select>
+
+<select id="sorting" onchange="renderShop()">
+
+<option value="">Ordre par défaut</option>
+
+<option value="low">Prix croissant</option>
+
+<option value="high">Prix décroissant</option>
+
+</select>
+
+</div>
+
+<div id="products" class="grid"></div>
+
+</div>
+
+</section>
+
+<section id="detail" class="page">
+
+<div class="container" id="detailContent"></div>
+
+</section>
+
+<section id="favorites" class="page">
+
+<div class="container"><h2>Mes favoris</h2><div id="favoriteList" class="grid"></div></div>
+
+</section>
+
+<section id="cart" class="page">
+
+<div class="container">
+
+<h2>Mon panier</h2>
+
+<div id="cartList"></div>
+
+<div class="panel">
+
+<h3>Total : <span class="price" id="cartTotal">0</span></h3>
+
+<button class="btn" onclick="page('checkout')">Continuer vers la commande</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="checkout" class="page">
+
+<div class="container">
+
+<h2>Commande de démonstration</h2>
+
+<div class="notice">Cette page ne réalise aucun paiement et ne transmet aucune commande réelle. Utilisez uniquement des informations fictives.</div>
+
+<div class="panel">
+
+<form onsubmit="placeOrder(event)">
+
+<label>Nom fictif</label><input id="customer" required>
+
+<label>Email fictif</label><input id="email" type="email" required>
+
+<label>Adresse fictive</label><textarea id="address" required></textarea>
+
+<label>Mode de paiement (simulation)</label>
+
+<select id="payment"><option>Simulation uniquement</option><option>Paiement à la livraison (simulation)</option></select>
+
+<br><br><button class="btn">Créer la commande fictive</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="orders" class="page">
+
+<div class="container">
+
+<h2>Historique des commandes</h2>
+
+<p class="muted">Historique local de démonstration.</p>
+
+<div id="orderList"></div>
+
+<hr>
+
+<h3>Suivre une référence fictive</h3>
+
+<div class="toolbar"><input id="trackRef" placeholder="Exemple : ML-123456"><button class="btn" onclick="trackOrder()">Rechercher</button></div>
+
+<div id="trackingResult"></div>
+
+</div>
+
+</section>
+
+<section id="account" class="page">
+
+<div class="container">
+
+<h2>Espace client démo</h2>
+
+<div class="notice">Cet espace ne possède pas de véritable authentification. Ne saisis aucun mot de passe réel.</div>
+
+<div class="panel">
+
+<label>Nom de démonstration</label><input id="demoName" placeholder="Nom fictif">
+
+<button class="btn" onclick="saveDemoName()">Enregistrer localement</button>
+
+<p id="welcome"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="page">
+
+<div class="container">
+
+<h2>Contact</h2>
+
+<p class="muted">Une question sur MAISON LUXE ?</p>
+
+<div class="panel">
+
+<form onsubmit="contactDemo(event)">
+
+<label>Nom</label><input required>
+
+<label>Email</label><input type="email" required>
+
+<label>Message</label><textarea required></textarea>
+
+<button class="btn">Envoyer (simulation)</button>
+
+</form>
+
+<p id="contactResult" class="badge"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq" class="page">
+
+<div class="container">
+
+<h2>Questions fréquentes</h2>
+
+<div class="panel"><h3>Comment commander ?</h3><p>Ajoutez les articles au panier puis utilisez le formulaire de démonstration.</p></div>
+
+<div class="panel"><h3>Les paiements sont-ils actifs ?</h3><p>Non. Cette version ne collecte aucun paiement.</p></div>
+
+<div class="panel"><h3>Les photos sont-elles réelles ?</h3><p>Les images sont des illustrations ou des URL ajoutées par l'administrateur. Vérifiez les droits et l'origine des photos avant utilisation.</p></div>
+
+<div class="panel"><h3>Les commandes sont-elles expédiées ?</h3><p>Non. Le suivi est fictif et local.</p></div>
+
+</div>
+
+</section>
+
+<section id="legal" class="page">
+
+<div class="container">
+
+<h2>Informations et confidentialité</h2>
+
+<div class="panel">
+
+<p>MAISON LUXE est ici une démonstration de boutique. Aucun paiement, compte sécurisé ou service de livraison réel n'est fourni.</p>
+
+<p>Les données de test sont conservées dans le stockage local du navigateur. Elles peuvent être effacées depuis les réglages du navigateur.</p>
+
+<p>Avant toute activité commerciale réelle, ajoutez des conditions de vente adaptées, une politique de confidentialité et des coordonnées vérifiées.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="admin" class="page">
+
+<div class="container">
+
+<h2>Administration MAISON LUXE</h2>
+
+<div class="notice">Espace de démonstration local. Il n'est pas protégé par un véritable système de connexion. Ne l'utilisez pas pour gérer des données ou commandes réelles.</div>
+
+<div id="adminLogin" class="panel">
+
+<h3>Accéder au tableau de bord démo</h3>
+
+<p class="muted">Appuie sur le bouton pour ouvrir la gestion locale. Il ne s'agit pas d'une authentification sécurisée.</p>
+
+<button class="btn" onclick="openAdmin()">Ouvrir l'administration démo</button>
+
+</div>
+
+<div id="adminPanel" class="hidden">
+
+<div class="stat-grid">
+
+<div class="stat">Produits<strong id="statProducts">0</strong></div>
+
+<div class="stat">Commandes fictives<strong id="statOrders">0</strong></div>
+
+<div class="stat">Articles en stock<strong id="statStock">0</strong></div>
+
+<div class="stat">Total simulé<strong id="statRevenue">0</strong></div>
+
+</div>
+
+<div class="panel">
+
+<h3 id="formTitle">Ajouter un produit</h3>
+
+<form onsubmit="saveProduct(event)">
+
+<input type="hidden" id="editId">
+
+<div class="two">
+
+<div><label>Nom du produit</label><input id="pName" required></div>
+
+<div><label>Catégorie</label><select id="pCategory"><option>Chargeurs</option><option>Audio</option><option>Accessoires</option><option>Montres</option></select></div>
+
+<div><label>Prix (USD)</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+
+<div><label>Stock</label><input id="pStock" type="number" min="0" step="1" required></div>
+
+</div>
+
+<label>Description</label><textarea id="pDescription"></textarea>
+
+<label>Adresse de la photo (URL HTTPS)</label><input id="pImage" type="url" placeholder="https://...">
+
+<br><br>
+
+<button class="btn" id="saveProductButton">Ajouter le produit</button>
+
+<button type="button" class="btn2" onclick="resetProductForm()">Effacer</button>
+
+</form>
+
+</div>
+
+<div class="panel">
+
+<h3>Gestion des produits</h3>
+
+<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="adminProducts"></tbody></table></div>
+
+</div>
+
+<div class="panel">
+
+<h3>Gestion des commandes fictives</h3>
+
+<div class="table-wrap"><table><thead><tr><th>Référence</th><th>Client fictif</th><th>Total</th><th>Statut</th><th>Action</th></tr></thead><tbody id="adminOrders"></tbody></table></div>
+
+</div>
+
+<div class="panel">
+
+<h3>Sauvegarde de démonstration</h3>
+
+<button class="btn2" onclick="exportData()">Exporter les données JSON</button>
+
+<button class="btn-danger" onclick="resetDemo()">Réinitialiser la démo</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="logo">MAISON LUXE</div>
+
+<p>La technologie avec distinction.</p>
+
+<button onclick="page('about')">À propos</button>
+
+<button onclick="page('faq')">FAQ</button>
+
+<button onclick="page('legal')">Confidentialité & informations</button>
+
+<p>© <span id="year"></span> MAISON LUXE — Démonstration.</p>
+
+</footer>
+
+<script>
+
+const KEY="maison_luxe_demo_v3";
+
+const initialProducts=[
+
+{id:1,name:"Station de recharge 3-en-1",category:"Chargeurs",price:49.99,stock:12,description:"Station de recharge pliable pour appareils compatibles. Vérifiez les caractéristiques du fabricant avant achat.",image:""},
+
+{id:2,name:"Écouteurs sans fil",category:"Audio",price:34.99,stock:18,description:"Écouteurs sans fil au design minimaliste.",image:""},
+
+{id:3,name:"Support téléphone",category:"Accessoires",price:19.99,stock:25,description:"Support pratique pour téléphone.",image:""},
+
+{id:4,name:"Montre connectée",category:"Montres",price:59.99,stock:8,description:"Montre connectée de style contemporain.",image:""},
+
+{id:5,name:"Chargeur compact",category:"Chargeurs",price:24.99,stock:20,description:"Chargeur compact pour appareils compatibles.",image:""},
+
+{id:6,name:"Casque audio",category:"Audio",price:69.99,stock:7,description:"Casque audio au style épuré.",image:""}
+
+];
+
+let data;
+
+try{data=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){data={};}
+
+let products=Array.isArray(data.products)?data.products:initialProducts;
+
+let cart=Array.isArray(data.cart)?data.cart:[];
+
+let favorites=Array.isArray(data.favorites)?data.favorites:[];
+
+let orders=Array.isArray(data.orders)?data.orders:[];
+
+function persist(){
+
+try{localStorage.setItem(KEY,JSON.stringify({products,cart,favorites,orders}));}
+
+catch(e){alert("Stockage local indisponible ou plein.");}
+
+}
+
+function money(n){return "$"+Number(n||0).toFixed(2);}
+
+function page(id){
+
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+
+const target=document.getElementById(id);
+
+if(target)target.classList.add("active");
+
+window.scrollTo(0,0);
+
+if(id==="shop")renderShop();
+
+if(id==="cart")renderCart();
+
+if(id==="favorites")renderFavorites();
+
+if(id==="orders")renderOrders();
+
+if(id==="admin")renderAdmin();
+
+}
+
+function safe(text){
+
+return String(text??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+}
+
+function imageHTML(p){
+
+if(p.image && /^https:\/\/[^ ]+/i.test(p.image)){
+
+return '<img class="product-img" loading="lazy" src="'+safe(p.image)+'" alt="'+safe(p.name)+'" onerror="this.outerHTML=\'<div class=placeholder>ML</div>\'">';
+
+}
+
+return '<div class="placeholder">ML</div>';
+
+}
+
+function productCard(p){
+
+return '<article class="card">'+imageHTML(p)+'<div class="card-body"><div class="tag">'+safe(p.category)+'</div><h3>'+safe(p.name)+'</h3><p class="muted">'+safe(p.description).slice(0,85)+'</p><div class="price">'+money(p.price)+'</div><div class="actions"><button class="btn btn-small" onclick="detail('+p.id+')">Voir</button><button class="btn2 btn-small" onclick="addCart('+p.id+')">Ajouter</button><button class="btn2 btn-small" onclick="toggleFavorite('+p.id+')">♥</button></div></div></article>';
+
+}
+
+function renderFeatured(){
+
+document.getElementById("featured").innerHTML=products.slice(0,3).map(productCard).join("");
+
+}
+
+function renderShop(){
+
+let list=[...products];
+
+const q=(document.getElementById("search")?.value||"").toLowerCase();
+
+const cat=document.getElementById("category")?.value||"";
+
+const sort=document.getElementById("sorting")?.value||"";
+
+list=list.filter(p=>(p.name+" "+p.description).toLowerCase().includes(q)&&(!cat||p.category===cat));
+
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+document.getElementById("products").innerHTML=list.length?list.map(productCard).join():"<p>Aucun produit trouvé.</p>";
+
+}
+
+function detail(id){
+
+const p=products.find(x=>x.id===id);if(!p)return;
+
+document.getElementById("detailContent").innerHTML=
+
+'<button class="btn2" onclick="page(\'shop\')">← Retour</button><div class="two" style="margin-top:25px"><div>'+imageHTML(p)+'</div><div><div class="tag">'+safe(p.category)+'</div><h2>'+safe(p.name)+'</h2><p>'+safe(p.description)+'</p><h2 class="price">'+money(p.price)+'</h2><p>Stock de démonstration : '+p.stock+'</p><button class="btn" onclick="addCart('+p.id+')">Ajouter au panier</button><button class="btn2" onclick="toggleFavorite('+p.id+')">Ajouter aux favoris</button></div></div>';
+
+page("detail");
+
+}
+
+function addCart(id){
+
+const p=products.find(x=>x.id===id);if(!p)return;
+
+const line=cart.find(x=>x.id===id);
+
+if(line)line.qty++;else cart.push({id,qty:1});
+
+persist();updateCount();alert("Produit ajouté au panier.");
+
+}
+
+function updateCount(){
+
+document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+
+}
+
+function renderCart(){
+
+let total=0;
+
+const html=cart.map(line=>{
+
+const p=products.find(x=>x.id===line.id);if(!p)return "";
+
+total+=p.price*line.qty;
+
+return '<div class="panel"><div class="two"><div><h3>'+safe(p.name)+'</h3><p class="price">'+money(p.price)+'</p></div><div><label>Quantité</label><input class="qty" type="number" min="1" value="'+line.qty+'" onchange="changeQty('+p.id+',this.value)"><button class="btn-danger" onclick="removeCart('+p.id+')">Supprimer</button></div></div></div>';
+
+}).join("");
+
+document.getElementById("cartList").innerHTML=html||"<p>Votre panier est vide.</p>";
+
+document.getElementById("cartTotal").textContent=money(total);
+
+}
+
+function changeQty(id,value){
+
+const line=cart.find(x=>x.id===id);if(!line)return;
+
+line.qty=Math.max(1,Math.min(99,parseInt(value)||1));persist();renderCart();updateCount();
+
+}
+
+function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();renderCart();updateCount();}
+
+function toggleFavorite(id){
+
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+
+persist();renderFavorites();alert("Favoris mis à jour.");
+
+}
+
+function renderFavorites(){
+
+const list=products.filter(p=>favorites.includes(p.id));
+
+document.getElementById("favoriteList").innerHTML=list.length?list.map(productCard).join():"<p>Aucun favori enregistré.</p>";
+
+}
+
+function placeOrder(e){
+
+e.preventDefault();if(!cart.length){alert("Le panier est vide.");return;}
+
+const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return p?{name:p.name,price:p.price,qty:x.qty}:null;}).filter(Boolean);
+
+const total=items.reduce((s,x)=>s+x.price*x.qty,0);
+
+const ref="ML-"+Math.floor(100000+Math.random()*900000);
+
+orders.unshift({ref,customer:document.getElementById("customer").value,email:document.getElementById("email").value,address:document.getElementById("address").value,items,total,status:"Commande de démonstration créée",date:new Date().toLocaleString("fr-FR")});
+
+cart=[];persist();updateCount();e.target.reset();alert("Commande fictive créée : "+ref);page("orders");
+
+}
+
+function renderOrders(){
+
+document.getElementById("orderList").innerHTML=orders.length?orders.map(o=>'<div class="panel"><h3>'+safe(o.ref)+'</h3><p>'+safe(o.date)+'</p><p>'+safe(o.status)+'</p><p class="price">'+money(o.total)+'</p></div>').join():"<p>Aucune commande fictive.</p>";
+
+}
+
+function trackOrder(){
+
+const ref=document.getElementById("trackRef").value.trim();
+
+const o=orders.find(x=>x.ref.toLowerCase()===ref.toLowerCase());
+
+document.getElementById("trackingResult").innerHTML=o?'<div class="panel"><h3>'+safe(o.ref)+'</h3><p>'+safe(o.status)+'</p><p>Suivi fictif uniquement : aucune expédition réelle.</p></div>':"<p>Référence introuvable.</p>";
+
+}
+
+function contactDemo(e){e.preventDefault();e.target.reset();document.getElementById("contactResult").textContent="Message de démonstration enregistré visuellement. Aucun email envoyé.";}
+
+function saveDemoName(){
+
+const name=document.getElementById("demoName").value;
+
+localStorage.setItem("maison_demo_name",name);
+
+document.getElementById("welcome").textContent="Bienvenue, "+name+" (profil local de démonstration).";
+
+}
+
+function openAdmin(){
+
+document.getElementById("adminLogin").classList.add("hidden");
+
+document.getElementById("adminPanel").classList.remove("hidden");
+
+renderAdmin();
+
+}
+
+function resetProductForm(){
+
+document.getElementById("editId").value="";
+
+document.getElementById("pName").value="";
+
+document.getElementById("pCategory").value="Chargeurs";
+
+document.getElementById("pPrice").value="";
+
+document.getElementById("pStock").value="";
+
+document.getElementById("pDescription").value="";
+
+document.getElementById("pImage").value="";
+
+document.getElementById("formTitle").textContent="Ajouter un produit";
+
+document.getElementById("saveProductButton").textContent="Ajouter le produit";
+
+}
+
+function saveProduct(e){
+
+e.preventDefault();
+
+const id=Number(document.getElementById("editId").value);
+
+const item={id:id||Date.now(),name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),stock:Number(document.getElementById("pStock").value),description:document.getElementById("pDescription").value.trim(),image:document.getElementById("pImage").value.trim()};
+
+if(!item.name||item.price<0||item.stock<0)return alert("Vérifie les champs.");
+
+if(id){products=products.map(p=>p.id===id?item:p);}
+
+else products.push(item);
+
+persist();resetProductForm();renderAdmin();renderFeatured();alert("Produit enregistré localement.");
+
+}
+
+function editProduct(id){
+
+const p=products.find(x=>x.id===id);if(!p)return;
+
+document.getElementById("editId").value=p.id;
+
+document.getElementById("pName").value=p.name;
+
+document.getElementById("pCategory").value=p.category;
+
+document.getElementById("pPrice").value=p.price;
+
+document.getElementById("pStock").value=p.stock;
+
+document.getElementById("pDescription").value=p.description;
+
+document.getElementById("pImage").value=p.image||"";
+
+document.getElementById("formTitle").textContent="Modifier le produit";
+
+document.getElementById("saveProductButton").textContent="Enregistrer les modifications";
+
+window.scrollTo(0,document.getElementById("adminPanel").offsetTop);
+
+}
+
+function deleteProduct(id){
+
+if(!confirm("Supprimer ce produit de la démo ?"))return;
+
+products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);
+
+persist();renderAdmin();renderFeatured();updateCount();
+
+}
+
+function changeStatus(ref){
+
+const o=orders.find(x=>x.ref===ref);if(!o)return;
+
+const statuses=["Commande de démonstration créée","Préparation simulée","Expédition simulée","Livraison simulée"];
+
+const i=statuses.indexOf(o.status);o.status=statuses[(i+1)%statuses.length];persist();renderAdmin();
+
+}
+
+function renderAdmin(){
+
+document.getElementById("statProducts").textContent=products.length;
+
+document.getElementById("statOrders").textContent=orders.length;
+
+document.getElementById("statStock").textContent=products.reduce((s,p)=>s+p.stock,0);
+
+document.getElementById("statRevenue").textContent=money(orders.reduce((s,o)=>s+o.total,0));
+
+document.getElementById("adminProducts").innerHTML=products.map(p=>'<tr><td>'+safe(p.name)+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><button class="btn2 btn-small" onclick="editProduct('+p.id+')">Modifier</button> <button class="btn-danger btn-small" onclick="deleteProduct('+p.id+')">Supprimer</button></td></tr>').join("");
+
+document.getElementById("adminOrders").innerHTML=orders.map(o=>'<tr><td>'+safe(o.ref)+'</td><td>'+safe(o.customer)+'</td><td>'+money(o.total)+'</td><td>'+safe(o.status)+'</td><td><button class="btn2 btn-small" onclick="changeStatus(\''+safe(o.ref)+'\')">Changer statut démo</button></td></tr>').join("")||"<tr><td colspan='5'>Aucune commande fictive</td></tr>";
+
+}
+
+function exportData(){
+
+const blob=new Blob([JSON.stringify({products,cart,favorites,orders},null,2)],{type:"application/json"});
+
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="maison-luxe-demo.json";a.click();URL.revokeObjectURL(a.href);
+
+}
+
+function resetDemo(){
+
+if(!confirm("Effacer les données de démonstration et revenir aux produits initiaux ?"))return;
+
+products=initialProducts.map(x=>({...x}));cart=[];favorites=[];orders=[];persist();resetProductForm();renderAdmin();renderFeatured();updateCount();alert("Démonstration réinitialisée.");
+
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+renderFeatured();renderShop();updateCount();
+
+</script>
 
 </body>
+
 </html>
