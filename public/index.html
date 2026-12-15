@@ -1682,7 +1682,12 @@ async function startCheckout() {
       }
     });
 
-    if (error) throw new Error("Checkout is temporarily unavailable. Please try again.");
+     if (error) {
+  let detail = "";
+  try { detail = JSON.stringify(await error.context.json()); } catch {}
+  console.error("create-checkout:", error.message, detail);
+  throw new Error("Checkout is temporarily unavailable. Please try again.");
+};
     if (data?.error) throw new Error(data.error);
 
     const target = new URL(data?.url || "");
