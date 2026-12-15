@@ -465,6 +465,84 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
   .orbit{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* =========================================================
+   V2 — Panier, commande, paiement + finitions
+========================================================= */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line);background:rgba(5,8,20,.7);backdrop-filter:blur(16px)}
+.trust div{padding:22px 28px;border-right:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+.trust div:last-child{border-right:0}
+.trust strong{display:block;color:var(--white);font:600 14px "Space Grotesk";margin-bottom:3px}
+
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.steps span{padding:8px 14px;border:1px solid var(--line);border-radius:30px;font-size:11px;color:var(--muted)}
+.steps span.on{border-color:rgba(98,232,255,.5);color:var(--cyan);background:rgba(98,232,255,.07)}
+
+.cart-layout,.checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}
+.cart-layout.empty{grid-template-columns:1fr}
+.cart-list{display:grid;gap:12px}
+.cart-item{
+  display:grid;grid-template-columns:84px minmax(0,1fr) auto 90px 34px;align-items:center;gap:16px;
+  padding:14px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(145deg,rgba(23,34,70,.72),rgba(8,14,33,.88));backdrop-filter:blur(16px)
+}
+.cart-thumb{width:84px;height:84px;border-radius:14px;overflow:hidden;background:#0f1830;display:flex;align-items:center;justify-content:center;font:700 22px "Space Grotesk";color:rgba(173,218,255,.8)}
+.cart-thumb img{width:100%;height:100%;object-fit:cover}
+.cart-info{min-width:0}
+.cart-info strong{font:600 15px "Space Grotesk";display:block;overflow:hidden;text-overflow:ellipsis}
+.cart-info span{font-size:9px;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}
+.cart-info p{font-size:11px;color:var(--muted);margin-top:6px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty .small-btn{width:32px;height:32px;padding:0;margin:0;font-size:14px}
+.qty strong{min-width:18px;text-align:center}
+.cart-line-total{font:700 16px "Space Grotesk";text-align:right}
+.cart-remove{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#ff9eae;font-size:16px}
+.cart-remove:hover{border-color:rgba(255,100,120,.5)}
+
+.summary{position:sticky;top:104px}
+.panel-title{font:600 19px "Space Grotesk";margin-bottom:16px;letter-spacing:-.3px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);padding:9px 0}
+.sum-row.total{color:#fff;font:700 20px "Space Grotesk";border-top:1px solid var(--line);margin-top:8px;padding-top:16px}
+.ship-note{font-size:11px;color:#bfeaef;margin-bottom:8px}
+.ship-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:14px}
+.ship-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+.mini-line{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);color:#d5dced}
+.mini-line span:last-child{white-space:nowrap}
+
+.pay-option{display:flex;gap:14px;align-items:flex-start;padding:16px;margin:10px 0;border:1px solid var(--line);border-radius:16px;background:rgba(8,14,33,.6);cursor:pointer;transition:.2s}
+.pay-option:hover{border-color:rgba(98,232,255,.35)}
+.pay-option.active{border-color:var(--cyan);background:rgba(98,232,255,.07);box-shadow:0 0 0 1px rgba(98,232,255,.25)}
+.pay-option input{margin-top:3px;accent-color:#6cf2ff}
+.pay-option strong{display:block;font-size:13px;margin-bottom:3px}
+.pay-option span{font-size:11px;color:var(--muted);line-height:1.6}
+.pay-extra{margin-top:14px;padding:16px;border:1px dashed rgba(98,232,255,.3);border-radius:14px;font-size:12px;color:#c6d0e8;line-height:1.8}
+.pay-extra strong{color:#fff}
+.form-hint{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+.confirm-card{max-width:620px;margin:0 auto;text-align:center}
+.confirm-icon{width:70px;height:70px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#04060f;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 50px rgba(98,232,255,.4)}
+.confirm-card h1{font:600 clamp(30px,5vw,42px) "Space Grotesk";letter-spacing:-1.5px;margin-bottom:12px}
+.confirm-card p{font-size:13px;color:var(--muted);line-height:1.9}
+.ref-box{display:inline-block;margin:20px 0;padding:14px 22px;border:1px solid rgba(98,232,255,.4);border-radius:14px;font:700 20px "Space Grotesk";letter-spacing:2px;color:var(--cyan);background:rgba(98,232,255,.06)}
+
+.status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:10px;border:1px solid var(--line)}
+.status-select{background:rgba(5,9,24,.85);color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11px}
+td small{color:var(--muted);display:block;margin-top:3px}
+
+@media(max-width:900px){
+  .cart-layout,.checkout-layout{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media(max-width:650px){
+  .trust{grid-template-columns:1fr}
+  .trust div{border-right:0;border-bottom:1px solid var(--line);padding:16px 20px}
+  .cart-item{grid-template-columns:64px minmax(0,1fr) 34px;gap:12px;padding:12px}
+  .cart-thumb{width:64px;height:64px}
+  .qty{grid-column:2;grid-row:2}
+  .cart-line-total{grid-column:3;grid-row:2;text-align:right}
+  .cart-remove{grid-column:3;grid-row:1}
+}
+
 </style>
 
 </head>
@@ -514,6 +592,12 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
 <div class="float-card float-two"><small>MAISON TECH</small><strong>Innovation in every detail</strong></div>
 </div>
 </div>
+</div>
+
+<div class="trust">
+<div><strong>Commande en 3 étapes</strong>Panier, livraison, confirmation.</div>
+<div><strong>Paiement flexible</strong>À la livraison ou par Mobile Money.</div>
+<div><strong>Panier conservé</strong>Il reste enregistré sur ton appareil.</div>
 </div>
 
 <section class="section"><div class="container">
@@ -568,9 +652,52 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
 </div></section>
 
 <section class="view" id="cart"><div class="container">
+<div class="steps"><span class="on">1 · Panier</span><span>2 · Commande</span><span>3 · Confirmation</span></div>
 <div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mon panier.</h1></div>
-<div id="cartItems"></div>
-<div class="notice">Panier de démonstration : les articles sont enregistrés sur cet appareil. Aucun paiement ni achat réel n'est activé sur cette version.</div>
+<div class="cart-layout" id="cartLayout">
+<div class="cart-list" id="cartItems"></div>
+<aside class="panel summary" id="cartSummary"></aside>
+</div>
+</div></section>
+
+<section class="view" id="checkout"><div class="container">
+<div class="steps"><span>1 · Panier</span><span class="on">2 · Commande</span><span>3 · Confirmation</span></div>
+<div class="page-heading"><div class="eyebrow">Checkout</div><h1>Finaliser.</h1></div>
+<div class="checkout-layout">
+<div>
+<div class="panel">
+<h2 class="panel-title">Tes coordonnées</h2>
+<div class="form-grid">
+<div class="form-field"><label>Nom complet *</label><input id="cName" autocomplete="name" placeholder="Prénom et nom"></div>
+<div class="form-field"><label>Téléphone *</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="Numéro joignable"></div>
+</div>
+<div class="form-field"><label>Email (facultatif)</label><input id="cEmail" type="email" autocomplete="email" placeholder="Pour recevoir ta confirmation"></div>
+<div class="form-grid">
+<div class="form-field"><label>Ville *</label><input id="cCity" autocomplete="address-level2" placeholder="Ville"></div>
+<div class="form-field"><label>Adresse de livraison *</label><input id="cAddress" autocomplete="street-address" placeholder="Quartier, rue, repère"></div>
+</div>
+<div class="form-field"><label>Note pour la livraison (facultatif)</label><textarea id="cNotes" placeholder="Horaires, précisions..."></textarea></div>
+</div>
+<div class="panel" style="margin-top:18px">
+<h2 class="panel-title">Mode de paiement</h2>
+<div id="paymentOptions"></div>
+<div id="paymentExtra"></div>
+<p class="form-hint">Ne saisis jamais de numéro de carte bancaire sur cette page : il n'est ni demandé ni enregistré.</p>
+</div>
+</div>
+<aside class="panel summary">
+<h2 class="panel-title">Récapitulatif</h2>
+<div id="checkoutSummary"></div>
+<button class="btn-primary" id="placeOrderBtn" style="width:100%;margin-top:20px" onclick="placeOrder()">Confirmer la commande</button>
+<p id="checkoutMessage" style="font-size:11px;margin-top:14px;line-height:1.7;color:#ff9eae"></p>
+<button class="text-link" style="margin-top:10px" onclick="showView('cart')">← Modifier le panier</button>
+</aside>
+</div>
+</div></section>
+
+<section class="view" id="confirmation"><div class="container">
+<div class="steps"><span>1 · Panier</span><span>2 · Commande</span><span class="on">3 · Confirmation</span></div>
+<div id="confirmationBox"></div>
 </div></section>
 
 <section class="view" id="about"><div class="container">
@@ -603,6 +730,7 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
 <div class="admin-layout">
 <aside class="admin-menu">
 <button onclick="adminTab('list')">◈ Catalogue</button>
+<button onclick="adminTab('orders')">▤ Commandes</button>
 <button onclick="newProduct()">＋ Ajouter un produit</button>
 <button onclick="adminLogout()">↗ Déconnexion</button>
 </aside>
@@ -612,6 +740,14 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
 <div class="table-scroll"><table>
 <thead><tr><th>Photo</th><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
 <tbody id="adminRows"></tbody>
+</table></div>
+</div>
+
+<div id="adminOrdersTab" style="display:none">
+<h2 style="font:600 22px 'Space Grotesk';margin-bottom:18px">Commandes</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Référence</th><th>Date</th><th>Client</th><th>Articles</th><th>Paiement</th><th>Total</th><th>Statut</th></tr></thead>
+<tbody id="orderRows"></tbody>
 </table></div>
 </div>
 
@@ -669,6 +805,17 @@ const SUPABASE_KEY = "sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
 const BUCKET = "product-images";
 
 const MAX_PHOTOS = 8;
+
+/* ---------- Livraison et paiement : à adapter ---------- */
+const SHIPPING_FEE = 5;            // frais de livraison (même devise que les prix)
+const FREE_SHIPPING_FROM = 100;    // livraison offerte à partir de ce sous-total
+const MOBILE_MONEY = {
+  operators: ["Wave", "Orange Money", "Autre"],
+  number: "+000 00 000 00 00",     // numéro qui reçoit les paiements : à remplacer
+  holder: "MAISON TECH"
+};
+const CARD_PAYMENT_URL = "";       // lien de paiement carte HTTPS (ex. Stripe). Vide = option masquée
+
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 if (!window.supabase) {
@@ -801,6 +948,7 @@ function showView(id) {
   if (id === "shop") renderShop();
   if (id === "favorites") renderFavorites();
   if (id === "cart") renderCart();
+  if (id === "checkout") renderCheckout();
   if (id === "admin") checkAdmin();
 }
 
@@ -1207,7 +1355,7 @@ function renderFavorites() {
 }
 
 /* =========================================
-   PANIER DE DÉMONSTRATION
+   PANIER
 ========================================= */
 
 function addToCart(id) {
@@ -1238,7 +1386,7 @@ function addToCart(id) {
   updateCounts();
   renderCart();
 
-  notify("Produit ajouté au panier de démonstration.");
+  notify("Produit ajouté au panier.");
 }
 
 function removeFromCart(id) {
@@ -1276,67 +1424,529 @@ function changeQty(id, change) {
   renderCart();
 }
 
-function renderCart() {
-  const box = document.getElementById("cartItems");
-  if (!box) return;
+function cartLines() {
+  return cart
+    .map(item => {
+      const product = products.find(p => p.id === item.id);
+      return product ? { product, qty: item.qty } : null;
+    })
+    .filter(Boolean);
+}
 
-  /* Retire les articles qui ne sont plus dans le catalogue */
-  cart = cart.filter(item =>
-    products.some(product => product.id === item.id)
+function cartTotals() {
+  const lines = cartLines();
+
+  const subtotal = lines.reduce(
+    (sum, line) => sum + Number(line.product.price) * line.qty,
+    0
   );
 
-  saveStorage("mt_cart", cart);
+  const shipping =
+    !lines.length || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
 
-  if (!cart.length) {
-    box.innerHTML = '<div class="empty-state">Ton panier est vide.</div>';
+  return { lines, subtotal, shipping, total: subtotal + shipping };
+}
+
+function totalsHTML(t) {
+  const left = Math.max(0, FREE_SHIPPING_FROM - t.subtotal);
+  const pct = Math.min(100, Math.round((t.subtotal / FREE_SHIPPING_FROM) * 100));
+
+  return `
+    <div class="ship-note">
+      ${left > 0
+        ? "Plus que " + money(left) + " pour la livraison offerte."
+        : "Livraison offerte."}
+    </div>
+    <div class="ship-bar"><i style="width:${pct}%"></i></div>
+    <div class="sum-row"><span>Sous-total</span><span>${money(t.subtotal)}</span></div>
+    <div class="sum-row"><span>Livraison</span><span>${t.shipping ? money(t.shipping) : "Offerte"}</span></div>
+    <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
+  `;
+}
+
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  const summary = document.getElementById("cartSummary");
+  const layout = document.getElementById("cartLayout");
+
+  if (!box || !summary) return;
+
+  /* Ne retire des articles que si le catalogue est chargé */
+  if (products.length) {
+    cart = cart.filter(item =>
+      products.some(product => product.id === item.id)
+    );
+
+    saveStorage("mt_cart", cart);
+  }
+
+  const t = cartTotals();
+
+  layout.classList.toggle("empty", !t.lines.length);
+
+  if (!t.lines.length) {
+    summary.style.display = "none";
+
+    box.innerHTML = `
+      <div class="empty-state">
+        Ton panier est vide.<br><br>
+        <button class="btn-primary" onclick="showView('shop')">Voir le catalogue</button>
+      </div>
+    `;
     return;
   }
 
-  let total = 0;
+  summary.style.display = "block";
 
-  const rows = cart.map(item => {
-    const product = products.find(p => p.id === item.id);
-
-    if (!product) return "";
-
-    total += Number(product.price) * item.qty;
-
+  box.innerHTML = t.lines.map(({ product, qty }) => {
     const id = safeId(product.id);
+    const thumb = productPhotos(product)[0];
 
     return `
-      <div class="cart-row">
+      <article class="cart-item">
 
-        <div>
+        <div class="cart-thumb">
+          ${thumb
+            ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(product.name)}">`
+            : "MT"}
+        </div>
+
+        <div class="cart-info">
+          <span>${escapeHTML(product.category || "MAISON TECH")}</span>
           <strong>${escapeHTML(product.name)}</strong>
           <p>${money(product.price)} l'unité</p>
         </div>
 
-        <div style="display:flex;align-items:center;gap:10px">
-
-          <button
-            class="small-btn"
-            onclick="changeQty(decodeURIComponent('${id}'),-1)"
-          >−</button>
-
-          <strong>${item.qty}</strong>
-
-          <button
-            class="small-btn"
-            onclick="changeQty(decodeURIComponent('${id}'),1)"
-          >＋</button>
-
-          <button
-            class="small-btn delete"
-            onclick="removeFromCart(decodeURIComponent('${id}'))"
-          >Retirer</button>
-
+        <div class="qty">
+          <button class="small-btn" aria-label="Diminuer"
+            onclick="changeQty(decodeURIComponent('${id}'),-1)">−</button>
+          <strong>${qty}</strong>
+          <button class="small-btn" aria-label="Augmenter"
+            onclick="changeQty(decodeURIComponent('${id}'),1)">＋</button>
         </div>
-      </div>
+
+        <div class="cart-line-total">${money(Number(product.price) * qty)}</div>
+
+        <button class="cart-remove" aria-label="Retirer du panier"
+          onclick="removeFromCart(decodeURIComponent('${id}'))">×</button>
+
+      </article>
     `;
   }).join("");
 
-  box.innerHTML = rows +
-    `<div class="cart-total">Total indicatif : ${money(total)}</div>`;
+  summary.innerHTML = `
+    <h2 class="panel-title">Récapitulatif</h2>
+    ${totalsHTML(t)}
+    <button class="btn-primary" style="width:100%;margin-top:20px"
+      onclick="showView('checkout')">Passer la commande</button>
+    <button class="text-link" style="margin-top:14px"
+      onclick="showView('shop')">← Continuer mes achats</button>
+  `;
+}
+
+/* =========================================
+   COMMANDE ET PAIEMENT
+========================================= */
+
+let isOrdering = false;
+let paymentMethod = "cod";
+
+function paymentMethods() {
+  const list = [
+    {
+      id: "cod",
+      title: "Paiement à la livraison",
+      text: "Tu paies en espèces à la réception de ta commande."
+    },
+    {
+      id: "mobile",
+      title: "Mobile Money",
+      text: "Tu envoies le montant depuis ton téléphone, puis tu indiques la référence de la transaction."
+    }
+  ];
+
+  if (safeImage(CARD_PAYMENT_URL)) {
+    list.push({
+      id: "card",
+      title: "Carte bancaire",
+      text: "Paiement sécurisé sur la page de notre prestataire, après validation de la commande."
+    });
+  }
+
+  return list;
+}
+
+function selectPayment(method) {
+  paymentMethod = method;
+  renderPayment();
+}
+
+function renderPayment() {
+  const options = document.getElementById("paymentOptions");
+  const extra = document.getElementById("paymentExtra");
+
+  if (!options || !extra) return;
+
+  const methods = paymentMethods();
+
+  if (!methods.some(m => m.id === paymentMethod)) {
+    paymentMethod = methods[0].id;
+  }
+
+  options.innerHTML = methods.map(m => `
+    <label class="pay-option ${m.id === paymentMethod ? "active" : ""}">
+      <input type="radio" name="payment" value="${m.id}"
+        ${m.id === paymentMethod ? "checked" : ""}
+        onchange="selectPayment('${m.id}')">
+      <div>
+        <strong>${escapeHTML(m.title)}</strong>
+        <span>${escapeHTML(m.text)}</span>
+      </div>
+    </label>
+  `).join("");
+
+  const total = money(cartTotals().total);
+
+  if (paymentMethod === "mobile") {
+    extra.innerHTML = `
+      <div class="pay-extra">
+        <p>
+          Envoie <strong>${total}</strong> au
+          <strong>${escapeHTML(MOBILE_MONEY.number)}</strong>
+          (${escapeHTML(MOBILE_MONEY.holder)}), puis remplis les deux champs ci-dessous.
+        </p>
+        <div class="form-field">
+          <label>Opérateur utilisé</label>
+          <select id="mmOperator">
+            ${MOBILE_MONEY.operators.map(op =>
+              `<option value="${escapeHTML(op)}">${escapeHTML(op)}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Référence de la transaction *</label>
+          <input id="mmReference" autocomplete="off"
+            placeholder="Identifiant reçu par SMS après l'envoi">
+        </div>
+      </div>
+    `;
+  } else if (paymentMethod === "card") {
+    extra.innerHTML = `
+      <div class="pay-extra">
+        Après la confirmation, un bouton te mènera vers la page de paiement sécurisée.
+      </div>
+    `;
+  } else {
+    extra.innerHTML = `
+      <div class="pay-extra">
+        Prépare <strong>${total}</strong> : tu règles directement au livreur.
+      </div>
+    `;
+  }
+}
+
+function renderCheckout() {
+  const t = cartTotals();
+
+  if (!t.lines.length) {
+    showView("cart");
+    return;
+  }
+
+  document.getElementById("checkoutSummary").innerHTML =
+    t.lines.map(({ product, qty }) => `
+      <div class="mini-line">
+        <span>${qty} × ${escapeHTML(product.name)}</span>
+        <span>${money(Number(product.price) * qty)}</span>
+      </div>
+    `).join("") + totalsHTML(t);
+
+  const saved = readStorage("mt_customer", {});
+
+  [
+    ["cName", "name"],
+    ["cPhone", "phone"],
+    ["cEmail", "email"],
+    ["cCity", "city"],
+    ["cAddress", "address"]
+  ].forEach(([field, key]) => {
+    const input = document.getElementById(field);
+
+    if (input && !input.value && saved[key]) {
+      input.value = saved[key];
+    }
+  });
+
+  document.getElementById("checkoutMessage").textContent = "";
+
+  renderPayment();
+}
+
+function newReference() {
+  return "MT-" +
+    Date.now().toString(36).toUpperCase() +
+    Math.random().toString(36).slice(2, 6).toUpperCase();
+}
+
+async function placeOrder() {
+  if (isOrdering) return;
+
+  const message = document.getElementById("checkoutMessage");
+  const button = document.getElementById("placeOrderBtn");
+
+  const name = document.getElementById("cName").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const email = document.getElementById("cEmail").value.trim();
+  const city = document.getElementById("cCity").value.trim();
+  const address = document.getElementById("cAddress").value.trim();
+  const notes = document.getElementById("cNotes").value.trim();
+
+  if (name.length < 2 || !city || !address) {
+    message.textContent = "Remplis ton nom, ta ville et ton adresse.";
+    return;
+  }
+
+  if (phone.replace(/\D/g, "").length < 8) {
+    message.textContent = "Entre un numéro de téléphone valide.";
+    return;
+  }
+
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) {
+    message.textContent = "L'adresse email semble invalide.";
+    return;
+  }
+
+  let operator = null;
+  let paymentRef = null;
+
+  if (paymentMethod === "mobile") {
+    operator = document.getElementById("mmOperator")?.value || "";
+    paymentRef = (document.getElementById("mmReference")?.value || "").trim();
+
+    if (paymentRef.length < 4) {
+      message.textContent =
+        "Indique la référence de ta transaction Mobile Money.";
+      return;
+    }
+  }
+
+  isOrdering = true;
+  message.textContent = "";
+  button.disabled = true;
+  button.textContent = "Envoi de la commande...";
+
+  try {
+    /* Recharge le catalogue pour utiliser les prix et stocks actuels */
+    await loadProducts();
+
+    const t = cartTotals();
+
+    if (!t.lines.length) {
+      throw new Error("Ton panier est vide.");
+    }
+
+    for (const line of t.lines) {
+      if (line.qty > Number(line.product.stock)) {
+        throw new Error(
+          "Stock insuffisant pour « " + line.product.name + " »."
+        );
+      }
+    }
+
+    const method = paymentMethod;
+
+    const order = {
+      reference: newReference(),
+      customer_name: name,
+      phone,
+      email: email || null,
+      address,
+      city,
+      notes: notes || null,
+      payment_method: method === "mobile" ? "mobile_money:" + operator : method,
+      payment_reference: paymentRef,
+      items: t.lines.map(line => ({
+        id: line.product.id,
+        name: line.product.name,
+        price: Number(line.product.price),
+        qty: line.qty
+      })),
+      subtotal: t.subtotal,
+      shipping: t.shipping,
+      total: t.total,
+      status: "pending"
+    };
+
+    const { error } = await db.from("orders").insert(order);
+
+    if (error) throw error;
+
+    saveStorage("mt_customer", { name, phone, email, city, address });
+
+    cart = [];
+    saveStorage("mt_cart", cart);
+
+    updateCounts();
+    renderCart();
+
+    showConfirmation(order, method);
+
+  } catch (error) {
+    console.error("Commande :", error);
+
+    message.textContent =
+      "Commande impossible : " + (error.message || "erreur inconnue.");
+
+  } finally {
+    isOrdering = false;
+    button.disabled = false;
+    button.textContent = "Confirmer la commande";
+  }
+}
+
+function showConfirmation(order, method) {
+  const box = document.getElementById("confirmationBox");
+
+  let next = "";
+
+  if (method === "cod") {
+    next = `<p>Tu régleras <strong>${money(order.total)}</strong> à la réception de ta commande.</p>`;
+  }
+
+  if (method === "mobile") {
+    next = `<p>Nous vérifions ton paiement Mobile Money (référence
+      <strong>${escapeHTML(order.payment_reference)}</strong>) avant l'expédition.</p>`;
+  }
+
+  const cardUrl = safeImage(CARD_PAYMENT_URL);
+
+  if (method === "card" && cardUrl) {
+    const separator = cardUrl.includes("?") ? "&" : "?";
+
+    const link = cardUrl + separator +
+      "client_reference_id=" + encodeURIComponent(order.reference);
+
+    next = `
+      <p>Il reste à régler ta commande sur la page de paiement sécurisée.</p>
+      <a class="btn-primary" style="display:inline-block;margin-top:16px"
+        href="${escapeHTML(link)}">Payer par carte ↗</a>
+    `;
+  }
+
+  box.innerHTML = `
+    <div class="panel confirm-card">
+      <div class="confirm-icon">✓</div>
+      <h1>Commande enregistrée.</h1>
+      <p>Merci ${escapeHTML(order.customer_name)}. Conserve ta référence :</p>
+      <div class="ref-box">${escapeHTML(order.reference)}</div>
+      ${next}
+      <p style="margin-top:16px">Nous te contactons au ${escapeHTML(order.phone)} pour la livraison.</p>
+      <button class="btn-outline" style="margin-top:22px"
+        onclick="showView('shop')">Retour au catalogue</button>
+    </div>
+  `;
+
+  showView("confirmation");
+}
+
+/* =========================================
+   COMMANDES (ADMINISTRATION)
+========================================= */
+
+const STATUS_LABELS = {
+  pending: "En attente",
+  paid: "Payée",
+  shipped: "Expédiée",
+  delivered: "Livrée",
+  cancelled: "Annulée"
+};
+
+function paymentLabel(value) {
+  const text = String(value || "");
+
+  if (text === "cod") return "À la livraison";
+  if (text === "card") return "Carte bancaire";
+  if (text.startsWith("mobile_money:")) {
+    return "Mobile Money · " + text.split(":")[1];
+  }
+
+  return text;
+}
+
+async function loadOrders() {
+  if (!isAdmin) return;
+
+  try {
+    const { data, error } = await db
+      .from("orders")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (error) throw error;
+
+    const rows = document.getElementById("orderRows");
+
+    rows.innerHTML = (data || []).map(order => {
+      const id = safeId(order.id);
+
+      const items = (Array.isArray(order.items) ? order.items : [])
+        .map(item => `${Number(item.qty)}× ${escapeHTML(item.name)}`)
+        .join(", ");
+
+      const options = Object.entries(STATUS_LABELS).map(([value, label]) => `
+        <option value="${value}" ${order.status === value ? "selected" : ""}>
+          ${label}
+        </option>
+      `).join("");
+
+      return `
+        <tr>
+          <td><strong>${escapeHTML(order.reference)}</strong></td>
+          <td>${new Date(order.created_at).toLocaleString("fr-FR")}</td>
+          <td>
+            ${escapeHTML(order.customer_name)}
+            <small>${escapeHTML(order.phone)} · ${escapeHTML(order.city)}</small>
+            <small>${escapeHTML(order.address)}</small>
+          </td>
+          <td>${items}</td>
+          <td>
+            ${escapeHTML(paymentLabel(order.payment_method))}
+            ${order.payment_reference
+              ? `<small>Réf. ${escapeHTML(order.payment_reference)}</small>`
+              : ""}
+          </td>
+          <td>${money(order.total)}</td>
+          <td>
+            <select class="status-select"
+              onchange="updateOrderStatus(decodeURIComponent('${id}'), this.value)">
+              ${options}
+            </select>
+          </td>
+        </tr>
+      `;
+    }).join("") || '<tr><td colspan="7">Aucune commande.</td></tr>';
+
+  } catch (error) {
+    console.error(error);
+    notify("Commandes indisponibles : " + error.message);
+  }
+}
+
+async function updateOrderStatus(id, status) {
+  if (!isAdmin) return;
+
+  const { error } = await db
+    .from("orders")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    notify("Mise à jour impossible : " + error.message);
+    return;
+  }
+
+  notify("Statut mis à jour.");
 }
 
 function updateCounts() {
@@ -1446,13 +2056,13 @@ async function adminLogout() {
 }
 
 function adminTab(tab) {
-  document.getElementById("adminListTab").style.display =
-    tab === "list" ? "block" : "none";
-
-  document.getElementById("adminFormTab").style.display =
-    tab === "form" ? "block" : "none";
+  ["List", "Form", "Orders"].forEach(name => {
+    document.getElementById("admin" + name + "Tab").style.display =
+      tab === name.toLowerCase() ? "block" : "none";
+  });
 
   if (tab === "list") loadAdminProducts();
+  if (tab === "orders") loadOrders();
 }
 
 function newProduct() {
