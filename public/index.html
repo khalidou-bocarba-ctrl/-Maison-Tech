@@ -773,12 +773,21 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:7px}
                 <div class="form-field"><label>Quantité en stock</label><input id="pStock" type="number" min="0" step="1" value="10"></div>
               </div>
               <div class="form-field"><label>Catégorie</label><input id="pCategory" placeholder="Ex. Audio, Accessoires, Smart, Charge"></div>
-              <div class="form-field">
-                <label>Photo du produit — galerie de ton iPhone</label>
-                <input id="pImage" type="file" accept="image/*" onchange="previewPhoto(event)">
-                <img id="photoPreview" alt="Aperçu de la photo">
-                <p style="font-size:10px;color:var(--muted);margin-top:9px">Formats image acceptés. Taille maximale : 5 Mo.</p>
-              </div>
+  <div class="form-field">
+  <label>Photos du produit — jusqu'à 8 images</label>
+  <input
+    id="pImage"
+    type="file"
+    accept="image/*"
+    multiple
+    onchange="previewPhoto(event)"
+  >
+  <div id="photoGalleryPreview" class="photo-gallery-preview"></div>
+  <p style="font-size:10px;color:var(--muted);margin-top:9px">
+    Sélectionne plusieurs photos depuis la galerie de ton iPhone.
+    Maximum 8 photos, 5 Mo par photo.
+  </p>
+</div>
               <label style="font-size:11px"><input id="pActive" type="checkbox" checked> Afficher ce produit dans la boutique</label>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
                 <button class="btn-primary" onclick="saveProduct()">Enregistrer</button>
