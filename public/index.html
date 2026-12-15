@@ -693,559 +693,1328 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
 <div id="toast"></div>
 
 <script>
-/* CONFIGURATION SUPABASE : clé publique uniquement */
-const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
-const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
-const BUCKET="product-images";
-const MAX_PHOTOS=8;
-const MAX_FILE_SIZE=5*1024*1024;
+<script>
+"use strict";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+/* =========================================
+   MAISON TECH — CONFIGURATION
+========================================= */
 
-let products=[];
-let favorites=JSON.parse(localStorage.getItem("mt_favorites")||"[]");
-let cart=JSON.parse(localStorage.getItem("mt_cart")||"[]");
-let isAdmin=false;
-let editingPhotos=[];
+const SUPABASE_URL = "https://wayvqsanymfvryyvcqjx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
+const BUCKET = "product-images";
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-})[char]);
+const MAX_PHOTOS = 8;
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+if (!window.supabase) {
+  document.body.innerHTML =
+    "<p style='padding:30px;color:white;background:#070916'>Impossible de charger Supabase. Vérifie ta connexion Internet et recharge la page.</p>";
+  throw new Error("Bibliothèque Supabase indisponible.");
 }
 
-function safeImage(url){
-if(typeof url!=="string")return "";
-try{
-const parsed=new URL(url);
-return ["https:","http:"].includes(parsed.protocol)?escapeHTML(url):"";
-}catch{return ""}
-}
-
-/* Compatibilité avec les produits qui ont une seule ancienne photo */
-function productPhotos(product){
-if(!product)return [];
-const list=[
-...(Array.isArray(product.image_urls)?product.image_urls:[]),
-product.image_url
-].filter(Boolean);
-return [...new Set(list.map(url=>String(url)).filter(url=>safeImage(url)))].slice(0,MAX_PHOTOS);
-}
-
-function money(value){return "$"+Number(value||0).toFixed(2)}
-
-function notify(message){
-const box=document.getElementById("toast");
-box.textContent=message;
-box.style.display="block";
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>box.style.display="none",3000);
-}
-
-function toggleMenu(){
-document.getElementById("navLinks").classList.toggle("open");
-}
-
-function showView(id){
-document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
-const page=document.getElementById(id);
-if(page)page.classList.add("active");
-document.getElementById("navLinks").classList.remove("open");
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="shop")renderShop();
-if(id==="favorites")renderFavorites();
-if(id==="cart")renderCart();
-if(id==="admin")checkAdmin();
-}
-
-function updateCounts(){
-document.getElementById("favCount").textContent=favorites.length;
-document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
-}
-
-/* Image principale sur les cartes du catalogue */
-function imageMarkup(product){
-const photos=productPhotos(product);
-const url=safeImage(photos[0]);
-if(url)return `<img src="${url}" alt="${escapeHTML(product.name)}" loading="lazy">`;
-return '<div class="product-placeholder">MT</div>';
-}
-
-function productCard(product){
-const active=favorites.includes(product.id);
-return `
-<article class="product-card">
-<div class="product-visual" role="button" tabindex="0"
-onclick="openProduct('${escapeHTML(product.id)}')"
-onkeydown="if(event.key==='Enter')openProduct('${escapeHTML(product.id)}')">
-${imageMarkup(product)}
-<span class="product-tag">${escapeHTML(product.category||"Technology")}</span>
-<button class="fav-button ${active?"active":""}"
-onclick="event.stopPropagation();toggleFavorite('${escapeHTML(product.id)}')"
-aria-label="Ajouter aux favoris">${active?"♥":"♡"}</button>
-</div>
-<div class="product-body">
-<div class="product-category">${escapeHTML(product.category||"MAISON TECH")}</div>
-<div class="product-name">${escapeHTML(product.name)}</div>
-<div class="product-description">${escapeHTML(product.description||"Découvrez ce produit dans notre collection.")}</div>
-<div class="product-bottom">
-<span class="product-price">${money(product.price)}</span>
-<button class="mini-add" onclick="addToCart('${escapeHTML(product.id)}')">＋ Ajouter</button>
-</div>
-</div>
-</article>`;
-}
-
-/* Chargement du catalogue public */
-async function loadProducts(){
-const {data,error}=await db.from("products")
-.select("id,name,description,price,image_url,image_urls,category,stock,active")
-.eq("active",true)
-.order("created_at",{ascending:false});
-
-if(error){
-console.error(error);
-document.getElementById("homeProducts").innerHTML='<div class="empty-state">Le catalogue est momentanément indisponible. Vérifie la connexion Supabase et la colonne image_urls.</div>';
-document.getElementById("shopProducts").innerHTML='<div class="empty-state">Impossible de charger les produits.</div>';
-return;
-}
-
-products=data||[];
-renderHome();
-renderShop();
-renderFavorites();
-renderCart();
-updateCategoryOptions();
-}
-
-function renderHome(){
-const list=products.slice(0,4);
-document.getElementById("homeProducts").innerHTML=list.length
-?list.map(productCard).join("")
-:'<div class="empty-state">Les nouveaux produits seront bientôt disponibles.</div>';
-}
-
-function updateCategoryOptions(){
-const select=document.getElementById("categoryFilter");
-const previous=select.value;
-const categories=[...new Set(products.map(p=>p.category).filter(Boolean))];
-select.innerHTML='<option value="">Toutes les catégories</option>'+
-categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-if(categories.includes(previous))select.value=previous;
-}
-
-function renderShop(){
-const search=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
-const category=document.getElementById("categoryFilter")?.value||"";
-const sort=document.getElementById("sortFilter")?.value||"default";
-let list=products.filter(p=>
-(p.name||"").toLowerCase().includes(search)&&
-(!category||p.category===category)
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
-if(sort==="priceAsc")list.sort((a,b)=>Number(a.price)-Number(b.price));
-if(sort==="priceDesc")list.sort((a,b)=>Number(b.price)-Number(a.price));
-if(sort==="name")list.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
-document.getElementById("shopProducts").innerHTML=list.length
-?list.map(productCard).join("")
-:'<div class="empty-state">Aucun produit ne correspond à ta recherche.</div>';
+
+/* =========================================
+   ÉTAT DE L'APPLICATION
+========================================= */
+
+let products = [];
+let favorites = readStorage("mt_favorites", []);
+let cart = readStorage("mt_cart", []);
+
+let isAdmin = false;
+let editingPhotos = [];
+let originalPhotos = [];
+let selectedFiles = [];
+let previewUrls = [];
+let isSaving = false;
+
+/* =========================================
+   OUTILS DE SÉCURITÉ ET DE STOCKAGE
+========================================= */
+
+function readStorage(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
-function filterCategory(category){
-showView("shop");
-const select=document.getElementById("categoryFilter");
-const option=[...select.options].find(o=>o.value.toLowerCase().includes(category.toLowerCase()));
-select.value=option?option.value:"";
-renderShop();
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    notify("Impossible d'enregistrer les données sur cet appareil.");
+  }
 }
 
-/* Galerie photo de la fiche produit */
-function openProduct(id){
-const p=products.find(item=>item.id===id);
-if(!p)return;
-const photos=productPhotos(p);
-const firstPhoto=photos.length?safeImage(photos[0]):"";
-
-const gallery=firstPhoto?`
-<div class="detail-gallery">
-<div class="detail-image">
-<img id="detailMainImage" src="${firstPhoto}" alt="${escapeHTML(p.name)}">
-</div>
-${photos.length>1?`
-<div class="detail-thumbs">
-${photos.map((url,index)=>`
-<button class="gallery-thumb ${index===0?"active":""}" onclick="setDetailImage(this)" aria-label="Afficher la photo ${index+1}">
-<img src="${safeImage(url)}" alt="Photo ${index+1}">
-</button>`).join("")}
-</div>`:""}
-</div>`:`
-<div class="detail-gallery">
-<div class="detail-image"><div class="product-placeholder">MT</div></div>
-</div>`;
-
-document.getElementById("productDetail").innerHTML=`
-<div class="detail-layout">
-${gallery}
-<div class="detail-copy">
-<div class="eyebrow">${escapeHTML(p.category||"Technology")}</div>
-<h1>${escapeHTML(p.name)}</h1>
-<div class="detail-price">${money(p.price)}</div>
-<p>${escapeHTML(p.description||"Un produit sélectionné par MAISON TECH.")}</p>
-<p>${Number(p.stock)>0?"Disponibilité affichée au catalogue.":"Stock non disponible."}</p>
-<div class="detail-actions">
-<button class="btn-primary" onclick="addToCart('${escapeHTML(p.id)}')">Ajouter au panier</button>
-<button class="btn-outline" onclick="toggleFavorite('${escapeHTML(p.id)}')">♡ Favoris</button>
-</div>
-</div>
-</div>`;
-showView("product");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
-function setDetailImage(button){
-const image=button.querySelector("img");
-const main=document.getElementById("detailMainImage");
-if(!image||!main)return;
-main.src=image.src;
-document.querySelectorAll(".gallery-thumb").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
+/* Seules les adresses HTTPS sont acceptées pour les images */
+function safeImage(url) {
+  if (typeof url !== "string") return "";
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol !== "https:") return "";
+
+    return parsed.href;
+  } catch {
+    return "";
+  }
 }
 
-function toggleFavorite(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-localStorage.setItem("mt_favorites",JSON.stringify(favorites));
-updateCounts();renderHome();renderShop();renderFavorites();
-notify("Favoris mis à jour.");
+function safeId(id) {
+  return encodeURIComponent(String(id ?? ""));
 }
 
-function renderFavorites(){
-const list=products.filter(p=>favorites.includes(p.id));
-document.getElementById("favoriteProducts").innerHTML=list.length
-?list.map(productCard).join("")
-:'<div class="empty-state">Tu n’as pas encore ajouté de favoris.</div>';
+function money(value) {
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) return "$0.00";
+
+  return "$" + number.toFixed(2);
 }
 
-function addToCart(id){
-const product=products.find(p=>p.id===id);
-if(!product)return;
-const existing=cart.find(item=>item.id===id);
-if(existing)existing.qty+=1;
-else cart.push({id,qty:1});
-localStorage.setItem("mt_cart",JSON.stringify(cart));
-updateCounts();renderCart();notify("Produit ajouté au panier.");
+function notify(message) {
+  const box = document.getElementById("toast");
+
+  if (!box) return;
+
+  box.textContent = message;
+  box.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    box.style.display = "none";
+  }, 3000);
 }
 
-function removeFromCart(id){
-cart=cart.filter(item=>item.id!==id);
-localStorage.setItem("mt_cart",JSON.stringify(cart));
-updateCounts();renderCart();
+/* =========================================
+   GESTION DE LA NAVIGATION
+========================================= */
+
+function toggleMenu() {
+  document.getElementById("navLinks")
+    .classList.toggle("open");
 }
 
-function changeQty(id,change){
-const item=cart.find(x=>x.id===id);
-if(!item)return;
-item.qty+=change;
-if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-localStorage.setItem("mt_cart",JSON.stringify(cart));
-updateCounts();renderCart();
+function showView(id) {
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.remove("active");
+  });
+
+  const page = document.getElementById(id);
+
+  if (!page) return;
+
+  page.classList.add("active");
+
+  document.getElementById("navLinks")
+    .classList.remove("open");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  if (id === "shop") renderShop();
+  if (id === "favorites") renderFavorites();
+  if (id === "cart") renderCart();
+  if (id === "admin") checkAdmin();
 }
 
-function renderCart(){
-const box=document.getElementById("cartItems");
-if(!cart.length){
-box.innerHTML='<div class="empty-state">Ton panier est vide.</div>';
-return;
-}
-let total=0;
-const rows=cart.map(item=>{
-const p=products.find(product=>product.id===item.id);
-if(!p)return "";
-total+=Number(p.price)*item.qty;
-return `
-<div class="cart-row">
-<div><strong>${escapeHTML(p.name)}</strong><p>${money(p.price)} l'unité</p></div>
-<div style="display:flex;align-items:center;gap:10px">
-<button class="small-btn" onclick="changeQty('${escapeHTML(p.id)}',-1)">−</button>
-<strong>${item.qty}</strong>
-<button class="small-btn" onclick="changeQty('${escapeHTML(p.id)}',1)">＋</button>
-<button class="small-btn delete" onclick="removeFromCart('${escapeHTML(p.id)}')">Retirer</button>
-</div>
-</div>`;
-}).join("");
-box.innerHTML=rows+`<div class="cart-total">Total indicatif : ${money(total)}</div>`;
+/* =========================================
+   PHOTOS DES PRODUITS
+========================================= */
+
+function productPhotos(product) {
+  if (!product) return [];
+
+  const urls = [
+    ...(Array.isArray(product.image_urls)
+      ? product.image_urls
+      : []),
+    product.image_url
+  ];
+
+  return [...new Set(
+    urls
+      .map(safeImage)
+      .filter(Boolean)
+  )].slice(0, MAX_PHOTOS);
 }
 
-/* ESPACE ADMINISTRATEUR */
-async function checkAdmin(){
-const {data}=await db.auth.getSession();
-const user=data?.session?.user;
-isAdmin=!!user&&user.app_metadata?.role==="admin";
-document.getElementById("loginPanel").style.display=isAdmin?"none":"block";
-document.getElementById("adminDashboard").style.display=isAdmin?"block":"none";
-if(isAdmin)loadAdminProducts();
+function imageMarkup(product) {
+  const photos = productPhotos(product);
+
+  if (!photos.length) {
+    return '<div class="product-placeholder">MT</div>';
+  }
+
+  return `
+    <img
+      src="${escapeHTML(photos[0])}"
+      alt="${escapeHTML(product.name)}"
+      loading="lazy"
+    >
+  `;
 }
 
-async function adminLogin(){
-const email=document.getElementById("adminEmail").value.trim();
-const password=document.getElementById("adminPassword").value;
-const message=document.getElementById("loginMessage");
-if(!email||!password){message.textContent="Remplis les deux champs.";return;}
-message.textContent="Connexion en cours...";
-const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error){message.textContent="Connexion impossible : "+error.message;return;}
-if(data.user?.app_metadata?.role!=="admin"){
-await db.auth.signOut();
-message.textContent="Ce compte ne possède pas le rôle administrateur.";
-return;
+/* =========================================
+   AFFICHAGE DES PRODUITS
+========================================= */
+
+function productCard(product) {
+  const id = safeId(product.id);
+  const active = favorites.includes(product.id);
+
+  return `
+    <article class="product-card">
+
+      <div
+        class="product-visual"
+        role="button"
+        tabindex="0"
+        onclick="openProduct(decodeURIComponent('${id}'))"
+        onkeydown="if(event.key==='Enter')openProduct(decodeURIComponent('${id}'))"
+      >
+
+        ${imageMarkup(product)}
+
+        <span class="product-tag">
+          ${escapeHTML(product.category || "Technology")}
+        </span>
+
+        <button
+          class="fav-button ${active ? "active" : ""}"
+          onclick="event.stopPropagation();toggleFavorite(decodeURIComponent('${id}'))"
+          aria-label="Ajouter aux favoris"
+        >
+          ${active ? "♥" : "♡"}
+        </button>
+
+      </div>
+
+      <div class="product-body">
+
+        <div class="product-category">
+          ${escapeHTML(product.category || "MAISON TECH")}
+        </div>
+
+        <div class="product-name">
+          ${escapeHTML(product.name)}
+        </div>
+
+        <div class="product-description">
+          ${escapeHTML(product.description || "Découvrez ce produit dans notre collection.")}
+        </div>
+
+        <div class="product-bottom">
+
+          <span class="product-price">
+            ${money(product.price)}
+          </span>
+
+          <button
+            class="mini-add"
+            onclick="addToCart(decodeURIComponent('${id}'))"
+          >
+            ＋ Ajouter
+          </button>
+
+        </div>
+
+      </div>
+    </article>
+  `;
 }
-message.textContent="";
-notify("Bienvenue dans ton espace administrateur.");
-checkAdmin();
+
+/* =========================================
+   CHARGEMENT DU CATALOGUE
+========================================= */
+
+async function loadProducts() {
+  const home = document.getElementById("homeProducts");
+  const shop = document.getElementById("shopProducts");
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select("id,name,description,price,image_url,image_urls,category,stock,active")
+      .eq("active", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    products = Array.isArray(data) ? data : [];
+
+    renderHome();
+    renderShop();
+    renderFavorites();
+    renderCart();
+    updateCategoryOptions();
+    updateCounts();
+
+  } catch (error) {
+    console.error("Erreur catalogue :", error);
+
+    if (home) {
+      home.innerHTML = `
+        <div class="empty-state">
+          Le catalogue est momentanément indisponible.
+          Vérifie la configuration Supabase.
+        </div>
+      `;
+    }
+
+    if (shop) {
+      shop.innerHTML = `
+        <div class="empty-state">
+          Impossible de charger les produits.
+        </div>
+      `;
+    }
+  }
 }
 
-async function adminLogout(){
-await db.auth.signOut();
-isAdmin=false;
-checkAdmin();
-notify("Déconnexion effectuée.");
+function renderHome() {
+  const box = document.getElementById("homeProducts");
+  if (!box) return;
+
+  const list = products.slice(0, 4);
+
+  box.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : '<div class="empty-state">Les nouveaux produits seront bientôt disponibles.</div>';
 }
 
-function adminTab(tab){
-document.getElementById("adminListTab").style.display=tab==="list"?"block":"none";
-document.getElementById("adminFormTab").style.display=tab==="form"?"block":"none";
-if(tab==="list")loadAdminProducts();
+function updateCategoryOptions() {
+  const select = document.getElementById("categoryFilter");
+  if (!select) return;
+
+  const previous = select.value;
+
+  const categories = [
+    ...new Set(
+      products
+        .map(product => String(product.category || "").trim())
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b));
+
+  select.innerHTML =
+    '<option value="">Toutes les catégories</option>' +
+    categories.map(category => `
+      <option value="${escapeHTML(category)}">
+        ${escapeHTML(category)}
+      </option>
+    `).join("");
+
+  if (categories.includes(previous)) {
+    select.value = previous;
+  }
 }
 
-function newProduct(){
-resetProductForm();
-adminTab("form");
+function renderShop() {
+  const box = document.getElementById("shopProducts");
+  if (!box) return;
+
+  const search = (
+    document.getElementById("searchInput")?.value || ""
+  ).toLowerCase().trim();
+
+  const category =
+    document.getElementById("categoryFilter")?.value || "";
+
+  const sort =
+    document.getElementById("sortFilter")?.value || "default";
+
+  let list = products.filter(product => {
+    const searchable = [
+      product.name,
+      product.description,
+      product.category
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(search) &&
+      (!category || product.category === category);
+  });
+
+  if (sort === "priceAsc") {
+    list.sort((a, b) => Number(a.price) - Number(b.price));
+  }
+
+  if (sort === "priceDesc") {
+    list.sort((a, b) => Number(b.price) - Number(a.price));
+  }
+
+  if (sort === "name") {
+    list.sort((a, b) =>
+      String(a.name || "").localeCompare(String(b.name || ""))
+    );
+  }
+
+  box.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : '<div class="empty-state">Aucun produit ne correspond à ta recherche.</div>';
 }
 
-/* Liste des produits dans le tableau admin */
-async function loadAdminProducts(){
-if(!isAdmin)return;
-const {data,error}=await db.from("products")
-.select("id,name,price,image_url,image_urls,category,stock,active")
-.order("created_at",{ascending:false});
-if(error){notify("Erreur catalogue : "+error.message);return;}
+function filterCategory(category) {
+  showView("shop");
 
-document.getElementById("adminRows").innerHTML=(data||[]).map(p=>{
-const photos=productPhotos(p);
-const thumb=photos.length?safeImage(photos[0]):"";
-return `
-<tr>
-<td>${thumb?`<img src="${thumb}" alt="">`:"—"}</td>
-<td>${escapeHTML(p.name)}${photos.length>1?` <span style="color:var(--cyan)">(${photos.length} photos)</span>`:""}</td>
-<td>${money(p.price)}</td>
-<td>${Number(p.stock||0)}</td>
-<td>
-<button class="small-btn" onclick="editProduct('${escapeHTML(p.id)}')">Modifier</button>
-<button class="small-btn delete" onclick="deleteProduct('${escapeHTML(p.id)}')">Supprimer</button>
-</td>
-</tr>`;
-}).join("")||'<tr><td colspan="5">Aucun produit.</td></tr>';
+  const select = document.getElementById("categoryFilter");
+
+  const option = [...select.options].find(item =>
+    item.value.toLowerCase().includes(category.toLowerCase())
+  );
+
+  select.value = option ? option.value : "";
+
+  renderShop();
 }
 
-/* Prévisualisation des photos existantes et des nouvelles photos */
-function renderPhotoPreview(newFiles=[]){
-const preview=document.getElementById("photoPreview");
-preview.innerHTML="";
+/* =========================================
+   FICHE PRODUIT ET GALERIE
+========================================= */
 
-editingPhotos.forEach((url,index)=>{
-const item=document.createElement("div");
-item.className="photo-preview-item";
-const img=document.createElement("img");
-img.src=url;
-img.alt="Photo déjà enregistrée "+(index+1);
-const label=document.createElement("span");
-label.textContent="Photo "+(index+1)+" — enregistrée";
-item.append(img,label);
-preview.appendChild(item);
+function openProduct(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product) {
+    notify("Produit introuvable.");
+    return;
+  }
+
+  const photos = productPhotos(product);
+
+  const gallery = photos.length
+    ? `
+      <div class="detail-gallery">
+
+        <div class="detail-image">
+          <img
+            id="detailMainImage"
+            src="${escapeHTML(photos[0])}"
+            alt="${escapeHTML(product.name)}"
+          >
+        </div>
+
+        ${photos.length > 1 ? `
+          <div class="detail-thumbs">
+            ${photos.map((url, index) => `
+              <button
+                class="gallery-thumb ${index === 0 ? "active" : ""}"
+                onclick="setDetailImage(this)"
+                aria-label="Afficher la photo ${index + 1}"
+              >
+                <img
+                  src="${escapeHTML(url)}"
+                  alt="Photo ${index + 1}"
+                >
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
+
+      </div>
+    `
+    : `
+      <div class="detail-gallery">
+        <div class="detail-image">
+          <div class="product-placeholder">MT</div>
+        </div>
+      </div>
+    `;
+
+  document.getElementById("productDetail").innerHTML = `
+    <div class="detail-layout">
+
+      ${gallery}
+
+      <div class="detail-copy">
+
+        <div class="eyebrow">
+          ${escapeHTML(product.category || "Technology")}
+        </div>
+
+        <h1>${escapeHTML(product.name)}</h1>
+
+        <div class="detail-price">
+          ${money(product.price)}
+        </div>
+
+        <p>
+          ${escapeHTML(product.description || "Un produit sélectionné par MAISON TECH.")}
+        </p>
+
+        <p>
+          ${Number(product.stock) > 0
+            ? "Disponibilité affichée au catalogue."
+            : "Stock non disponible."}
+        </p>
+
+        <div class="detail-actions">
+
+          <button
+            class="btn-primary"
+            onclick="addToCart(decodeURIComponent('${safeId(product.id)}'))"
+          >
+            Ajouter au panier
+          </button>
+
+          <button
+            class="btn-outline"
+            onclick="toggleFavorite(decodeURIComponent('${safeId(product.id)}'))"
+          >
+            ♡ Favoris
+          </button>
+
+        </div>
+      </div>
+    </div>
+  `;
+
+  showView("product");
+}
+
+function setDetailImage(button) {
+  const image = button.querySelector("img");
+  const main = document.getElementById("detailMainImage");
+
+  if (!image || !main) return;
+
+  main.src = image.src;
+
+  document.querySelectorAll(".gallery-thumb")
+    .forEach(item => item.classList.remove("active"));
+
+  button.classList.add("active");
+}
+
+/* =========================================
+   FAVORIS
+========================================= */
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  saveStorage("mt_favorites", favorites);
+
+  updateCounts();
+  renderHome();
+  renderShop();
+  renderFavorites();
+
+  notify("Favoris mis à jour.");
+}
+
+function renderFavorites() {
+  const box = document.getElementById("favoriteProducts");
+  if (!box) return;
+
+  const list = products.filter(product =>
+    favorites.includes(product.id)
+  );
+
+  box.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : '<div class="empty-state">Tu n’as pas encore ajouté de favoris.</div>';
+}
+
+/* =========================================
+   PANIER DE DÉMONSTRATION
+========================================= */
+
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product) return;
+
+  if (Number(product.stock) <= 0) {
+    notify("Ce produit n'est pas disponible.");
+    return;
+  }
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    if (existing.qty >= Number(product.stock)) {
+      notify("Quantité maximale disponible atteinte.");
+      return;
+    }
+
+    existing.qty += 1;
+  } else {
+    cart.push({ id, qty: 1 });
+  }
+
+  saveStorage("mt_cart", cart);
+
+  updateCounts();
+  renderCart();
+
+  notify("Produit ajouté au panier de démonstration.");
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+
+  saveStorage("mt_cart", cart);
+
+  updateCounts();
+  renderCart();
+}
+
+function changeQty(id, change) {
+  const item = cart.find(product => product.id === id);
+  const product = products.find(product => product.id === id);
+
+  if (!item || !product) return;
+
+  const next = item.qty + change;
+
+  if (next > Number(product.stock)) {
+    notify("Stock disponible insuffisant.");
+    return;
+  }
+
+  if (next <= 0) {
+    removeFromCart(id);
+    return;
+  }
+
+  item.qty = next;
+
+  saveStorage("mt_cart", cart);
+
+  updateCounts();
+  renderCart();
+}
+
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  if (!box) return;
+
+  /* Retire les articles qui ne sont plus dans le catalogue */
+  cart = cart.filter(item =>
+    products.some(product => product.id === item.id)
+  );
+
+  saveStorage("mt_cart", cart);
+
+  if (!cart.length) {
+    box.innerHTML = '<div class="empty-state">Ton panier est vide.</div>';
+    return;
+  }
+
+  let total = 0;
+
+  const rows = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+
+    if (!product) return "";
+
+    total += Number(product.price) * item.qty;
+
+    const id = safeId(product.id);
+
+    return `
+      <div class="cart-row">
+
+        <div>
+          <strong>${escapeHTML(product.name)}</strong>
+          <p>${money(product.price)} l'unité</p>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+
+          <button
+            class="small-btn"
+            onclick="changeQty(decodeURIComponent('${id}'),-1)"
+          >−</button>
+
+          <strong>${item.qty}</strong>
+
+          <button
+            class="small-btn"
+            onclick="changeQty(decodeURIComponent('${id}'),1)"
+          >＋</button>
+
+          <button
+            class="small-btn delete"
+            onclick="removeFromCart(decodeURIComponent('${id}'))"
+          >Retirer</button>
+
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  box.innerHTML = rows +
+    `<div class="cart-total">Total indicatif : ${money(total)}</div>`;
+}
+
+function updateCounts() {
+  const favCount = document.getElementById("favCount");
+  const cartCount = document.getElementById("cartCount");
+
+  if (favCount) favCount.textContent = favorites.length;
+
+  if (cartCount) {
+    cartCount.textContent = cart.reduce(
+      (sum, item) => sum + Number(item.qty || 0),
+      0
+    );
+  }
+}
+
+/* =========================================
+   AUTHENTIFICATION ADMIN
+========================================= */
+
+function hasAdminRole(user) {
+  return user?.app_metadata?.role === "admin";
+}
+
+async function checkAdmin() {
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    const user = data?.session?.user;
+
+    isAdmin = hasAdminRole(user);
+
+    document.getElementById("loginPanel").style.display =
+      isAdmin ? "none" : "block";
+
+    document.getElementById("adminDashboard").style.display =
+      isAdmin ? "block" : "none";
+
+    if (isAdmin) {
+      await loadAdminProducts();
+    }
+
+  } catch (error) {
+    console.error("Vérification admin :", error);
+    isAdmin = false;
+
+    document.getElementById("loginPanel").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+  }
+}
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  if (!email || !password) {
+    message.textContent = "Remplis les deux champs.";
+    return;
+  }
+
+  message.textContent = "Connexion en cours...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    if (!hasAdminRole(data.user)) {
+      await db.auth.signOut();
+
+      message.textContent =
+        "Ce compte ne possède pas le rôle administrateur.";
+
+      return;
+    }
+
+    message.textContent = "";
+
+    notify("Connexion administrateur réussie.");
+
+    await checkAdmin();
+
+  } catch (error) {
+    message.textContent = "Connexion impossible : " + error.message;
+  }
+}
+
+async function adminLogout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    notify("Erreur lors de la déconnexion.");
+    return;
+  }
+
+  isAdmin = false;
+
+  await checkAdmin();
+
+  notify("Déconnexion effectuée.");
+}
+
+function adminTab(tab) {
+  document.getElementById("adminListTab").style.display =
+    tab === "list" ? "block" : "none";
+
+  document.getElementById("adminFormTab").style.display =
+    tab === "form" ? "block" : "none";
+
+  if (tab === "list") loadAdminProducts();
+}
+
+function newProduct() {
+  if (!isAdmin) return;
+
+  resetProductForm();
+  adminTab("form");
+}
+
+/* =========================================
+   LISTE ADMINISTRATEUR
+========================================= */
+
+async function loadAdminProducts() {
+  if (!isAdmin) return;
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select("id,name,price,image_url,image_urls,category,stock,active")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const rows = document.getElementById("adminRows");
+
+    rows.innerHTML = (data || []).map(product => {
+      const photos = productPhotos(product);
+      const thumb = photos[0] || "";
+      const id = safeId(product.id);
+
+      return `
+        <tr>
+
+          <td>
+            ${thumb
+              ? `<img src="${escapeHTML(thumb)}" alt="">`
+              : "—"}
+          </td>
+
+          <td>
+            ${escapeHTML(product.name)}
+            ${photos.length > 1
+              ? `<span style="color:var(--cyan)"> (${photos.length} photos)</span>`
+              : ""}
+          </td>
+
+          <td>${money(product.price)}</td>
+
+          <td>${Number(product.stock || 0)}</td>
+
+          <td>
+            <button
+              class="small-btn"
+              onclick="editProduct(decodeURIComponent('${id}'))"
+            >Modifier</button>
+
+            <button
+              class="small-btn delete"
+              onclick="deleteProduct(decodeURIComponent('${id}'))"
+            >Supprimer</button>
+          </td>
+
+        </tr>
+      `;
+    }).join("") || '<tr><td colspan="5">Aucun produit.</td></tr>';
+
+  } catch (error) {
+    console.error(error);
+    notify("Erreur de chargement : " + error.message);
+  }
+}
+
+/* =========================================
+   PRÉVISUALISATION DES PHOTOS
+========================================= */
+
+function clearPreviewUrls() {
+  previewUrls.forEach(url => URL.revokeObjectURL(url));
+  previewUrls = [];
+}
+
+function renderPhotoPreview() {
+  const preview = document.getElementById("photoPreview");
+
+  clearPreviewUrls();
+
+  preview.innerHTML = "";
+
+  editingPhotos.forEach((url, index) => {
+    const item = document.createElement("div");
+    item.className = "photo-preview-item";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Photo enregistrée";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.title = "Retirer cette photo";
+
+    remove.style.cssText =
+      "position:absolute;right:4px;top:4px;background:#111;color:white;border:1px solid white;border-radius:50%;width:24px;height:24px;";
+
+    remove.onclick = () => {
+      editingPhotos.splice(index, 1);
+      renderPhotoPreview();
+    };
+
+    item.append(img, remove);
+    preview.appendChild(item);
+  });
+
+  selectedFiles.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "photo-preview-item";
+
+    const url = URL.createObjectURL(file);
+    previewUrls.push(url);
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Nouvelle photo";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.title = "Retirer cette photo";
+
+    remove.style.cssText =
+      "position:absolute;right:4px;top:4px;background:#111;color:white;border:1px solid white;border-radius:50%;width:24px;height:24px;";
+
+    remove.onclick = () => {
+      selectedFiles.splice(index, 1);
+      renderPhotoPreview();
+    };
+
+    item.append(img, remove);
+    preview.appendChild(item);
+  });
+}
+
+function previewPhoto(event) {
+  const files = [...(event.target.files || [])];
+
+  if (editingPhotos.length + files.length > MAX_PHOTOS) {
+    notify("Maximum " + MAX_PHOTOS + " photos par produit.");
+    event.target.value = "";
+    return;
+  }
+
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) {
+      notify("Sélectionne uniquement des images.");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      notify("Chaque photo doit faire moins de 5 Mo.");
+      event.target.value = "";
+      return;
+    }
+  }
+
+  selectedFiles = files;
+
+  renderPhotoPreview();
+}
+
+/* =========================================
+   FORMULAIRE PRODUIT
+========================================= */
+
+function resetProductForm() {
+  [
+    "editId",
+    "pName",
+    "pDescription",
+    "pPrice",
+    "pCategory"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("pStock").value = 10;
+  document.getElementById("pActive").checked = true;
+  document.getElementById("pImage").value = "";
+
+  editingPhotos = [];
+  originalPhotos = [];
+  selectedFiles = [];
+
+  clearPreviewUrls();
+
+  document.getElementById("photoPreview").innerHTML = "";
+  document.getElementById("formTitle").textContent = "Ajouter un produit";
+  document.getElementById("productMessage").textContent = "";
+}
+
+async function editProduct(id) {
+  if (!isAdmin) return;
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+
+    document.getElementById("editId").value = data.id;
+    document.getElementById("pName").value = data.name || "";
+    document.getElementById("pDescription").value = data.description || "";
+    document.getElementById("pPrice").value = data.price ?? 0;
+    document.getElementById("pStock").value = data.stock ?? 0;
+    document.getElementById("pCategory").value = data.category || "";
+    document.getElementById("pActive").checked = !!data.active;
+    document.getElementById("pImage").value = "";
+
+    editingPhotos = productPhotos(data);
+    originalPhotos = [...editingPhotos];
+    selectedFiles = [];
+
+    renderPhotoPreview();
+
+    document.getElementById("formTitle").textContent =
+      "Modifier le produit";
+
+    adminTab("form");
+
+  } catch (error) {
+    notify("Impossible de charger le produit : " + error.message);
+  }
+}
+
+/* =========================================
+   STOCKAGE DES PHOTOS
+========================================= */
+
+function createUniqueName(file) {
+  const extension = (
+    file.name.split(".").pop() || "jpg"
+  ).replace(/[^a-zA-Z0-9]/g, "") || "jpg";
+
+  const unique = window.crypto?.randomUUID
+    ? crypto.randomUUID()
+    : Date.now() + "-" + Math.random().toString(16).slice(2);
+
+  return unique + "." + extension;
+}
+
+function storagePathFromUrl(url) {
+  const safe = safeImage(url);
+  if (!safe) return null;
+
+  try {
+    const parsed = new URL(safe);
+
+    const marker =
+      "/storage/v1/object/public/" + BUCKET + "/";
+
+    const index = parsed.pathname.indexOf(marker);
+
+    if (index === -1) return null;
+
+    return decodeURIComponent(
+      parsed.pathname.slice(index + marker.length)
+    );
+
+  } catch {
+    return null;
+  }
+}
+
+async function removeUnusedPhotos(urls) {
+  const paths = urls
+    .map(storagePathFromUrl)
+    .filter(Boolean);
+
+  if (!paths.length) return;
+
+  const { error } = await db.storage
+    .from(BUCKET)
+    .remove(paths);
+
+  if (error) {
+    console.warn("Nettoyage des anciennes photos :", error.message);
+  }
+}
+
+/* =========================================
+   ENREGISTREMENT D'UN PRODUIT
+========================================= */
+
+async function saveProduct() {
+  if (!isAdmin || isSaving) {
+    notify("Connexion administrateur requise.");
+    return;
+  }
+
+  const message = document.getElementById("productMessage");
+
+  const id = document.getElementById("editId").value;
+  const name = document.getElementById("pName").value.trim();
+  const description = document.getElementById("pDescription").value.trim();
+  const price = Number(document.getElementById("pPrice").value);
+  const stock = Number(document.getElementById("pStock").value);
+  const category = document.getElementById("pCategory").value.trim();
+  const active = document.getElementById("pActive").checked;
+
+  if (
+    !name ||
+    !category ||
+    !Number.isFinite(price) ||
+    price < 0 ||
+    !Number.isInteger(stock) ||
+    stock < 0
+  ) {
+    message.textContent =
+      "Vérifie le nom, la catégorie, le prix et le stock.";
+    return;
+  }
+
+  if (editingPhotos.length + selectedFiles.length > MAX_PHOTOS) {
+    message.textContent = "Maximum " + MAX_PHOTOS + " photos.";
+    return;
+  }
+
+  for (const file of selectedFiles) {
+    if (
+      !file.type.startsWith("image/") ||
+      file.size > MAX_FILE_SIZE
+    ) {
+      message.textContent = "Une photo est invalide ou dépasse 5 Mo.";
+      return;
+    }
+  }
+
+  isSaving = true;
+
+  const button = document.querySelector(
+    "#adminFormTab .btn-primary"
+  );
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Enregistrement...";
+  }
+
+  const uploadedUrls = [];
+  const photoUrls = [...editingPhotos];
+
+  try {
+    for (let i = 0; i < selectedFiles.length; i++) {
+      const file = selectedFiles[i];
+
+      message.textContent =
+        "Envoi de la photo " + (i + 1) +
+        " sur " + selectedFiles.length + "...";
+
+      const path = createUniqueName(file);
+
+      const { error: uploadError } = await db.storage
+        .from(BUCKET)
+        .upload(path, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = db.storage
+        .from(BUCKET)
+        .getPublicUrl(path);
+
+      const url = safeImage(urlData?.publicUrl);
+
+      if (!url) {
+        throw new Error("Impossible de récupérer l'adresse de la photo.");
+      }
+
+      uploadedUrls.push(url);
+      photoUrls.push(url);
+    }
+
+    message.textContent = "Enregistrement du produit...";
+
+    const record = {
+      name,
+      description,
+      price,
+      stock,
+      category,
+      active,
+      image_urls: photoUrls,
+      image_url: photoUrls[0] || null
+    };
+
+    let result;
+
+    if (id) {
+      result = await db
+        .from("products")
+        .update(record)
+        .eq("id", id);
+    } else {
+      result = await db
+        .from("products")
+        .insert(record);
+    }
+
+    if (result.error) throw result.error;
+
+    /* Nettoyage des photos retirées du produit */
+    const removedPhotos = originalPhotos.filter(
+      oldUrl => !photoUrls.includes(oldUrl)
+    );
+
+    if (removedPhotos.length) {
+      await removeUnusedPhotos(removedPhotos);
+    }
+
+    message.textContent = "Produit enregistré avec succès.";
+
+    resetProductForm();
+
+    await loadProducts();
+    await loadAdminProducts();
+
+    adminTab("list");
+
+    notify("Catalogue MAISON TECH mis à jour.");
+
+  } catch (error) {
+    console.error("Enregistrement produit :", error);
+
+    /* Supprime les photos envoyées si l'enregistrement échoue */
+    if (uploadedUrls.length) {
+      await removeUnusedPhotos(uploadedUrls);
+    }
+
+    message.textContent =
+      "Erreur : " + (error.message || "Enregistrement impossible.");
+
+  } finally {
+    isSaving = false;
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Enregistrer";
+    }
+  }
+}
+
+/* =========================================
+   SUPPRESSION D'UN PRODUIT
+========================================= */
+
+async function deleteProduct(id) {
+  if (!isAdmin) return;
+
+  if (!confirm("Confirmer la suppression de ce produit ?")) {
+    return;
+  }
+
+  try {
+    const { data, error: readError } = await db
+      .from("products")
+      .select("image_url,image_urls")
+      .eq("id", id)
+      .single();
+
+    if (readError) throw readError;
+
+    const photos = productPhotos(data);
+
+    const { error } = await db
+      .from("products")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    if (photos.length) {
+      await removeUnusedPhotos(photos);
+    }
+
+    favorites = favorites.filter(item => item !== id);
+    cart = cart.filter(item => item.id !== id);
+
+    saveStorage("mt_favorites", favorites);
+    saveStorage("mt_cart", cart);
+
+    await loadProducts();
+    await loadAdminProducts();
+
+    notify("Produit supprimé.");
+
+  } catch (error) {
+    notify("Suppression impossible : " + error.message);
+  }
+}
+
+/* =========================================
+   ÉCOUTE DE LA SESSION SUPABASE
+========================================= */
+
+db.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+    setTimeout(() => checkAdmin(), 0);
+  }
 });
 
-newFiles.forEach((file,index)=>{
-const item=document.createElement("div");
-item.className="photo-preview-item";
-const img=document.createElement("img");
-img.src=URL.createObjectURL(file);
-img.alt="Nouvelle photo "+(index+1);
-const label=document.createElement("span");
-label.textContent="Nouvelle photo "+(index+1);
-item.append(img,label);
-preview.appendChild(item);
-});
-}
-
-function previewPhoto(event){
-const files=[...(event.target.files||[])];
-if(editingPhotos.length+files.length>MAX_PHOTOS){
-notify("Maximum "+MAX_PHOTOS+" photos par produit. Tu as déjà "+editingPhotos.length+" photo(s).");
-event.target.value="";
-renderPhotoPreview();
-return;
-}
-for(const file of files){
-if(!file.type.startsWith("image/")){
-notify("Un fichier sélectionné n'est pas une image.");
-event.target.value="";
-renderPhotoPreview();
-return;
-}
-if(file.size>MAX_FILE_SIZE){
-notify("Chaque photo doit faire moins de 5 Mo.");
-event.target.value="";
-renderPhotoPreview();
-return;
-}
-}
-renderPhotoPreview(files);
-}
-
-/* Réinitialiser le formulaire */
-function resetProductForm(){
-["editId","pName","pDescription","pPrice","pCategory"].forEach(id=>{
-document.getElementById(id).value="";
-});
-document.getElementById("pStock").value=10;
-document.getElementById("pActive").checked=true;
-document.getElementById("pImage").value="";
-editingPhotos=[];
-renderPhotoPreview();
-document.getElementById("formTitle").textContent="Ajouter un produit";
-document.getElementById("productMessage").textContent="";
-}
-
-/* Modifier un produit et conserver ses photos */
-async function editProduct(id){
-const {data,error}=await db.from("products").select("*").eq("id",id).single();
-if(error){notify("Impossible de charger le produit : "+error.message);return;}
-
-document.getElementById("editId").value=data.id;
-document.getElementById("pName").value=data.name||"";
-document.getElementById("pDescription").value=data.description||"";
-document.getElementById("pPrice").value=data.price||0;
-document.getElementById("pStock").value=data.stock??0;
-document.getElementById("pCategory").value=data.category||"";
-document.getElementById("pActive").checked=!!data.active;
-document.getElementById("pImage").value="";
-
-/* Garde toutes les photos déjà enregistrées */
-editingPhotos=productPhotos(data);
-renderPhotoPreview();
-
-document.getElementById("formTitle").textContent="Modifier le produit";
-adminTab("form");
-}
-
-/* Enregistrer un produit avec plusieurs images */
-async function saveProduct(){
-if(!isAdmin){notify("Connexion administrateur requise.");return;}
-
-const message=document.getElementById("productMessage");
-const id=document.getElementById("editId").value;
-const name=document.getElementById("pName").value.trim();
-const description=document.getElementById("pDescription").value.trim();
-const price=Number(document.getElementById("pPrice").value);
-const stock=Number(document.getElementById("pStock").value);
-const category=document.getElementById("pCategory").value.trim();
-const active=document.getElementById("pActive").checked;
-const files=[...(document.getElementById("pImage").files||[])];
-
-if(!name||!category||!Number.isFinite(price)||price<0||
-!Number.isInteger(stock)||stock<0){
-message.textContent="Vérifie le nom, la catégorie, le prix et le stock.";
-return;
-}
-
-if(editingPhotos.length+files.length>MAX_PHOTOS){
-message.textContent="Maximum "+MAX_PHOTOS+" photos par produit.";
-return;
-}
-
-for(const file of files){
-if(!file.type.startsWith("image/")||file.size>MAX_FILE_SIZE){
-message.textContent="Une image est invalide ou dépasse 5 Mo.";
-return;
-}
-}
-
-message.textContent="Préparation de l'enregistrement...";
-const photoUrls=[...editingPhotos];
-
-for(let i=0;i<files.length;i++){
-const file=files[i];
-message.textContent="Envoi de la photo "+(i+1)+" sur "+files.length+"...";
-
-const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"")||"jpg";
-const unique=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
-const path=unique+"."+ext;
-
-const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{
-cacheControl:"3600",
-upsert:false,
-contentType:file.type
-});
-
-if(uploadError){
-message.textContent="Erreur photo : "+uploadError.message;
-return;
-}
-
-const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(path);
-if(urlData?.publicUrl)photoUrls.push(urlData.publicUrl);
-}
-
-/* image_url reste la première photo pour compatibilité.
-   image_urls contient toute la galerie. */
-const record={
-name,
-description,
-price,
-stock,
-category,
-active,
-image_urls:photoUrls,
-image_url:photoUrls[0]||null
-};
-
-message.textContent="Enregistrement du produit...";
-let result;
-if(id){
-result=await db.from("products").update(record).eq("id",id);
-}else{
-result=await db.from("products").insert(record);
-}
-
-if(result.error){
-message.textContent="Erreur Supabase : "+result.error.message;
-return;
-}
-
-message.textContent="Produit enregistré.";
-resetProductForm();
-await loadProducts();
-await loadAdminProducts();
-adminTab("list");
-notify("Catalogue MAISON TECH mis à jour.");
-}
-
-async function deleteProduct(id){
-if(!isAdmin)return;
-if(!confirm("Confirmer la suppression de ce produit ?"))return;
-const {error}=await db.from("products").delete().eq("id",id);
-if(error){notify("Suppression impossible : "+error.message);return;}
-await loadProducts();
-await loadAdminProducts();
-notify("Produit supprimé.");
-}
-
-db.auth.onAuthStateChange((event)=>{
-if(event==="SIGNED_IN"||event==="SIGNED_OUT"){
-setTimeout(checkAdmin,0);
-}
-});
+/* =========================================
+   DÉMARRAGE
+========================================= */
 
 updateCounts();
 loadProducts();
 checkAdmin();
+
+</script>
 </script>
 </body>
 </html>
