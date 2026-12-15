@@ -1118,6 +1118,56 @@ function previewPhoto(event){
   preview.src=URL.createObjectURL(file);
   preview.style.display="block";
 }
+.photo-gallery-preview,
+.detail-thumbnails {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.photo-gallery-preview img {
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:9px;
+  border:1px solid var(--line);
+}
+
+.detail-gallery-main {
+  width:100%;
+  height:420px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.detail-gallery-main img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.detail-thumbnails img {
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border:2px solid transparent;
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.detail-thumbnails img.selected {
+  border-color:var(--cyan);
+}
+
+@media(max-width:650px) {
+  .detail-gallery-main,
+  .detail-gallery-main img {
+    height:300px;
+  }
+}
 function resetProductForm(){
   ["editId","pName","pDescription","pPrice","pCategory"].forEach(id=>{
     document.getElementById(id).value="";
