@@ -1,905 +1,942 @@
 
-
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090c16">
+<title>MAISON TECH — Technology without limits</title>
+<meta name="description" content="MAISON TECH : découvrez une nouvelle génération d'accessoires technologiques.">
 
-<meta name="theme-color" content="#080808">
-
-<title>MAISON LUXE | Boutique technologique</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-:root{--bg:#090909;--panel:#141414;--gold:#c6a15b;--white:#f5f1e8;--muted:#aaa;--line:#303030}
-
-*{box-sizing:border-box}
-
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-
-button,input,select,textarea{font:inherit}
-
+:root{
+--bg:#090c16;--bg2:#0e1322;--panel:#121a2b;--panel2:#172238;
+--white:#f5f7ff;--muted:#909bb2;--line:rgba(255,255,255,.09);
+--blue:#4b8cff;--cyan:#55e5ef;--violet:#9567ff;
+--radius:20px;--shadow:0 20px 60px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-
-header{position:sticky;top:0;z-index:10;background:#090909f5;border-bottom:1px solid var(--line)}
-
-.nav{max-width:1200px;margin:auto;padding:15px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-
-.logo{font-family:Georgia,serif;color:var(--gold);font-size:22px;letter-spacing:4px;font-weight:bold}
-
-nav{display:flex;gap:8px;flex-wrap:wrap}
-
-nav button{background:none;border:0;color:white;padding:8px;font-size:13px}
-
-nav button:hover{color:var(--gold)}
-
-.container{max-width:1200px;margin:auto;padding:35px 4%}
-
-.hero{padding:90px 8%;min-height:420px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 50%,#4b3a21,#17130d 35%,#090909 75%)}
-
-.hero-content{max-width:620px}
-
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
-
-h1,h2,h3{font-family:Georgia,serif}
-
-h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:20px 0}
-
-h2{font-size:32px}
-
-p{line-height:1.6}
-
-.muted{color:var(--muted)}
-
-.btn{background:var(--gold);color:#111;border:1px solid var(--gold);padding:11px 17px;font-weight:bold;border-radius:2px}
-
-.btn:hover{background:transparent;color:var(--gold)}
-
-.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 14px}
-
-.btn-danger{background:#612626;color:white;border:0;padding:9px}
-
-.btn-small{padding:8px 11px;font-size:12px}
-
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-
-.card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
-
-.product-img{width:100%;height:205px;object-fit:cover;background:#222;display:block}
-
-.placeholder{height:205px;display:grid;place-items:center;background:radial-gradient(circle,#493b26,#15120e 70%);color:var(--gold);font:50px Georgia}
-
-.card-body{padding:16px}
-
-.card h3{margin:5px 0}
-
-.price{color:var(--gold);font-weight:bold;font-size:18px}
-
-.tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:2px}
-
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-
-.actions button{font-size:12px}
-
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-
-.toolbar>*{flex:1;min-width:140px}
-
-input,select,textarea{background:#202020;color:white;border:1px solid #444;padding:12px;width:100%;border-radius:2px}
-
-textarea{min-height:100px}
-
-label{display:block;margin:12px 0 5px;color:#ddd;font-size:13px}
-
-.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:15px 0}
-
-.page{display:none;min-height:65vh}
-
-.page.active{display:block}
-
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-
-.stat{background:#1b1b1b;border:1px solid var(--line);padding:17px}
-
-.stat strong{display:block;color:var(--gold);font-size:25px;margin-top:8px}
-
-table{width:100%;border-collapse:collapse;font-size:13px}
-
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-
-th{color:var(--gold)}
-
-.table-wrap{overflow-x:auto}
-
-footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:13px}
-
-footer button{background:none;color:var(--gold);border:0;margin:8px}
-
-.notice{border-left:3px solid var(--gold);padding:12px;background:#1b1812;color:#ddd}
-
-.hidden{display:none!important}
-
-.badge{color:var(--gold);font-size:12px}
-
-.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-
-.qty{width:75px}
-
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:60px 6%}}
-
-@media(max-width:480px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.nav{align-items:flex-start}.logo{font-size:19px}nav button{padding:7px 5px}.container{padding:25px 4%}}
-
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.container{width:min(1200px,90%);margin:auto}
+.announcement{background:#101a30;border-bottom:1px solid var(--line);text-align:center;padding:10px;font-size:10px;letter-spacing:2px;color:#bdc9e1;text-transform:uppercase}
+.announcement span{color:var(--cyan)}
+header{height:82px;position:sticky;top:0;z-index:50;background:rgba(9,12,22,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:700;letter-spacing:2px;white-space:nowrap}
+.brand span{color:var(--cyan)}
+.brand small{display:block;font:9px "DM Sans",sans-serif;letter-spacing:4px;color:var(--muted);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links button,.nav-actions button{background:none;border:0;color:#d5dced;font-size:12px;transition:.2s}
+.nav-links button:hover,.nav-actions button:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-actions button{white-space:nowrap}
+.menu-toggle{display:none}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(85,229,239,.25);background:rgba(85,229,239,.07);border-radius:30px;padding:9px 14px;color:var(--cyan);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hero{position:relative;overflow:hidden;min-height:620px;display:flex;align-items:center;background:radial-gradient(ellipse at 76% 45%,rgba(65,104,255,.25),transparent 38%),radial-gradient(ellipse at 90% 15%,rgba(149,103,255,.19),transparent 32%),linear-gradient(130deg,#090c16 30%,#111b35 100%);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(130,160,220,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(130,160,220,.16) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to right,transparent,#000)}
+.hero-content{position:relative;z-index:2;width:min(1200px,90%);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:80px 0}
+.hero-copy{max-width:600px}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(45px,6.4vw,82px);font-weight:600;line-height:1.03;letter-spacing:-4px;margin:25px 0}
+.gradient-text{background:linear-gradient(95deg,#64e6f1,#7e9cff 55%,#b28aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{color:#a6b2cb;font-size:15px;line-height:1.9;max-width:480px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn-primary,.btn-outline{padding:15px 22px;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:.25s}
+.btn-primary{background:linear-gradient(100deg,var(--blue),#7657e8);border:1px solid transparent;color:white;box-shadow:0 10px 35px rgba(75,140,255,.25)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(75,140,255,.4)}
+.btn-outline{background:rgba(255,255,255,.03);border:1px solid var(--line);color:white}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-visual{min-height:420px;position:relative;display:flex;align-items:center;justify-content:center}
+.orbit{position:absolute;width:min(410px,90%);aspect-ratio:1;border:1px solid rgba(105,153,255,.22);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 70px rgba(77,125,255,.08),inset 0 0 60px rgba(77,125,255,.07)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(85,229,239,.14);border-radius:50%;inset:35px}
+.orbit:after{inset:75px;border-color:rgba(149,103,255,.2)}
+.tech-object{width:260px;height:310px;position:relative;z-index:2;border-radius:34px;background:linear-gradient(145deg,#243d68,#11182a 55%,#202c49);border:1px solid rgba(130,175,255,.4);transform:rotate(-12deg);box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 55px rgba(75,140,255,.22);display:flex;align-items:center;justify-content:center}
+.tech-object:before{content:"";position:absolute;inset:12px;border-radius:25px;border:1px solid rgba(255,255,255,.12)}
+.tech-symbol{font-family:"Space Grotesk",sans-serif;font-size:100px;font-weight:700;color:#d8faff;text-shadow:0 0 40px rgba(85,229,239,.8)}
+.float-card{position:absolute;z-index:3;background:rgba(17,28,49,.88);border:1px solid rgba(141,174,255,.2);padding:13px 16px;border-radius:13px;box-shadow:var(--shadow);backdrop-filter:blur(15px)}
+.float-card small{display:block;font-size:9px;color:var(--muted);letter-spacing:1px}
+.float-card strong{font-size:12px;display:block;margin-top:5px}
+.float-one{top:11%;right:0}.float-two{bottom:12%;left:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:45px;max-width:470px}
+.stat{border-left:2px solid var(--blue);padding-left:13px}
+.stat strong{display:block;font:24px "Space Grotesk"}.stat span{font-size:10px;color:var(--muted)}
+.section{padding:88px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:32px}
+.section-title{font:600 clamp(28px,4vw,42px) "Space Grotesk";letter-spacing:-1.5px}
+.section-sub{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.7}
+.text-link{border:0;background:none;color:var(--cyan);font-size:11px;letter-spacing:1px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category-card{text-align:left;min-height:155px;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#141f36,#0e1423);transition:.25s;position:relative;overflow:hidden;color:white}
+.category-card:after{content:"";position:absolute;width:120px;height:120px;right:-40px;bottom:-55px;border-radius:50%;background:var(--glow,rgba(75,140,255,.2));filter:blur(15px)}
+.category-card:hover{transform:translateY(-5px);border-color:rgba(85,229,239,.4)}
+.category-icon{font-size:25px;margin-bottom:20px;display:block}
+.category-card strong{font:600 15px "Space Grotesk";display:block}
+.category-card small{font-size:10px;color:var(--muted);display:block;margin-top:7px}
+.product-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.search-box,.filter-select{border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:10px;padding:13px 15px;font-size:12px}
+.search-box{flex:1;min-width:190px}.filter-select{min-width:160px}
+.search-box::placeholder{color:#77839b}
+.products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.product-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s;position:relative}
+.product-card:hover{transform:translateY(-6px);border-color:rgba(85,229,239,.3);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.product-visual{height:230px;background:radial-gradient(circle at 50% 45%,rgba(79,131,255,.22),transparent 60%),linear-gradient(145deg,#1b2945,#10182a);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.product-visual img{width:100%;height:100%;object-fit:cover}
+.product-placeholder{font:700 55px "Space Grotesk";color:rgba(173,218,255,.8);text-shadow:0 0 35px rgba(75,140,255,.5)}
+.product-tag{position:absolute;top:13px;left:13px;padding:7px 10px;border-radius:5px;background:rgba(8,13,25,.8);color:var(--cyan);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.fav-button{position:absolute;top:10px;right:10px;border:1px solid rgba(255,255,255,.15);background:rgba(8,13,25,.75);color:white;width:34px;height:34px;border-radius:50%;font-size:17px}
+.fav-button.active{color:#ff82b1}
+.product-body{padding:17px}.product-category{font-size:9px;color:var(--cyan);letter-spacing:1.7px;text-transform:uppercase}
+.product-name{font:600 16px "Space Grotesk";margin:8px 0;line-height:1.35}
+.product-description{color:var(--muted);font-size:11px;line-height:1.6;min-height:35px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.product-price{font:700 17px "Space Grotesk"}
+.mini-add{background:rgba(75,140,255,.15);color:#9fc1ff;border:1px solid rgba(75,140,255,.35);padding:9px 12px;border-radius:8px;font-size:10px}
+.mini-add:hover{background:var(--blue);color:white}
+.empty-state{padding:45px 15px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);text-align:center;grid-column:1/-1;font-size:13px}
+.ai-banner{padding:48px;border:1px solid rgba(126,120,255,.2);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 85% 30%,rgba(133,92,255,.22),transparent 35%),linear-gradient(110deg,#121a30,#151b35);display:flex;align-items:center;justify-content:space-between;gap:30px}
+.ai-banner h2{font:600 clamp(25px,4vw,37px) "Space Grotesk";margin:15px 0}
+.ai-banner p{font-size:12px;color:#a8b2c8;line-height:1.8;max-width:540px}
+.ai-orb{flex:0 0 145px;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a1f8ff,#497dff 35%,#7043dc 70%,#151b35);box-shadow:0 0 65px rgba(94,126,255,.36);position:relative}
+.ai-orb:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(122,153,255,.35)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.benefit{padding:25px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02)}
+.benefit .icon{font-size:23px;color:var(--cyan)}
+.benefit h3{font:600 16px "Space Grotesk";margin:17px 0 8px}
+.benefit p{font-size:11px;color:var(--muted);line-height:1.8}
+footer{background:#070a12;border-top:1px solid var(--line);padding:55px 0 22px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h4{font:600 11px "Space Grotesk";letter-spacing:2px;margin-bottom:17px}
+footer p,footer a{font-size:11px;color:var(--muted);line-height:2}
+footer a:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:#65718a;font-size:10px}
+.view{display:none;min-height:65vh;padding:65px 0}.view.active{display:block}
+.page-heading{margin-bottom:30px}
+.page-heading h1{font:600 clamp(32px,5vw,48px) "Space Grotesk"}
+.page-heading p{color:var(--muted);font-size:12px;margin-top:10px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.detail-gallery{min-width:0}
+.detail-image{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:400px}
+.detail-image img{width:100%;height:100%;min-height:400px;max-height:600px;object-fit:contain;background:#10182a}
+.detail-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.gallery-thumb{width:75px;height:75px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel);padding:0;opacity:.7}
+.gallery-thumb.active,.gallery-thumb:hover{border:2px solid var(--cyan);opacity:1}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.detail-copy h1{font:600 38px "Space Grotesk";margin:15px 0}
+.detail-copy p{font-size:13px;color:var(--muted);line-height:1.9;margin:20px 0}
+.detail-price{font:700 27px "Space Grotesk"}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px;margin:15px 0}
+.notice{background:rgba(85,229,239,.07);border:1px solid rgba(85,229,239,.2);color:#a9dce2;border-radius:10px;padding:13px;font-size:11px;line-height:1.7;margin:15px 0}
+.form-field{margin:14px 0}
+.form-field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#0b1120;color:white;font-size:12px}
+.form-field textarea{min-height:100px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo-preview-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.photo-preview-item{width:90px;height:90px;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b1120}
+.photo-preview-item img{width:100%;height:100%;object-fit:cover}
+.photo-preview-item span{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);font-size:9px;text-align:center;padding:4px}
+.admin-layout{display:grid;grid-template-columns:210px 1fr;gap:20px}
+.admin-menu{padding:15px;background:#10192b;border:1px solid var(--line);border-radius:14px;height:max-content}
+.admin-menu button{display:block;width:100%;padding:13px 10px;background:none;border:0;border-bottom:1px solid var(--line);color:#d5dced;text-align:left;font-size:12px}
+.admin-menu button:hover{color:var(--cyan)}
+.admin-content{min-width:0}.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:11px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--cyan);font-weight:600}
+td img{width:42px;height:42px;object-fit:cover;border-radius:7px}
+.small-btn{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:transparent;color:white;font-size:10px;margin:2px}
+.small-btn.delete{color:#ff8e9b;border-color:rgba(255,100,120,.3)}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px;margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.cart-row p{color:var(--muted);font-size:11px;margin-top:5px}
+.cart-total{font:600 25px "Space Grotesk";margin-top:22px}
+#toast{display:none;position:fixed;z-index:100;left:50%;bottom:22px;transform:translateX(-50%);background:#1d2b48;border:1px solid rgba(85,229,239,.3);color:white;padding:13px 20px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;max-width:90%}
+@media(max-width:900px){
+.nav-links{gap:15px}.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-content{grid-template-columns:1fr 1fr}.hero-visual{min-height:350px}.tech-object{width:210px;height:260px}
+}
+@media(max-width:650px){
+header{height:70px}.brand{font-size:19px}
+.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#0d1424;border-bottom:1px solid var(--line)}
+.nav-links.open{display:flex;flex-direction:column;align-items:stretch}
+.nav-links button{text-align:left;padding:10px}.menu-toggle{display:block!important}
+.nav-actions{gap:11px}.nav-actions button{font-size:10px}
+.hero-content{grid-template-columns:1fr;padding:65px 0 35px}.hero h1{letter-spacing:-2px}
+.hero-visual{min-height:320px}.tech-object{width:180px;height:230px}.tech-symbol{font-size:75px}
+.float-one{right:3%}.float-two{left:3%}.stats{margin-top:30px}
+.section{padding:60px 0}.categories{grid-template-columns:repeat(2,1fr)}
+.category-card{min-height:140px;padding:17px}
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-visual{height:175px}.product-body{padding:12px}
+.product-name{font-size:14px}.product-description{font-size:10px}
+.product-price{font-size:14px}.mini-add{padding:8px;font-size:9px}
+.section-head{align-items:start;flex-direction:column}
+.ai-banner{padding:25px;align-items:flex-start}.ai-orb{width:75px;height:75px;flex-basis:75px}
+.benefits{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:25px}
+.view{padding:45px 0}.detail-layout{grid-template-columns:1fr;gap:25px}
+.detail-image,.detail-image img{min-height:280px}
+.detail-copy h1{font-size:30px}.admin-layout{grid-template-columns:1fr}
+.admin-menu{display:flex;overflow-x:auto}.admin-menu button{white-space:nowrap;border:0}
+.form-grid{grid-template-columns:1fr}
+.cart-row{align-items:flex-start;flex-wrap:wrap}
+}
 </style>
-
 </head>
 
 <body>
+<div class="announcement"><span>MAISON TECH</span> — THE FUTURE OF EVERYDAY TECHNOLOGY</div>
 
 <header>
-
-<div class="nav">
-
-<div class="logo">MAISON LUXE</div>
-
-<nav>
-
-<button onclick="page('home')">Accueil</button>
-
-<button onclick="page('shop')">Boutique</button>
-
-<button onclick="page('favorites')">Favoris ♥</button>
-
-<button onclick="page('cart')">Panier (<span id="cartCount">0</span>)</button>
-
-<button onclick="page('orders')">Commandes</button>
-
-<button onclick="page('contact')">Contact</button>
-
-<button onclick="page('admin')">Administration</button>
-
+<div class="container nav">
+<a class="brand" href="#" onclick="showView('home');return false">MAISON <span>TECH</span><small>TECHNOLOGY WITHOUT LIMITS</small></a>
+<nav class="nav-links" id="navLinks">
+<button onclick="showView('home')">Accueil</button>
+<button onclick="showView('shop')">Produits</button>
+<button onclick="showView('about')">À propos</button>
+<button onclick="showView('contact')">Contact</button>
 </nav>
-
+<div class="nav-actions">
+<button onclick="showView('favorites')">♡ <span id="favCount">0</span></button>
+<button onclick="showView('cart')">Panier <span id="cartCount">0</span></button>
+<button onclick="showView('admin')">Admin</button>
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
 </div>
-
+</div>
 </header>
 
 <main>
-
-<section id="home" class="page active">
-
+<section class="view active" id="home" style="padding:0">
 <div class="hero">
-
 <div class="hero-content">
-
-<div class="eyebrow">TECHNOLOGY · ELEGANCE · INNOVATION</div>
-
-<h1>La technologie avec distinction.</h1>
-
-<p>Découvrez une sélection d'accessoires technologiques modernes, élégants et fonctionnels.</p>
-
-<button class="btn" onclick="page('shop')">DÉCOUVRIR LA COLLECTION</button>
-
+<div class="hero-copy">
+<div class="pill"><span class="dot"></span> Explore the next generation</div>
+<h1>La technologie.<br><span class="gradient-text">En mieux.</span></h1>
+<p>Découvrez une sélection d'accessoires technologiques qui associent innovation, design et simplicité. Repensez votre quotidien avec MAISON TECH.</p>
+<div class="hero-buttons">
+<button class="btn-primary" onclick="showView('shop')">Explorer les produits ↗</button>
+<button class="btn-outline" onclick="showView('about')">Notre univers</button>
+</div>
+<div class="stats">
+<div class="stat"><strong>01</strong><span>Design</span></div>
+<div class="stat"><strong>02</strong><span>Innovation</span></div>
+<div class="stat"><strong>03</strong><span>Technologie</span></div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="orbit"></div><div class="tech-object"><div class="tech-symbol">M.</div></div>
+<div class="float-card float-one"><small>FUTURE READY</small><strong>Technology redefined</strong></div>
+<div class="float-card float-two"><small>MAISON TECH</small><strong>Innovation in every detail</strong></div>
+</div>
+</div>
 </div>
 
+<section class="section"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Explore by category</div><h2 class="section-title">Nos univers</h2><p class="section-sub">La technologie sous toutes ses formes.</p></div><button class="text-link" onclick="showView('shop')">Tout découvrir ↗</button></div>
+<div class="categories">
+<button class="category-card" style="--glow:rgba(75,140,255,.3)" onclick="filterCategory('Audio')"><span class="category-icon">◉</span><strong>Audio</strong><small>Écouteurs, casques et son</small></button>
+<button class="category-card" style="--glow:rgba(85,229,239,.25)" onclick="filterCategory('Accessoires')"><span class="category-icon">⌁</span><strong>Accessoires</strong><small>Les essentiels connectés</small></button>
+<button class="category-card" style="--glow:rgba(149,103,255,.3)" onclick="filterCategory('Smart')"><span class="category-icon">◷</span><strong>Smart devices</strong><small>Des objets intelligents</small></button>
+<button class="category-card" style="--glow:rgba(255,145,110,.2)" onclick="filterCategory('Charge')"><span class="category-icon">ϟ</span><strong>Charge & énergie</strong><small>La puissance au quotidien</small></button>
 </div>
+</div></section>
 
-<div class="container">
+<section class="section" style="padding-top:15px"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Selected for you</div><h2 class="section-title">À découvrir</h2><p class="section-sub">Une sélection issue du catalogue MAISON TECH.</p></div><button class="text-link" onclick="showView('shop')">Voir tous les produits ↗</button></div>
+<div class="products-grid" id="homeProducts"><div class="empty-state">Chargement du catalogue...</div></div>
+</div></section>
 
-<h2>Nos produits sélectionnés</h2>
+<section class="section"><div class="container">
+<div class="ai-banner"><div><div class="eyebrow">Technology meets imagination</div><h2>Le futur commence<br>dans votre quotidien.</h2><p>Un univers inspiré par les interfaces technologiques de nouvelle génération : lignes épurées, expériences fluides et design intelligent.</p><button class="btn-primary" onclick="showView('shop')" style="margin-top:22px">Découvrir la collection</button></div><div class="ai-orb"></div></div>
+</div></section>
 
-<p class="muted">Une sélection de notre boutique.</p>
-
-<div id="featured" class="grid"></div>
-
+<section class="section" style="padding-top:5px"><div class="container">
+<div class="section-head"><div><div class="eyebrow">The MAISON TECH standard</div><h2 class="section-title">Notre vision</h2></div></div>
+<div class="benefits">
+<div class="benefit"><div class="icon">✧</div><h3>Design contemporain</h3><p>Une expérience visuelle cohérente, inspirée des nouvelles tendances technologiques.</p></div>
+<div class="benefit"><div class="icon">⌁</div><h3>Innovation utile</h3><p>Des accessoires sélectionnés pour leur utilité et leur place dans le quotidien.</p></div>
+<div class="benefit"><div class="icon">◈</div><h3>Expérience digitale</h3><p>Un catalogue accessible sur mobile, avec une navigation simple et intuitive.</p></div>
 </div>
-
+</div></section>
 </section>
 
-<section id="shop" class="page">
-
-<div class="container">
-
-<h2>Notre boutique</h2>
-
-<p class="muted">Explorez notre collection.</p>
-
-<div class="toolbar">
-
-<input id="search" placeholder="Rechercher un produit..." oninput="renderShop()">
-
-<select id="category" onchange="renderShop()">
-
-<option value="">Toutes les catégories</option>
-
-<option>Chargeurs</option><option>Audio</option><option>Accessoires</option><option>Montres</option>
-
+<section class="view" id="shop"><div class="container">
+<div class="page-heading"><div class="eyebrow">Discover our collection</div><h1>Le catalogue.</h1><p>Découvrez les produits disponibles chez MAISON TECH.</p></div>
+<div class="product-toolbar">
+<input class="search-box" id="searchInput" placeholder="⌕  Rechercher un produit..." oninput="renderShop()">
+<select class="filter-select" id="categoryFilter" onchange="renderShop()"><option value="">Toutes les catégories</option></select>
+<select class="filter-select" id="sortFilter" onchange="renderShop()">
+<option value="default">Trier par défaut</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="name">Nom A–Z</option>
 </select>
+</div>
+<div class="products-grid" id="shopProducts"></div>
+</div></section>
 
-<select id="sorting" onchange="renderShop()">
+<section class="view" id="product"><div class="container">
+<button class="text-link" onclick="showView('shop')">← Retour au catalogue</button>
+<div id="productDetail" style="margin-top:25px"></div>
+</div></section>
 
-<option value="">Ordre par défaut</option>
+<section class="view" id="favorites"><div class="container">
+<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mes favoris.</h1></div>
+<div class="products-grid" id="favoriteProducts"></div>
+</div></section>
 
-<option value="low">Prix croissant</option>
+<section class="view" id="cart"><div class="container">
+<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mon panier.</h1></div>
+<div id="cartItems"></div>
+<div class="notice">Panier de démonstration : les articles sont enregistrés sur cet appareil. Aucun paiement ni achat réel n'est activé sur cette version.</div>
+</div></section>
 
-<option value="high">Prix décroissant</option>
+<section class="view" id="about"><div class="container">
+<div class="page-heading"><div class="eyebrow">Who we are</div><h1>La technologie<br><span class="gradient-text">autrement.</span></h1></div>
+<div class="panel" style="max-width:800px"><p style="font-size:14px;line-height:2;color:#b3bfd5">MAISON TECH est un univers dédié aux accessoires technologiques. Notre ambition est de réunir design contemporain, innovation et simplicité dans une expérience digitale moderne.</p></div>
+</div></section>
 
-</select>
+<section class="view" id="contact"><div class="container">
+<div class="page-heading"><div class="eyebrow">Get in touch</div><h1>Parlons technologie.</h1></div>
+<div class="panel" style="max-width:600px">
+<p style="color:var(--muted);font-size:13px;line-height:1.8">Une question sur le catalogue ou l'univers MAISON TECH ? Contactez notre équipe.</p>
+<p style="margin-top:20px;font-size:13px">Email : contact@maisontech.example</p>
+<p style="font-size:10px;color:var(--muted);margin-top:12px">Adresse provisoire à remplacer par une adresse de contact officielle avant publication.</p>
+</div>
+</div></section>
 
+<section class="view" id="admin"><div class="container">
+<div class="page-heading"><div class="eyebrow">Secure workspace</div><h1>Administration.</h1></div>
+<div id="loginPanel" class="panel" style="max-width:470px">
+<h2 style="font:600 23px 'Space Grotesk'">Connexion administrateur</h2>
+<p style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px">Accède à ton espace de gestion avec le compte administrateur Supabase.</p>
+<div class="form-field"><label>Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Adresse email"></div>
+<div class="form-field"><label>Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mot de passe"></div>
+<button class="btn-primary" onclick="adminLogin()">Se connecter</button>
+<p id="loginMessage" style="font-size:11px;margin-top:15px"></p>
 </div>
 
-<div id="products" class="grid"></div>
-
+<div id="adminDashboard" style="display:none">
+<div class="notice">Espace réservé au compte administrateur autorisé. Les changements sont enregistrés dans Supabase.</div>
+<div class="admin-layout">
+<aside class="admin-menu">
+<button onclick="adminTab('list')">◈ Catalogue</button>
+<button onclick="newProduct()">＋ Ajouter un produit</button>
+<button onclick="adminLogout()">↗ Déconnexion</button>
+</aside>
+<div class="admin-content">
+<div id="adminListTab">
+<h2 style="font:600 22px 'Space Grotesk';margin-bottom:18px">Gestion des produits</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Photo</th><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+<tbody id="adminRows"></tbody>
+</table></div>
 </div>
 
-</section>
-
-<section id="detail" class="page">
-
-<div class="container" id="detailContent"></div>
-
-</section>
-
-<section id="favorites" class="page">
-
-<div class="container"><h2>Mes favoris</h2><div id="favoriteList" class="grid"></div></div>
-
-</section>
-
-<section id="cart" class="page">
-
-<div class="container">
-
-<h2>Mon panier</h2>
-
-<div id="cartList"></div>
-
+<div id="adminFormTab" style="display:none">
+<h2 id="formTitle" style="font:600 22px 'Space Grotesk';margin-bottom:18px">Ajouter un produit</h2>
 <div class="panel">
-
-<h3>Total : <span class="price" id="cartTotal">0</span></h3>
-
-<button class="btn" onclick="page('checkout')">Continuer vers la commande</button>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="checkout" class="page">
-
-<div class="container">
-
-<h2>Commande de démonstration</h2>
-
-<div class="notice">Cette page ne réalise aucun paiement et ne transmet aucune commande réelle. Utilisez uniquement des informations fictives.</div>
-
-<div class="panel">
-
-<form onsubmit="placeOrder(event)">
-
-<label>Nom fictif</label><input id="customer" required>
-
-<label>Email fictif</label><input id="email" type="email" required>
-
-<label>Adresse fictive</label><textarea id="address" required></textarea>
-
-<label>Mode de paiement (simulation)</label>
-
-<select id="payment"><option>Simulation uniquement</option><option>Paiement à la livraison (simulation)</option></select>
-
-<br><br><button class="btn">Créer la commande fictive</button>
-
-</form>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="orders" class="page">
-
-<div class="container">
-
-<h2>Historique des commandes</h2>
-
-<p class="muted">Historique local de démonstration.</p>
-
-<div id="orderList"></div>
-
-<hr>
-
-<h3>Suivre une référence fictive</h3>
-
-<div class="toolbar"><input id="trackRef" placeholder="Exemple : ML-123456"><button class="btn" onclick="trackOrder()">Rechercher</button></div>
-
-<div id="trackingResult"></div>
-
-</div>
-
-</section>
-
-<section id="account" class="page">
-
-<div class="container">
-
-<h2>Espace client démo</h2>
-
-<div class="notice">Cet espace ne possède pas de véritable authentification. Ne saisis aucun mot de passe réel.</div>
-
-<div class="panel">
-
-<label>Nom de démonstration</label><input id="demoName" placeholder="Nom fictif">
-
-<button class="btn" onclick="saveDemoName()">Enregistrer localement</button>
-
-<p id="welcome"></p>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="contact" class="page">
-
-<div class="container">
-
-<h2>Contact</h2>
-
-<p class="muted">Une question sur MAISON LUXE ?</p>
-
-<div class="panel">
-
-<form onsubmit="contactDemo(event)">
-
-<label>Nom</label><input required>
-
-<label>Email</label><input type="email" required>
-
-<label>Message</label><textarea required></textarea>
-
-<button class="btn">Envoyer (simulation)</button>
-
-</form>
-
-<p id="contactResult" class="badge"></p>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="faq" class="page">
-
-<div class="container">
-
-<h2>Questions fréquentes</h2>
-
-<div class="panel"><h3>Comment commander ?</h3><p>Ajoutez les articles au panier puis utilisez le formulaire de démonstration.</p></div>
-
-<div class="panel"><h3>Les paiements sont-ils actifs ?</h3><p>Non. Cette version ne collecte aucun paiement.</p></div>
-
-<div class="panel"><h3>Les photos sont-elles réelles ?</h3><p>Les images sont des illustrations ou des URL ajoutées par l'administrateur. Vérifiez les droits et l'origine des photos avant utilisation.</p></div>
-
-<div class="panel"><h3>Les commandes sont-elles expédiées ?</h3><p>Non. Le suivi est fictif et local.</p></div>
-
-</div>
-
-</section>
-
-<section id="legal" class="page">
-
-<div class="container">
-
-<h2>Informations et confidentialité</h2>
-
-<div class="panel">
-
-<p>MAISON LUXE est ici une démonstration de boutique. Aucun paiement, compte sécurisé ou service de livraison réel n'est fourni.</p>
-
-<p>Les données de test sont conservées dans le stockage local du navigateur. Elles peuvent être effacées depuis les réglages du navigateur.</p>
-
-<p>Avant toute activité commerciale réelle, ajoutez des conditions de vente adaptées, une politique de confidentialité et des coordonnées vérifiées.</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="admin" class="page">
-
-<div class="container">
-
-<h2>Administration MAISON LUXE</h2>
-
-<div class="notice">Espace de démonstration local. Il n'est pas protégé par un véritable système de connexion. Ne l'utilisez pas pour gérer des données ou commandes réelles.</div>
-
-<div id="adminLogin" class="panel">
-
-<h3>Accéder au tableau de bord démo</h3>
-
-<p class="muted">Appuie sur le bouton pour ouvrir la gestion locale. Il ne s'agit pas d'une authentification sécurisée.</p>
-
-<button class="btn" onclick="openAdmin()">Ouvrir l'administration démo</button>
-
-</div>
-
-<div id="adminPanel" class="hidden">
-
-<div class="stat-grid">
-
-<div class="stat">Produits<strong id="statProducts">0</strong></div>
-
-<div class="stat">Commandes fictives<strong id="statOrders">0</strong></div>
-
-<div class="stat">Articles en stock<strong id="statStock">0</strong></div>
-
-<div class="stat">Total simulé<strong id="statRevenue">0</strong></div>
-
-</div>
-
-<div class="panel">
-
-<h3 id="formTitle">Ajouter un produit</h3>
-
-<form onsubmit="saveProduct(event)">
-
 <input type="hidden" id="editId">
-
-<div class="two">
-
-<div><label>Nom du produit</label><input id="pName" required></div>
-
-<div><label>Catégorie</label><select id="pCategory"><option>Chargeurs</option><option>Audio</option><option>Accessoires</option><option>Montres</option></select></div>
-
-<div><label>Prix (USD)</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
-
-<div><label>Stock</label><input id="pStock" type="number" min="0" step="1" required></div>
-
+<div class="form-field"><label>Nom du produit</label><input id="pName" placeholder="Nom du produit"></div>
+<div class="form-field"><label>Description</label><textarea id="pDescription" placeholder="Présente le produit..."></textarea></div>
+<div class="form-grid">
+<div class="form-field"><label>Prix en USD</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="49.99"></div>
+<div class="form-field"><label>Quantité en stock</label><input id="pStock" type="number" min="0" step="1" value="10"></div>
 </div>
-
-<label>Description</label><textarea id="pDescription"></textarea>
-
-<label>Adresse de la photo (URL HTTPS)</label><input id="pImage" type="url" placeholder="https://...">
-
-<br><br>
-
-<button class="btn" id="saveProductButton">Ajouter le produit</button>
-
-<button type="button" class="btn2" onclick="resetProductForm()">Effacer</button>
-
-</form>
-
+<div class="form-field"><label>Catégorie</label><input id="pCategory" placeholder="Ex. Audio, Accessoires, Smart, Charge"></div>
+<div class="form-field">
+<label>Photos du produit — galerie de ton iPhone (8 maximum)</label>
+<input id="pImage" type="file" accept="image/*" multiple onchange="previewPhoto(event)">
+<div id="photoPreview" class="photo-preview-grid"></div>
+<p style="font-size:10px;color:var(--muted);margin-top:9px">Tu peux sélectionner plusieurs photos. Maximum 8 photos au total, 5 Mo par photo. Les photos déjà enregistrées sont conservées lors d'une modification.</p>
 </div>
-
-<div class="panel">
-
-<h3>Gestion des produits</h3>
-
-<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="adminProducts"></tbody></table></div>
-
+<label style="font-size:11px"><input id="pActive" type="checkbox" checked> Afficher ce produit dans la boutique</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+<button class="btn-primary" onclick="saveProduct()">Enregistrer</button>
+<button class="btn-outline" onclick="resetProductForm()">Annuler</button>
 </div>
-
-<div class="panel">
-
-<h3>Gestion des commandes fictives</h3>
-
-<div class="table-wrap"><table><thead><tr><th>Référence</th><th>Client fictif</th><th>Total</th><th>Statut</th><th>Action</th></tr></thead><tbody id="adminOrders"></tbody></table></div>
-
+<p id="productMessage" style="font-size:11px;margin-top:15px"></p>
 </div>
-
-<div class="panel">
-
-<h3>Sauvegarde de démonstration</h3>
-
-<button class="btn2" onclick="exportData()">Exporter les données JSON</button>
-
-<button class="btn-danger" onclick="resetDemo()">Réinitialiser la démo</button>
-
 </div>
-
 </div>
-
 </div>
-
+</div>
+</div>
 </section>
-
 </main>
 
-<footer>
-
-<div class="logo">MAISON LUXE</div>
-
-<p>La technologie avec distinction.</p>
-
-<button onclick="page('about')">À propos</button>
-
-<button onclick="page('faq')">FAQ</button>
-
-<button onclick="page('legal')">Confidentialité & informations</button>
-
-<p>© <span id="year"></span> MAISON LUXE — Démonstration.</p>
-
-</footer>
+<footer><div class="container">
+<div class="footer-grid">
+<div><div class="brand">MAISON <span>TECH</span></div><p style="margin-top:15px;max-width:310px">Technology without limits. Un nouvel univers pour les accessoires technologiques.</p></div>
+<div><h4>EXPLORER</h4><p><a href="#" onclick="showView('shop');return false">Catalogue</a></p><p><a href="#" onclick="showView('about');return false">Notre univers</a></p></div>
+<div><h4>INFORMATION</h4><p><a href="#" onclick="showView('contact');return false">Contact</a></p><p><a href="#" onclick="showView('admin');return false">Administration</a></p></div>
+</div>
+<div class="footer-bottom">© 2026 MAISON TECH. Tous droits réservés.</div>
+</div></footer>
+<div id="toast"></div>
 
 <script>
+/* CONFIGURATION SUPABASE : clé publique uniquement */
+const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
+const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
+const BUCKET="product-images";
+const MAX_PHOTOS=8;
+const MAX_FILE_SIZE=5*1024*1024;
 
-const KEY="maison_luxe_demo_v3";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const initialProducts=[
+let products=[];
+let favorites=JSON.parse(localStorage.getItem("mt_favorites")||"[]");
+let cart=JSON.parse(localStorage.getItem("mt_cart")||"[]");
+let isAdmin=false;
+let editingPhotos=[];
 
-{id:1,name:"Station de recharge 3-en-1",category:"Chargeurs",price:49.99,stock:12,description:"Station de recharge pliable pour appareils compatibles. Vérifiez les caractéristiques du fabricant avant achat.",image:""},
-
-{id:2,name:"Écouteurs sans fil",category:"Audio",price:34.99,stock:18,description:"Écouteurs sans fil au design minimaliste.",image:""},
-
-{id:3,name:"Support téléphone",category:"Accessoires",price:19.99,stock:25,description:"Support pratique pour téléphone.",image:""},
-
-{id:4,name:"Montre connectée",category:"Montres",price:59.99,stock:8,description:"Montre connectée de style contemporain.",image:""},
-
-{id:5,name:"Chargeur compact",category:"Chargeurs",price:24.99,stock:20,description:"Chargeur compact pour appareils compatibles.",image:""},
-
-{id:6,name:"Casque audio",category:"Audio",price:69.99,stock:7,description:"Casque audio au style épuré.",image:""}
-
-];
-
-let data;
-
-try{data=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){data={};}
-
-let products=Array.isArray(data.products)?data.products:initialProducts;
-
-let cart=Array.isArray(data.cart)?data.cart:[];
-
-let favorites=Array.isArray(data.favorites)?data.favorites:[];
-
-let orders=Array.isArray(data.orders)?data.orders:[];
-
-function persist(){
-
-try{localStorage.setItem(KEY,JSON.stringify({products,cart,favorites,orders}));}
-
-catch(e){alert("Stockage local indisponible ou plein.");}
-
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
 }
 
-function money(n){return "$"+Number(n||0).toFixed(2);}
+function safeImage(url){
+if(typeof url!=="string")return "";
+try{
+const parsed=new URL(url);
+return ["https:","http:"].includes(parsed.protocol)?escapeHTML(url):"";
+}catch{return ""}
+}
 
-function page(id){
+/* Compatibilité avec les produits qui ont une seule ancienne photo */
+function productPhotos(product){
+if(!product)return [];
+const list=[
+...(Array.isArray(product.image_urls)?product.image_urls:[]),
+product.image_url
+].filter(Boolean);
+return [...new Set(list.map(url=>String(url)).filter(url=>safeImage(url)))].slice(0,MAX_PHOTOS);
+}
 
-document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+function money(value){return "$"+Number(value||0).toFixed(2)}
 
-const target=document.getElementById(id);
+function notify(message){
+const box=document.getElementById("toast");
+box.textContent=message;
+box.style.display="block";
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>box.style.display="none",3000);
+}
 
-if(target)target.classList.add("active");
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("open");
+}
 
-window.scrollTo(0,0);
-
+function showView(id){
+document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
+const page=document.getElementById(id);
+if(page)page.classList.add("active");
+document.getElementById("navLinks").classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
 if(id==="shop")renderShop();
-
-if(id==="cart")renderCart();
-
 if(id==="favorites")renderFavorites();
-
-if(id==="orders")renderOrders();
-
-if(id==="admin")renderAdmin();
-
+if(id==="cart")renderCart();
+if(id==="admin")checkAdmin();
 }
 
-function safe(text){
-
-return String(text??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
+function updateCounts(){
+document.getElementById("favCount").textContent=favorites.length;
+document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
 }
 
-function imageHTML(p){
-
-if(p.image && /^https:\/\/[^ ]+/i.test(p.image)){
-
-return '<img class="product-img" loading="lazy" src="'+safe(p.image)+'" alt="'+safe(p.name)+'" onerror="this.outerHTML=\'<div class=placeholder>ML</div>\'">';
-
+/* Image principale sur les cartes du catalogue */
+function imageMarkup(product){
+const photos=productPhotos(product);
+const url=safeImage(photos[0]);
+if(url)return `<img src="${url}" alt="${escapeHTML(product.name)}" loading="lazy">`;
+return '<div class="product-placeholder">MT</div>';
 }
 
-return '<div class="placeholder">ML</div>';
-
+function productCard(product){
+const active=favorites.includes(product.id);
+return `
+<article class="product-card">
+<div class="product-visual" role="button" tabindex="0"
+onclick="openProduct('${escapeHTML(product.id)}')"
+onkeydown="if(event.key==='Enter')openProduct('${escapeHTML(product.id)}')">
+${imageMarkup(product)}
+<span class="product-tag">${escapeHTML(product.category||"Technology")}</span>
+<button class="fav-button ${active?"active":""}"
+onclick="event.stopPropagation();toggleFavorite('${escapeHTML(product.id)}')"
+aria-label="Ajouter aux favoris">${active?"♥":"♡"}</button>
+</div>
+<div class="product-body">
+<div class="product-category">${escapeHTML(product.category||"MAISON TECH")}</div>
+<div class="product-name">${escapeHTML(product.name)}</div>
+<div class="product-description">${escapeHTML(product.description||"Découvrez ce produit dans notre collection.")}</div>
+<div class="product-bottom">
+<span class="product-price">${money(product.price)}</span>
+<button class="mini-add" onclick="addToCart('${escapeHTML(product.id)}')">＋ Ajouter</button>
+</div>
+</div>
+</article>`;
 }
 
-function productCard(p){
+/* Chargement du catalogue public */
+async function loadProducts(){
+const {data,error}=await db.from("products")
+.select("id,name,description,price,image_url,image_urls,category,stock,active")
+.eq("active",true)
+.order("created_at",{ascending:false});
 
-return '<article class="card">'+imageHTML(p)+'<div class="card-body"><div class="tag">'+safe(p.category)+'</div><h3>'+safe(p.name)+'</h3><p class="muted">'+safe(p.description).slice(0,85)+'</p><div class="price">'+money(p.price)+'</div><div class="actions"><button class="btn btn-small" onclick="detail('+p.id+')">Voir</button><button class="btn2 btn-small" onclick="addCart('+p.id+')">Ajouter</button><button class="btn2 btn-small" onclick="toggleFavorite('+p.id+')">♥</button></div></div></article>';
-
+if(error){
+console.error(error);
+document.getElementById("homeProducts").innerHTML='<div class="empty-state">Le catalogue est momentanément indisponible. Vérifie la connexion Supabase et la colonne image_urls.</div>';
+document.getElementById("shopProducts").innerHTML='<div class="empty-state">Impossible de charger les produits.</div>';
+return;
 }
 
-function renderFeatured(){
+products=data||[];
+renderHome();
+renderShop();
+renderFavorites();
+renderCart();
+updateCategoryOptions();
+}
 
-document.getElementById("featured").innerHTML=products.slice(0,3).map(productCard).join("");
+function renderHome(){
+const list=products.slice(0,4);
+document.getElementById("homeProducts").innerHTML=list.length
+?list.map(productCard).join("")
+:'<div class="empty-state">Les nouveaux produits seront bientôt disponibles.</div>';
+}
 
+function updateCategoryOptions(){
+const select=document.getElementById("categoryFilter");
+const previous=select.value;
+const categories=[...new Set(products.map(p=>p.category).filter(Boolean))];
+select.innerHTML='<option value="">Toutes les catégories</option>'+
+categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+if(categories.includes(previous))select.value=previous;
 }
 
 function renderShop(){
-
-let list=[...products];
-
-const q=(document.getElementById("search")?.value||"").toLowerCase();
-
-const cat=document.getElementById("category")?.value||"";
-
-const sort=document.getElementById("sorting")?.value||"";
-
-list=list.filter(p=>(p.name+" "+p.description).toLowerCase().includes(q)&&(!cat||p.category===cat));
-
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-
-document.getElementById("products").innerHTML=list.length?list.map(productCard).join():"<p>Aucun produit trouvé.</p>";
-
+const search=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
+const category=document.getElementById("categoryFilter")?.value||"";
+const sort=document.getElementById("sortFilter")?.value||"default";
+let list=products.filter(p=>
+(p.name||"").toLowerCase().includes(search)&&
+(!category||p.category===category)
+);
+if(sort==="priceAsc")list.sort((a,b)=>Number(a.price)-Number(b.price));
+if(sort==="priceDesc")list.sort((a,b)=>Number(b.price)-Number(a.price));
+if(sort==="name")list.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+document.getElementById("shopProducts").innerHTML=list.length
+?list.map(productCard).join("")
+:'<div class="empty-state">Aucun produit ne correspond à ta recherche.</div>';
 }
 
-function detail(id){
-
-const p=products.find(x=>x.id===id);if(!p)return;
-
-document.getElementById("detailContent").innerHTML=
-
-'<button class="btn2" onclick="page(\'shop\')">← Retour</button><div class="two" style="margin-top:25px"><div>'+imageHTML(p)+'</div><div><div class="tag">'+safe(p.category)+'</div><h2>'+safe(p.name)+'</h2><p>'+safe(p.description)+'</p><h2 class="price">'+money(p.price)+'</h2><p>Stock de démonstration : '+p.stock+'</p><button class="btn" onclick="addCart('+p.id+')">Ajouter au panier</button><button class="btn2" onclick="toggleFavorite('+p.id+')">Ajouter aux favoris</button></div></div>';
-
-page("detail");
-
+function filterCategory(category){
+showView("shop");
+const select=document.getElementById("categoryFilter");
+const option=[...select.options].find(o=>o.value.toLowerCase().includes(category.toLowerCase()));
+select.value=option?option.value:"";
+renderShop();
 }
 
-function addCart(id){
+/* Galerie photo de la fiche produit */
+function openProduct(id){
+const p=products.find(item=>item.id===id);
+if(!p)return;
+const photos=productPhotos(p);
+const firstPhoto=photos.length?safeImage(photos[0]):"";
 
-const p=products.find(x=>x.id===id);if(!p)return;
+const gallery=firstPhoto?`
+<div class="detail-gallery">
+<div class="detail-image">
+<img id="detailMainImage" src="${firstPhoto}" alt="${escapeHTML(p.name)}">
+</div>
+${photos.length>1?`
+<div class="detail-thumbs">
+${photos.map((url,index)=>`
+<button class="gallery-thumb ${index===0?"active":""}" onclick="setDetailImage(this)" aria-label="Afficher la photo ${index+1}">
+<img src="${safeImage(url)}" alt="Photo ${index+1}">
+</button>`).join("")}
+</div>`:""}
+</div>`:`
+<div class="detail-gallery">
+<div class="detail-image"><div class="product-placeholder">MT</div></div>
+</div>`;
 
-const line=cart.find(x=>x.id===id);
-
-if(line)line.qty++;else cart.push({id,qty:1});
-
-persist();updateCount();alert("Produit ajouté au panier.");
-
+document.getElementById("productDetail").innerHTML=`
+<div class="detail-layout">
+${gallery}
+<div class="detail-copy">
+<div class="eyebrow">${escapeHTML(p.category||"Technology")}</div>
+<h1>${escapeHTML(p.name)}</h1>
+<div class="detail-price">${money(p.price)}</div>
+<p>${escapeHTML(p.description||"Un produit sélectionné par MAISON TECH.")}</p>
+<p>${Number(p.stock)>0?"Disponibilité affichée au catalogue.":"Stock non disponible."}</p>
+<div class="detail-actions">
+<button class="btn-primary" onclick="addToCart('${escapeHTML(p.id)}')">Ajouter au panier</button>
+<button class="btn-outline" onclick="toggleFavorite('${escapeHTML(p.id)}')">♡ Favoris</button>
+</div>
+</div>
+</div>`;
+showView("product");
 }
 
-function updateCount(){
-
-document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
-
+function setDetailImage(button){
+const image=button.querySelector("img");
+const main=document.getElementById("detailMainImage");
+if(!image||!main)return;
+main.src=image.src;
+document.querySelectorAll(".gallery-thumb").forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
 }
-
-function renderCart(){
-
-let total=0;
-
-const html=cart.map(line=>{
-
-const p=products.find(x=>x.id===line.id);if(!p)return "";
-
-total+=p.price*line.qty;
-
-return '<div class="panel"><div class="two"><div><h3>'+safe(p.name)+'</h3><p class="price">'+money(p.price)+'</p></div><div><label>Quantité</label><input class="qty" type="number" min="1" value="'+line.qty+'" onchange="changeQty('+p.id+',this.value)"><button class="btn-danger" onclick="removeCart('+p.id+')">Supprimer</button></div></div></div>';
-
-}).join("");
-
-document.getElementById("cartList").innerHTML=html||"<p>Votre panier est vide.</p>";
-
-document.getElementById("cartTotal").textContent=money(total);
-
-}
-
-function changeQty(id,value){
-
-const line=cart.find(x=>x.id===id);if(!line)return;
-
-line.qty=Math.max(1,Math.min(99,parseInt(value)||1));persist();renderCart();updateCount();
-
-}
-
-function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();renderCart();updateCount();}
 
 function toggleFavorite(id){
-
 favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-
-persist();renderFavorites();alert("Favoris mis à jour.");
-
+localStorage.setItem("mt_favorites",JSON.stringify(favorites));
+updateCounts();renderHome();renderShop();renderFavorites();
+notify("Favoris mis à jour.");
 }
 
 function renderFavorites(){
-
 const list=products.filter(p=>favorites.includes(p.id));
-
-document.getElementById("favoriteList").innerHTML=list.length?list.map(productCard).join():"<p>Aucun favori enregistré.</p>";
-
+document.getElementById("favoriteProducts").innerHTML=list.length
+?list.map(productCard).join("")
+:'<div class="empty-state">Tu n’as pas encore ajouté de favoris.</div>';
 }
 
-function placeOrder(e){
-
-e.preventDefault();if(!cart.length){alert("Le panier est vide.");return;}
-
-const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return p?{name:p.name,price:p.price,qty:x.qty}:null;}).filter(Boolean);
-
-const total=items.reduce((s,x)=>s+x.price*x.qty,0);
-
-const ref="ML-"+Math.floor(100000+Math.random()*900000);
-
-orders.unshift({ref,customer:document.getElementById("customer").value,email:document.getElementById("email").value,address:document.getElementById("address").value,items,total,status:"Commande de démonstration créée",date:new Date().toLocaleString("fr-FR")});
-
-cart=[];persist();updateCount();e.target.reset();alert("Commande fictive créée : "+ref);page("orders");
-
+function addToCart(id){
+const product=products.find(p=>p.id===id);
+if(!product)return;
+const existing=cart.find(item=>item.id===id);
+if(existing)existing.qty+=1;
+else cart.push({id,qty:1});
+localStorage.setItem("mt_cart",JSON.stringify(cart));
+updateCounts();renderCart();notify("Produit ajouté au panier.");
 }
 
-function renderOrders(){
-
-document.getElementById("orderList").innerHTML=orders.length?orders.map(o=>'<div class="panel"><h3>'+safe(o.ref)+'</h3><p>'+safe(o.date)+'</p><p>'+safe(o.status)+'</p><p class="price">'+money(o.total)+'</p></div>').join():"<p>Aucune commande fictive.</p>";
-
+function removeFromCart(id){
+cart=cart.filter(item=>item.id!==id);
+localStorage.setItem("mt_cart",JSON.stringify(cart));
+updateCounts();renderCart();
 }
 
-function trackOrder(){
-
-const ref=document.getElementById("trackRef").value.trim();
-
-const o=orders.find(x=>x.ref.toLowerCase()===ref.toLowerCase());
-
-document.getElementById("trackingResult").innerHTML=o?'<div class="panel"><h3>'+safe(o.ref)+'</h3><p>'+safe(o.status)+'</p><p>Suivi fictif uniquement : aucune expédition réelle.</p></div>':"<p>Référence introuvable.</p>";
-
+function changeQty(id,change){
+const item=cart.find(x=>x.id===id);
+if(!item)return;
+item.qty+=change;
+if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+localStorage.setItem("mt_cart",JSON.stringify(cart));
+updateCounts();renderCart();
 }
 
-function contactDemo(e){e.preventDefault();e.target.reset();document.getElementById("contactResult").textContent="Message de démonstration enregistré visuellement. Aucun email envoyé.";}
-
-function saveDemoName(){
-
-const name=document.getElementById("demoName").value;
-
-localStorage.setItem("maison_demo_name",name);
-
-document.getElementById("welcome").textContent="Bienvenue, "+name+" (profil local de démonstration).";
-
+function renderCart(){
+const box=document.getElementById("cartItems");
+if(!cart.length){
+box.innerHTML='<div class="empty-state">Ton panier est vide.</div>';
+return;
+}
+let total=0;
+const rows=cart.map(item=>{
+const p=products.find(product=>product.id===item.id);
+if(!p)return "";
+total+=Number(p.price)*item.qty;
+return `
+<div class="cart-row">
+<div><strong>${escapeHTML(p.name)}</strong><p>${money(p.price)} l'unité</p></div>
+<div style="display:flex;align-items:center;gap:10px">
+<button class="small-btn" onclick="changeQty('${escapeHTML(p.id)}',-1)">−</button>
+<strong>${item.qty}</strong>
+<button class="small-btn" onclick="changeQty('${escapeHTML(p.id)}',1)">＋</button>
+<button class="small-btn delete" onclick="removeFromCart('${escapeHTML(p.id)}')">Retirer</button>
+</div>
+</div>`;
+}).join("");
+box.innerHTML=rows+`<div class="cart-total">Total indicatif : ${money(total)}</div>`;
 }
 
-function openAdmin(){
-
-document.getElementById("adminLogin").classList.add("hidden");
-
-document.getElementById("adminPanel").classList.remove("hidden");
-
-renderAdmin();
-
+/* ESPACE ADMINISTRATEUR */
+async function checkAdmin(){
+const {data}=await db.auth.getSession();
+const user=data?.session?.user;
+isAdmin=!!user&&user.app_metadata?.role==="admin";
+document.getElementById("loginPanel").style.display=isAdmin?"none":"block";
+document.getElementById("adminDashboard").style.display=isAdmin?"block":"none";
+if(isAdmin)loadAdminProducts();
 }
 
+async function adminLogin(){
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+const message=document.getElementById("loginMessage");
+if(!email||!password){message.textContent="Remplis les deux champs.";return;}
+message.textContent="Connexion en cours...";
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){message.textContent="Connexion impossible : "+error.message;return;}
+if(data.user?.app_metadata?.role!=="admin"){
+await db.auth.signOut();
+message.textContent="Ce compte ne possède pas le rôle administrateur.";
+return;
+}
+message.textContent="";
+notify("Bienvenue dans ton espace administrateur.");
+checkAdmin();
+}
+
+async function adminLogout(){
+await db.auth.signOut();
+isAdmin=false;
+checkAdmin();
+notify("Déconnexion effectuée.");
+}
+
+function adminTab(tab){
+document.getElementById("adminListTab").style.display=tab==="list"?"block":"none";
+document.getElementById("adminFormTab").style.display=tab==="form"?"block":"none";
+if(tab==="list")loadAdminProducts();
+}
+
+function newProduct(){
+resetProductForm();
+adminTab("form");
+}
+
+/* Liste des produits dans le tableau admin */
+async function loadAdminProducts(){
+if(!isAdmin)return;
+const {data,error}=await db.from("products")
+.select("id,name,price,image_url,image_urls,category,stock,active")
+.order("created_at",{ascending:false});
+if(error){notify("Erreur catalogue : "+error.message);return;}
+
+document.getElementById("adminRows").innerHTML=(data||[]).map(p=>{
+const photos=productPhotos(p);
+const thumb=photos.length?safeImage(photos[0]):"";
+return `
+<tr>
+<td>${thumb?`<img src="${thumb}" alt="">`:"—"}</td>
+<td>${escapeHTML(p.name)}${photos.length>1?` <span style="color:var(--cyan)">(${photos.length} photos)</span>`:""}</td>
+<td>${money(p.price)}</td>
+<td>${Number(p.stock||0)}</td>
+<td>
+<button class="small-btn" onclick="editProduct('${escapeHTML(p.id)}')">Modifier</button>
+<button class="small-btn delete" onclick="deleteProduct('${escapeHTML(p.id)}')">Supprimer</button>
+</td>
+</tr>`;
+}).join("")||'<tr><td colspan="5">Aucun produit.</td></tr>';
+}
+
+/* Prévisualisation des photos existantes et des nouvelles photos */
+function renderPhotoPreview(newFiles=[]){
+const preview=document.getElementById("photoPreview");
+preview.innerHTML="";
+
+editingPhotos.forEach((url,index)=>{
+const item=document.createElement("div");
+item.className="photo-preview-item";
+const img=document.createElement("img");
+img.src=url;
+img.alt="Photo déjà enregistrée "+(index+1);
+const label=document.createElement("span");
+label.textContent="Photo "+(index+1)+" — enregistrée";
+item.append(img,label);
+preview.appendChild(item);
+});
+
+newFiles.forEach((file,index)=>{
+const item=document.createElement("div");
+item.className="photo-preview-item";
+const img=document.createElement("img");
+img.src=URL.createObjectURL(file);
+img.alt="Nouvelle photo "+(index+1);
+const label=document.createElement("span");
+label.textContent="Nouvelle photo "+(index+1);
+item.append(img,label);
+preview.appendChild(item);
+});
+}
+
+function previewPhoto(event){
+const files=[...(event.target.files||[])];
+if(editingPhotos.length+files.length>MAX_PHOTOS){
+notify("Maximum "+MAX_PHOTOS+" photos par produit. Tu as déjà "+editingPhotos.length+" photo(s).");
+event.target.value="";
+renderPhotoPreview();
+return;
+}
+for(const file of files){
+if(!file.type.startsWith("image/")){
+notify("Un fichier sélectionné n'est pas une image.");
+event.target.value="";
+renderPhotoPreview();
+return;
+}
+if(file.size>MAX_FILE_SIZE){
+notify("Chaque photo doit faire moins de 5 Mo.");
+event.target.value="";
+renderPhotoPreview();
+return;
+}
+}
+renderPhotoPreview(files);
+}
+
+/* Réinitialiser le formulaire */
 function resetProductForm(){
+["editId","pName","pDescription","pPrice","pCategory"].forEach(id=>{
+document.getElementById(id).value="";
+});
+document.getElementById("pStock").value=10;
+document.getElementById("pActive").checked=true;
+document.getElementById("pImage").value="";
+editingPhotos=[];
+renderPhotoPreview();
+document.getElementById("formTitle").textContent="Ajouter un produit";
+document.getElementById("productMessage").textContent="";
+}
 
-document.getElementById("editId").value="";
+/* Modifier un produit et conserver ses photos */
+async function editProduct(id){
+const {data,error}=await db.from("products").select("*").eq("id",id).single();
+if(error){notify("Impossible de charger le produit : "+error.message);return;}
 
-document.getElementById("pName").value="";
-
-document.getElementById("pCategory").value="Chargeurs";
-
-document.getElementById("pPrice").value="";
-
-document.getElementById("pStock").value="";
-
-document.getElementById("pDescription").value="";
-
+document.getElementById("editId").value=data.id;
+document.getElementById("pName").value=data.name||"";
+document.getElementById("pDescription").value=data.description||"";
+document.getElementById("pPrice").value=data.price||0;
+document.getElementById("pStock").value=data.stock??0;
+document.getElementById("pCategory").value=data.category||"";
+document.getElementById("pActive").checked=!!data.active;
 document.getElementById("pImage").value="";
 
-document.getElementById("formTitle").textContent="Ajouter un produit";
-
-document.getElementById("saveProductButton").textContent="Ajouter le produit";
-
-}
-
-function saveProduct(e){
-
-e.preventDefault();
-
-const id=Number(document.getElementById("editId").value);
-
-const item={id:id||Date.now(),name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),stock:Number(document.getElementById("pStock").value),description:document.getElementById("pDescription").value.trim(),image:document.getElementById("pImage").value.trim()};
-
-if(!item.name||item.price<0||item.stock<0)return alert("Vérifie les champs.");
-
-if(id){products=products.map(p=>p.id===id?item:p);}
-
-else products.push(item);
-
-persist();resetProductForm();renderAdmin();renderFeatured();alert("Produit enregistré localement.");
-
-}
-
-function editProduct(id){
-
-const p=products.find(x=>x.id===id);if(!p)return;
-
-document.getElementById("editId").value=p.id;
-
-document.getElementById("pName").value=p.name;
-
-document.getElementById("pCategory").value=p.category;
-
-document.getElementById("pPrice").value=p.price;
-
-document.getElementById("pStock").value=p.stock;
-
-document.getElementById("pDescription").value=p.description;
-
-document.getElementById("pImage").value=p.image||"";
+/* Garde toutes les photos déjà enregistrées */
+editingPhotos=productPhotos(data);
+renderPhotoPreview();
 
 document.getElementById("formTitle").textContent="Modifier le produit";
-
-document.getElementById("saveProductButton").textContent="Enregistrer les modifications";
-
-window.scrollTo(0,document.getElementById("adminPanel").offsetTop);
-
+adminTab("form");
 }
 
-function deleteProduct(id){
+/* Enregistrer un produit avec plusieurs images */
+async function saveProduct(){
+if(!isAdmin){notify("Connexion administrateur requise.");return;}
 
-if(!confirm("Supprimer ce produit de la démo ?"))return;
+const message=document.getElementById("productMessage");
+const id=document.getElementById("editId").value;
+const name=document.getElementById("pName").value.trim();
+const description=document.getElementById("pDescription").value.trim();
+const price=Number(document.getElementById("pPrice").value);
+const stock=Number(document.getElementById("pStock").value);
+const category=document.getElementById("pCategory").value.trim();
+const active=document.getElementById("pActive").checked;
+const files=[...(document.getElementById("pImage").files||[])];
 
-products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);
-
-persist();renderAdmin();renderFeatured();updateCount();
-
+if(!name||!category||!Number.isFinite(price)||price<0||
+!Number.isInteger(stock)||stock<0){
+message.textContent="Vérifie le nom, la catégorie, le prix et le stock.";
+return;
 }
 
-function changeStatus(ref){
-
-const o=orders.find(x=>x.ref===ref);if(!o)return;
-
-const statuses=["Commande de démonstration créée","Préparation simulée","Expédition simulée","Livraison simulée"];
-
-const i=statuses.indexOf(o.status);o.status=statuses[(i+1)%statuses.length];persist();renderAdmin();
-
+if(editingPhotos.length+files.length>MAX_PHOTOS){
+message.textContent="Maximum "+MAX_PHOTOS+" photos par produit.";
+return;
 }
 
-function renderAdmin(){
-
-document.getElementById("statProducts").textContent=products.length;
-
-document.getElementById("statOrders").textContent=orders.length;
-
-document.getElementById("statStock").textContent=products.reduce((s,p)=>s+p.stock,0);
-
-document.getElementById("statRevenue").textContent=money(orders.reduce((s,o)=>s+o.total,0));
-
-document.getElementById("adminProducts").innerHTML=products.map(p=>'<tr><td>'+safe(p.name)+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><button class="btn2 btn-small" onclick="editProduct('+p.id+')">Modifier</button> <button class="btn-danger btn-small" onclick="deleteProduct('+p.id+')">Supprimer</button></td></tr>').join("");
-
-document.getElementById("adminOrders").innerHTML=orders.map(o=>'<tr><td>'+safe(o.ref)+'</td><td>'+safe(o.customer)+'</td><td>'+money(o.total)+'</td><td>'+safe(o.status)+'</td><td><button class="btn2 btn-small" onclick="changeStatus(\''+safe(o.ref)+'\')">Changer statut démo</button></td></tr>').join("")||"<tr><td colspan='5'>Aucune commande fictive</td></tr>";
-
+for(const file of files){
+if(!file.type.startsWith("image/")||file.size>MAX_FILE_SIZE){
+message.textContent="Une image est invalide ou dépasse 5 Mo.";
+return;
+}
 }
 
-function exportData(){
+message.textContent="Préparation de l'enregistrement...";
+const photoUrls=[...editingPhotos];
 
-const blob=new Blob([JSON.stringify({products,cart,favorites,orders},null,2)],{type:"application/json"});
+for(let i=0;i<files.length;i++){
+const file=files[i];
+message.textContent="Envoi de la photo "+(i+1)+" sur "+files.length+"...";
 
-const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="maison-luxe-demo.json";a.click();URL.revokeObjectURL(a.href);
+const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"")||"jpg";
+const unique=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
+const path=unique+"."+ext;
 
+const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{
+cacheControl:"3600",
+upsert:false,
+contentType:file.type
+});
+
+if(uploadError){
+message.textContent="Erreur photo : "+uploadError.message;
+return;
 }
 
-function resetDemo(){
-
-if(!confirm("Effacer les données de démonstration et revenir aux produits initiaux ?"))return;
-
-products=initialProducts.map(x=>({...x}));cart=[];favorites=[];orders=[];persist();resetProductForm();renderAdmin();renderFeatured();updateCount();alert("Démonstration réinitialisée.");
-
+const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(path);
+if(urlData?.publicUrl)photoUrls.push(urlData.publicUrl);
 }
 
-document.getElementById("year").textContent=new Date().getFullYear();
+/* image_url reste la première photo pour compatibilité.
+   image_urls contient toute la galerie. */
+const record={
+name,
+description,
+price,
+stock,
+category,
+active,
+image_urls:photoUrls,
+image_url:photoUrls[0]||null
+};
 
-renderFeatured();renderShop();updateCount();
+message.textContent="Enregistrement du produit...";
+let result;
+if(id){
+result=await db.from("products").update(record).eq("id",id);
+}else{
+result=await db.from("products").insert(record);
+}
 
+if(result.error){
+message.textContent="Erreur Supabase : "+result.error.message;
+return;
+}
+
+message.textContent="Produit enregistré.";
+resetProductForm();
+await loadProducts();
+await loadAdminProducts();
+adminTab("list");
+notify("Catalogue MAISON TECH mis à jour.");
+}
+
+async function deleteProduct(id){
+if(!isAdmin)return;
+if(!confirm("Confirmer la suppression de ce produit ?"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){notify("Suppression impossible : "+error.message);return;}
+await loadProducts();
+await loadAdminProducts();
+notify("Produit supprimé.");
+}
+
+db.auth.onAuthStateChange((event)=>{
+if(event==="SIGNED_IN"||event==="SIGNED_OUT"){
+setTimeout(checkAdmin,0);
+}
+});
+
+updateCounts();
+loadProducts();
+checkAdmin();
 </script>
-
 </body>
-
 </html>
