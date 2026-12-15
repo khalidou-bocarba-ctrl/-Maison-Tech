@@ -1,6 +1,9 @@
+
 name = "luxury-store"
 main = "worker.js"
 compatibility_date = "2026-12-14"
 
-[vars]
-ENVIRONMENT = "production"
+[assets]
+directory = "./public"
+run_worker_first = ["/api/*"]
+not_found_handling = "single-page-application"
