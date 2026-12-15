@@ -1681,13 +1681,11 @@ async function startCheckout() {
         items: cart.map(item => ({ id: item.id, qty: item.qty }))
       }
     });
-
-     if (error) {
-  let detail = "";
+if (error) {
+  let detail = error.message;
   try { detail = JSON.stringify(await error.context.json()); } catch {}
-  console.error("create-checkout:", error.message, detail);
-  throw new Error("Checkout is temporarily unavailable. Please try again.");
-};
+  throw new Error(detail);
+}
     if (data?.error) throw new Error(data.error);
 
     const target = new URL(data?.url || "");
