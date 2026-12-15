@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04060f">
 <title>MAISON TECH — Technology without limits</title>
-<meta name="description" content="MAISON TECH : découvrez une nouvelle génération d'accessoires technologiques.">
+<meta name="description" content="MAISON TECH: smart tech accessories shipped across the United States. Secure checkout, tracked delivery and easy returns.">
+<meta property="og:title" content="MAISON TECH — Technology without limits">
+<meta property="og:description" content="Smart tech accessories shipped across the United States.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1022'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='700' text-anchor='middle' fill='%236cf2ff'%3EM%3C/text%3E%3C/svg%3E">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -543,27 +547,74 @@ td small{color:var(--muted);display:block;margin-top:3px}
   .cart-remove{grid-column:3;grid-row:1}
 }
 
+
+/* =========================================================
+   V3 — Boutique US : pages légales, suivi, FAQ, finitions
+========================================================= */
+.footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}
+.footer-pay{margin-top:16px;font-size:10px;color:var(--muted);line-height:1.8}
+.footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-bottom a{font-size:10px;color:#65718a}
+.pdp-note{font-size:11px;color:var(--muted);line-height:1.8;margin:6px 0 0}
+.pdp-note a{color:var(--cyan)}
+.how{margin:0 0 18px 18px;font-size:13px;color:#c6d0e8;line-height:2}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.7;margin-top:18px}
+.agree input{margin-top:3px;accent-color:#6cf2ff}
+.agree a{color:var(--cyan)}
+.prose{max-width:760px}
+.prose h2{font:600 20px "Space Grotesk";margin:34px 0 10px;letter-spacing:-.3px}
+.prose p,.prose li{font-size:13px;color:#b9c4dc;line-height:2}
+.prose ul{margin:6px 0 6px 20px}
+.prose a{color:var(--cyan)}
+.prose .updated{font-size:11px;color:var(--muted);margin-bottom:6px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(14,22,48,.6);padding:0 20px;margin:10px 0;max-width:760px}
+.faq summary{cursor:pointer;padding:18px 0;font:600 14px "Space Grotesk";list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;color:var(--cyan)}
+.faq details[open] summary:after{content:"–"}
+.faq details p{font-size:13px;color:#b9c4dc;line-height:1.9;padding-bottom:18px}
+.faq a{color:var(--cyan)}
+.timeline{list-style:none;margin:22px 0}
+.timeline li{position:relative;padding:0 0 22px 34px;font-size:13px;color:var(--muted)}
+.timeline li:before{content:"";position:absolute;left:5px;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:#050914}
+.timeline li:after{content:"";position:absolute;left:10px;top:17px;bottom:-3px;width:2px;background:var(--line)}
+.timeline li:last-child:after{display:none}
+.timeline li.done{color:#fff}
+.timeline li.done:before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(98,232,255,.6)}
+.track-meta{font-size:12px;color:var(--muted);line-height:1.9}
+.track-meta a{color:var(--cyan)}
+.cookie{position:fixed;z-index:90;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid rgba(98,232,255,.3);border-radius:16px;background:rgba(10,16,36,.96);backdrop-filter:blur(18px);font-size:11px;color:#c6d0e8;line-height:1.6}
+.cookie[hidden]{display:none}
+.cookie a{color:var(--cyan)}
+.cookie button{flex:none}
+.admin-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.admin-sub input{background:rgba(5,9,24,.85);color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11px;width:140px}
+@media(max-width:650px){
+  .footer-grid{grid-template-columns:1fr}
+  .cookie{flex-direction:column;align-items:stretch;text-align:left}
+}
+
 </style>
 
 </head>
 
 <body>
-<div class="announcement"><span>MAISON TECH</span> — THE FUTURE OF EVERYDAY TECHNOLOGY</div>
+<div class="announcement" data-store="announce"></div>
 
 <header>
 <div class="container nav">
 <a class="brand" href="#" onclick="showView('home');return false">MAISON <span>TECH</span><small>TECHNOLOGY WITHOUT LIMITS</small></a>
 <nav class="nav-links" id="navLinks">
-<button onclick="showView('home')">Accueil</button>
-<button onclick="showView('shop')">Produits</button>
-<button onclick="showView('about')">À propos</button>
+<button onclick="showView('home')">Home</button>
+<button onclick="showView('shop')">Shop</button>
+<button onclick="showView('track')">Track order</button>
+<button onclick="showView('faq')">FAQ</button>
 <button onclick="showView('contact')">Contact</button>
 </nav>
 <div class="nav-actions">
-<button onclick="showView('favorites')">♡ <span id="favCount">0</span></button>
-<button onclick="showView('cart')">Panier <span id="cartCount">0</span></button>
-<button onclick="showView('admin')">Admin</button>
-<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<button onclick="showView('favorites')" aria-label="Favorites">♡ <span id="favCount">0</span></button>
+<button onclick="showView('cart')">Cart <span id="cartCount">0</span></button>
+<button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
 </div>
 </div>
 </header>
@@ -573,17 +624,17 @@ td small{color:var(--muted);display:block;margin-top:3px}
 <div class="hero">
 <div class="hero-content">
 <div class="hero-copy">
-<div class="pill"><span class="dot"></span> Explore the next generation</div>
-<h1>La technologie.<br><span class="gradient-text">En mieux.</span></h1>
-<p>Découvrez une sélection d'accessoires technologiques qui associent innovation, design et simplicité. Repensez votre quotidien avec MAISON TECH.</p>
+<div class="pill"><span class="dot"></span> Ships across the USA</div>
+<h1>Technology.<br><span class="gradient-text">Made better.</span></h1>
+<p>Smart accessories that combine design, innovation and everyday simplicity. Secure checkout, tracked delivery and easy returns.</p>
 <div class="hero-buttons">
-<button class="btn-primary" onclick="showView('shop')">Explorer les produits ↗</button>
-<button class="btn-outline" onclick="showView('about')">Notre univers</button>
+<button class="btn-primary" onclick="showView('shop')">Shop now ↗</button>
+<button class="btn-outline" onclick="showView('about')">Our story</button>
 </div>
 <div class="stats">
-<div class="stat"><strong>01</strong><span>Design</span></div>
-<div class="stat"><strong>02</strong><span>Innovation</span></div>
-<div class="stat"><strong>03</strong><span>Technologie</span></div>
+<div class="stat"><strong data-store="shipShort"></strong><span>Delivery</span></div>
+<div class="stat"><strong data-store="returnShort"></strong><span>Returns</span></div>
+<div class="stat"><strong data-store="freeShip"></strong><span>Free shipping from</span></div>
 </div>
 </div>
 <div class="hero-visual">
@@ -595,65 +646,65 @@ td small{color:var(--muted);display:block;margin-top:3px}
 </div>
 
 <div class="trust">
-<div><strong>Commande en 3 étapes</strong>Panier, livraison, confirmation.</div>
-<div><strong>Paiement flexible</strong>À la livraison ou par Mobile Money.</div>
-<div><strong>Panier conservé</strong>Il reste enregistré sur ton appareil.</div>
+<div><strong>Free U.S. shipping</strong>On orders over <span data-store="freeShip"></span>.</div>
+<div><strong>Tracked delivery</strong>Estimated <span data-store="deliveryRange"></span> after dispatch.</div>
+<div><strong>Secure checkout</strong>Payments processed by Stripe.</div>
 </div>
 
 <section class="section"><div class="container">
-<div class="section-head"><div><div class="eyebrow">Explore by category</div><h2 class="section-title">Nos univers</h2><p class="section-sub">La technologie sous toutes ses formes.</p></div><button class="text-link" onclick="showView('shop')">Tout découvrir ↗</button></div>
+<div class="section-head"><div><div class="eyebrow">Explore by category</div><h2 class="section-title">Our worlds</h2><p class="section-sub">Technology in every form.</p></div><button class="text-link" onclick="showView('shop')">See everything ↗</button></div>
 <div class="categories">
-<button class="category-card" style="--glow:rgba(75,140,255,.3)" onclick="filterCategory('Audio')"><span class="category-icon">◉</span><strong>Audio</strong><small>Écouteurs, casques et son</small></button>
-<button class="category-card" style="--glow:rgba(85,229,239,.25)" onclick="filterCategory('Accessoires')"><span class="category-icon">⌁</span><strong>Accessoires</strong><small>Les essentiels connectés</small></button>
-<button class="category-card" style="--glow:rgba(149,103,255,.3)" onclick="filterCategory('Smart')"><span class="category-icon">◷</span><strong>Smart devices</strong><small>Des objets intelligents</small></button>
-<button class="category-card" style="--glow:rgba(255,145,110,.2)" onclick="filterCategory('Charge')"><span class="category-icon">ϟ</span><strong>Charge & énergie</strong><small>La puissance au quotidien</small></button>
+<button class="category-card" style="--glow:rgba(75,140,255,.3)" onclick="filterCategory('Audio')"><span class="category-icon">◉</span><strong>Audio</strong><small>Earbuds, headphones and sound</small></button>
+<button class="category-card" style="--glow:rgba(85,229,239,.25)" onclick="filterCategory('Accessor')"><span class="category-icon">⌁</span><strong>Accessories</strong><small>Connected essentials</small></button>
+<button class="category-card" style="--glow:rgba(149,103,255,.3)" onclick="filterCategory('Smart')"><span class="category-icon">◷</span><strong>Smart devices</strong><small>Intelligent everyday objects</small></button>
+<button class="category-card" style="--glow:rgba(255,145,110,.2)" onclick="filterCategory('Charg')"><span class="category-icon">ϟ</span><strong>Charging &amp; power</strong><small>Power for your day</small></button>
 </div>
 </div></section>
 
 <section class="section" style="padding-top:15px"><div class="container">
-<div class="section-head"><div><div class="eyebrow">Selected for you</div><h2 class="section-title">À découvrir</h2><p class="section-sub">Une sélection issue du catalogue MAISON TECH.</p></div><button class="text-link" onclick="showView('shop')">Voir tous les produits ↗</button></div>
-<div class="products-grid" id="homeProducts"><div class="empty-state">Chargement du catalogue...</div></div>
+<div class="section-head"><div><div class="eyebrow">Selected for you</div><h2 class="section-title">Featured</h2><p class="section-sub">Fresh picks from the MAISON TECH catalog.</p></div><button class="text-link" onclick="showView('shop')">View all products ↗</button></div>
+<div class="products-grid" id="homeProducts"><div class="empty-state">Loading the catalog...</div></div>
 </div></section>
 
 <section class="section"><div class="container">
-<div class="ai-banner"><div><div class="eyebrow">Technology meets imagination</div><h2>Le futur commence<br>dans votre quotidien.</h2><p>Un univers inspiré par les interfaces technologiques de nouvelle génération : lignes épurées, expériences fluides et design intelligent.</p><button class="btn-primary" onclick="showView('shop')" style="margin-top:22px">Découvrir la collection</button></div><div class="ai-orb"></div></div>
+<div class="ai-banner"><div><div class="eyebrow">Technology meets imagination</div><h2>The future starts<br>in your everyday life.</h2><p>An experience inspired by next-generation interfaces: clean lines, fluid use and intelligent design.</p><button class="btn-primary" onclick="showView('shop')" style="margin-top:22px">Discover the collection</button></div><div class="ai-orb"></div></div>
 </div></section>
 
 <section class="section photo-section" style="padding-top:105px"><div class="container">
-<div class="section-head"><div><div class="eyebrow">The MAISON TECH standard</div><h2 class="section-title">Notre vision</h2></div></div>
+<div class="section-head"><div><div class="eyebrow">The MAISON TECH standard</div><h2 class="section-title">Our vision</h2></div></div>
 <div class="benefits">
-<div class="benefit"><div class="icon">✧</div><h3>Design contemporain</h3><p>Une expérience visuelle cohérente, inspirée des nouvelles tendances technologiques.</p></div>
-<div class="benefit"><div class="icon">⌁</div><h3>Innovation utile</h3><p>Des accessoires sélectionnés pour leur utilité et leur place dans le quotidien.</p></div>
-<div class="benefit"><div class="icon">◈</div><h3>Expérience digitale</h3><p>Un catalogue accessible sur mobile, avec une navigation simple et intuitive.</p></div>
+<div class="benefit"><div class="icon">✧</div><h3>Contemporary design</h3><p>A consistent look inspired by the latest technology trends.</p></div>
+<div class="benefit"><div class="icon">⌁</div><h3>Useful innovation</h3><p>Accessories chosen for how well they fit into daily life.</p></div>
+<div class="benefit"><div class="icon">◈</div><h3>Simple shopping</h3><p>A fast mobile experience, from the first tap to the tracking link.</p></div>
 </div>
 </div></section>
 </section>
 
 <section class="view" id="shop"><div class="container">
-<div class="page-heading"><div class="eyebrow">Discover our collection</div><h1>Le catalogue.</h1><p>Découvrez les produits disponibles chez MAISON TECH.</p></div>
+<div class="page-heading"><div class="eyebrow">Discover our collection</div><h1>The catalog.</h1><p>Browse everything available at MAISON TECH.</p></div>
 <div class="product-toolbar">
-<input class="search-box" id="searchInput" placeholder="⌕  Rechercher un produit..." oninput="renderShop()">
-<select class="filter-select" id="categoryFilter" onchange="renderShop()"><option value="">Toutes les catégories</option></select>
+<input class="search-box" id="searchInput" placeholder="⌕  Search products..." oninput="renderShop()">
+<select class="filter-select" id="categoryFilter" onchange="renderShop()"><option value="">All categories</option></select>
 <select class="filter-select" id="sortFilter" onchange="renderShop()">
-<option value="default">Trier par défaut</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="name">Nom A–Z</option>
+<option value="default">Sort: featured</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="name">Name A–Z</option>
 </select>
 </div>
 <div class="products-grid" id="shopProducts"></div>
 </div></section>
 
 <section class="view" id="product"><div class="container">
-<button class="text-link" onclick="showView('shop')">← Retour au catalogue</button>
+<button class="text-link" onclick="showView('shop')">← Back to the catalog</button>
 <div id="productDetail" style="margin-top:25px"></div>
 </div></section>
 
 <section class="view" id="favorites"><div class="container">
-<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mes favoris.</h1></div>
+<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Favorites.</h1></div>
 <div class="products-grid" id="favoriteProducts"></div>
 </div></section>
 
 <section class="view" id="cart"><div class="container">
-<div class="steps"><span class="on">1 · Panier</span><span>2 · Commande</span><span>3 · Confirmation</span></div>
-<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mon panier.</h1></div>
+<div class="steps"><span class="on">1 · Cart</span><span>2 · Review &amp; pay</span><span>3 · Confirmation</span></div>
+<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Your cart.</h1></div>
 <div class="cart-layout" id="cartLayout">
 <div class="cart-list" id="cartItems"></div>
 <aside class="panel summary" id="cartSummary"></aside>
@@ -661,56 +712,68 @@ td small{color:var(--muted);display:block;margin-top:3px}
 </div></section>
 
 <section class="view" id="checkout"><div class="container">
-<div class="steps"><span>1 · Panier</span><span class="on">2 · Commande</span><span>3 · Confirmation</span></div>
-<div class="page-heading"><div class="eyebrow">Checkout</div><h1>Finaliser.</h1></div>
+<div class="steps"><span>1 · Cart</span><span class="on">2 · Review &amp; pay</span><span>3 · Confirmation</span></div>
+<div class="page-heading"><div class="eyebrow">Checkout</div><h1>Review &amp; pay.</h1></div>
 <div class="checkout-layout">
 <div>
 <div class="panel">
-<h2 class="panel-title">Tes coordonnées</h2>
-<div class="form-grid">
-<div class="form-field"><label>Nom complet *</label><input id="cName" autocomplete="name" placeholder="Prénom et nom"></div>
-<div class="form-field"><label>Téléphone *</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="Numéro joignable"></div>
-</div>
-<div class="form-field"><label>Email (facultatif)</label><input id="cEmail" type="email" autocomplete="email" placeholder="Pour recevoir ta confirmation"></div>
-<div class="form-grid">
-<div class="form-field"><label>Ville *</label><input id="cCity" autocomplete="address-level2" placeholder="Ville"></div>
-<div class="form-field"><label>Adresse de livraison *</label><input id="cAddress" autocomplete="street-address" placeholder="Quartier, rue, repère"></div>
-</div>
-<div class="form-field"><label>Note pour la livraison (facultatif)</label><textarea id="cNotes" placeholder="Horaires, précisions..."></textarea></div>
-</div>
-<div class="panel" style="margin-top:18px">
-<h2 class="panel-title">Mode de paiement</h2>
-<div id="paymentOptions"></div>
-<div id="paymentExtra"></div>
-<p class="form-hint">Ne saisis jamais de numéro de carte bancaire sur cette page : il n'est ni demandé ni enregistré.</p>
+<h2 class="panel-title">How checkout works</h2>
+<ol class="how">
+<li>Check your items on the right.</li>
+<li>Pay on Stripe's secure page with a card or digital wallet. You enter your U.S. shipping address there.</li>
+<li>Receive your receipt by email, then follow your package on the <a href="#" style="color:var(--cyan)" onclick="showView('track');return false">Track order</a> page.</li>
+</ol>
+<div class="notice">Estimated delivery: <strong data-store="deliveryRange"></strong> after dispatch. We currently ship to addresses in the United States only. <span id="taxNote"></span></div>
+<p class="form-hint">Your card details go directly to Stripe. They never pass through or get stored on this website.</p>
 </div>
 </div>
 <aside class="panel summary">
-<h2 class="panel-title">Récapitulatif</h2>
+<h2 class="panel-title">Order summary</h2>
 <div id="checkoutSummary"></div>
-<button class="btn-primary" id="placeOrderBtn" style="width:100%;margin-top:20px" onclick="placeOrder()">Confirmer la commande</button>
+<label class="agree"><input type="checkbox" id="agreeTerms"><span>I have read and agree to the <a href="#" onclick="showView('terms');return false">Terms of Service</a>, <a href="#" onclick="showView('returns');return false">Return Policy</a> and <a href="#" onclick="showView('shipping');return false">Shipping Policy</a>.</span></label>
+<button class="btn-primary" id="placeOrderBtn" style="width:100%;margin-top:18px" onclick="startCheckout()">Pay securely with Stripe</button>
 <p id="checkoutMessage" style="font-size:11px;margin-top:14px;line-height:1.7;color:#ff9eae"></p>
-<button class="text-link" style="margin-top:10px" onclick="showView('cart')">← Modifier le panier</button>
+<button class="text-link" style="margin-top:10px" onclick="showView('cart')">← Edit cart</button>
 </aside>
 </div>
 </div></section>
 
 <section class="view" id="confirmation"><div class="container">
-<div class="steps"><span>1 · Panier</span><span>2 · Commande</span><span class="on">3 · Confirmation</span></div>
+<div class="steps"><span>1 · Cart</span><span>2 · Review &amp; pay</span><span class="on">3 · Confirmation</span></div>
 <div id="confirmationBox"></div>
 </div></section>
 
+<section class="view" id="track"><div class="container">
+<div class="page-heading"><div class="eyebrow">Where is my order?</div><h1>Track your order.</h1><p>Enter the order number from your receipt and the email you used at checkout.</p></div>
+<div class="panel" style="max-width:520px">
+<div class="form-field"><label>Order number</label><input id="trackRef" placeholder="MT-XXXXXXXX" autocomplete="off"></div>
+<div class="form-field"><label>Email</label><input id="trackEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<button class="btn-primary" id="trackBtn" onclick="trackOrder()">Track order</button>
+<div id="trackResult" style="margin-top:22px"></div>
+</div>
+</div></section>
+
+<section class="view" id="faq"><div class="container">
+<div class="page-heading"><div class="eyebrow">Help center</div><h1>Questions.</h1></div>
+<div class="faq" id="faqBox"></div>
+</div></section>
+
+<section class="view" id="shipping"><div class="container"><div class="prose" id="shippingBox"></div></div></section>
+<section class="view" id="returns"><div class="container"><div class="prose" id="returnsBox"></div></div></section>
+<section class="view" id="privacy"><div class="container"><div class="prose" id="privacyBox"></div></div></section>
+<section class="view" id="terms"><div class="container"><div class="prose" id="termsBox"></div></div></section>
+
 <section class="view" id="about"><div class="container">
-<div class="page-heading"><div class="eyebrow">Who we are</div><h1>La technologie<br><span class="gradient-text">autrement.</span></h1></div>
-<div class="panel" style="max-width:800px"><p style="font-size:14px;line-height:2;color:#b3bfd5">MAISON TECH est un univers dédié aux accessoires technologiques. Notre ambition est de réunir design contemporain, innovation et simplicité dans une expérience digitale moderne.</p></div>
+<div class="page-heading"><div class="eyebrow">Who we are</div><h1>Technology<br><span class="gradient-text">done differently.</span></h1></div>
+<div class="panel" style="max-width:800px"><p style="font-size:14px;line-height:2;color:#b3bfd5">MAISON TECH is a store dedicated to tech accessories. We bring together contemporary design, useful innovation and simplicity. Many of our products ship directly from partner warehouses, so delivery takes a little longer than at a big-box retailer. We always show the estimated delivery time before you pay and give you a tracking link once your order ships.</p></div>
 </div></section>
 
 <section class="view" id="contact"><div class="container">
-<div class="page-heading"><div class="eyebrow">Get in touch</div><h1>Parlons technologie.</h1></div>
+<div class="page-heading"><div class="eyebrow">Get in touch</div><h1>Contact us.</h1></div>
 <div class="panel" style="max-width:600px">
-<p style="color:var(--muted);font-size:13px;line-height:1.8">Une question sur le catalogue ou l'univers MAISON TECH ? Contactez notre équipe.</p>
-<p style="margin-top:20px;font-size:13px">Email : contact@maisontech.example</p>
-<p style="font-size:10px;color:var(--muted);margin-top:12px">Adresse provisoire à remplacer par une adresse de contact officielle avant publication.</p>
+<p style="color:var(--muted);font-size:13px;line-height:1.9">Questions about an order, a product or a return? Email us with your order number and we will get back to you as soon as we can, usually within 1–2 business days.</p>
+<p style="margin-top:20px;font-size:14px"><a id="contactMail" href="#" style="color:var(--cyan)"></a></p>
+<p style="font-size:11px;color:var(--muted);margin-top:12px" id="contactAddress"></p>
 </div>
 </div></section>
 
@@ -731,7 +794,7 @@ td small{color:var(--muted);display:block;margin-top:3px}
 <aside class="admin-menu">
 <button onclick="adminTab('list')">◈ Catalogue</button>
 <button onclick="adminTab('orders')">▤ Commandes</button>
-<button onclick="newProduct()">＋ Ajouter un produit</button>
+<button onclick="newProduct()">＋ Add un produit</button>
 <button onclick="adminLogout()">↗ Déconnexion</button>
 </aside>
 <div class="admin-content">
@@ -744,9 +807,10 @@ td small{color:var(--muted);display:block;margin-top:3px}
 </div>
 
 <div id="adminOrdersTab" style="display:none">
-<h2 style="font:600 22px 'Space Grotesk';margin-bottom:18px">Commandes</h2>
+<h2 style="font:600 22px 'Space Grotesk';margin-bottom:12px">Commandes</h2>
+<label style="font-size:11px;display:block;margin-bottom:14px"><input type="checkbox" id="showUnpaid" onchange="loadOrders()"> Afficher aussi les commandes non payées / annulées</label>
 <div class="table-scroll"><table>
-<thead><tr><th>Référence</th><th>Date</th><th>Client</th><th>Articles</th><th>Paiement</th><th>Total</th><th>Statut</th></tr></thead>
+<thead><tr><th>Référence</th><th>Client</th><th>Adresse de livraison</th><th>Articles</th><th>Total payé</th><th>Statut</th><th>Suivi du colis</th></tr></thead>
 <tbody id="orderRows"></tbody>
 </table></div>
 </div>
@@ -761,7 +825,7 @@ td small{color:var(--muted);display:block;margin-top:3px}
 <div class="form-field"><label>Prix en USD</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="49.99"></div>
 <div class="form-field"><label>Quantité en stock</label><input id="pStock" type="number" min="0" step="1" value="10"></div>
 </div>
-<div class="form-field"><label>Catégorie</label><input id="pCategory" placeholder="Ex. Audio, Accessoires, Smart, Charge"></div>
+<div class="form-field"><label>Catégorie</label><input id="pCategory" placeholder="Ex. Audio, Accessories, Smart, Charging"></div>
 <div class="form-field">
 <label>Photos du produit — galerie de ton iPhone (8 maximum)</label>
 <input id="pImage" type="file" accept="image/*" multiple onchange="previewPhoto(event)">
@@ -785,13 +849,15 @@ td small{color:var(--muted);display:block;margin-top:3px}
 
 <footer><div class="container">
 <div class="footer-grid">
-<div><div class="brand">MAISON <span>TECH</span></div><p style="margin-top:15px;max-width:310px">Technology without limits. Un nouvel univers pour les accessoires technologiques.</p></div>
-<div><h4>EXPLORER</h4><p><a href="#" onclick="showView('shop');return false">Catalogue</a></p><p><a href="#" onclick="showView('about');return false">Notre univers</a></p></div>
-<div><h4>INFORMATION</h4><p><a href="#" onclick="showView('contact');return false">Contact</a></p><p><a href="#" onclick="showView('admin');return false">Administration</a></p></div>
+<div><div class="brand">MAISON <span>TECH</span></div><p style="margin-top:15px;max-width:310px">Technology without limits. Smart accessories shipped across the United States.</p><p class="footer-pay">Secure payments powered by Stripe.<br>We ship to addresses in the United States.</p></div>
+<div><h4>SHOP</h4><p><a href="#" onclick="showView('shop');return false">Catalog</a></p><p><a href="#" onclick="showView('about');return false">Our story</a></p><p><a href="#" onclick="showView('favorites');return false">Favorites</a></p></div>
+<div><h4>HELP</h4><p><a href="#" onclick="showView('track');return false">Track order</a></p><p><a href="#" onclick="showView('shipping');return false">Shipping</a></p><p><a href="#" onclick="showView('returns');return false">Returns &amp; refunds</a></p><p><a href="#" onclick="showView('faq');return false">FAQ</a></p><p><a href="#" onclick="showView('contact');return false">Contact</a></p></div>
+<div><h4>LEGAL</h4><p><a href="#" onclick="showView('privacy');return false">Privacy Policy</a></p><p><a href="#" onclick="showView('terms');return false">Terms of Service</a></p></div>
 </div>
-<div class="footer-bottom">© 2026 MAISON TECH. Tous droits réservés.</div>
+<div class="footer-bottom"><span>© 2026 MAISON TECH. All rights reserved.</span><a href="#" onclick="showView('admin');return false">Admin</a></div>
 </div></footer>
 <div id="toast"></div>
+<div class="cookie" id="notice" hidden><span>We only use essential browser storage to keep your cart and favorites. No advertising trackers. See our <a href="#" onclick="showView('privacy');return false">Privacy Policy</a>.</span><button class="btn-outline" style="padding:10px 16px" onclick="closeNotice()">OK</button></div>
 
 <script>
 "use strict";
@@ -806,22 +872,30 @@ const BUCKET = "product-images";
 
 const MAX_PHOTOS = 8;
 
-/* ---------- Livraison et paiement : à adapter ---------- */
-const SHIPPING_FEE = 5;            // frais de livraison (même devise que les prix)
-const FREE_SHIPPING_FROM = 100;    // livraison offerte à partir de ce sous-total
-const MOBILE_MONEY = {
-  operators: ["Wave", "Orange Money", "Autre"],
-  number: "+000 00 000 00 00",     // numéro qui reçoit les paiements : à remplacer
-  holder: "MAISON TECH"
+/* ---------- Boutique : à adapter ---------- */
+const STORE = {
+  name: "MAISON TECH",
+  legalName: "MAISON TECH LLC",          // raison sociale exacte
+  email: "support@example.com",           // email de support client
+  address: "Your business address, City, ST 00000, USA",
+  state: "Delaware",                      // État dont le droit s'applique
+  processMinDays: 1,                      // délai de préparation (jours ouvrés)
+  processMaxDays: 3,
+  shipMinDays: 7,                         // délai de livraison après expédition
+  shipMaxDays: 15,
+  returnDays: 30                          // durée de retour en jours
 };
-const CARD_PAYMENT_URL = "";       // lien de paiement carte HTTPS (ex. Stripe). Vide = option masquée
+/* Doivent rester identiques à supabase/functions/create-checkout/index.ts */
+const SHIPPING_FEE = 5.99;
+const FREE_SHIPPING_FROM = 75;
+const SALES_TAX_NOTE = "Sales tax, if applicable, is calculated on the payment page.";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 if (!window.supabase) {
   document.body.innerHTML =
-    "<p style='padding:30px;color:white;background:#070916'>Impossible de charger Supabase. Vérifie ta connexion Internet et recharge la page.</p>";
-  throw new Error("Bibliothèque Supabase indisponible.");
+    "<p style='padding:30px;color:white;background:#070916'>Unable to load the store. Check your internet connection and reload the page.</p>";
+  throw new Error("Supabase library unavailable.");
 }
 
 const db = window.supabase.createClient(
@@ -861,7 +935,7 @@ function saveStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    notify("Impossible d'enregistrer les données sur cet appareil.");
+    notify("Unable to save data on this device.");
   }
 }
 
@@ -899,7 +973,7 @@ function money(value) {
 
   if (!Number.isFinite(number)) return "$0.00";
 
-  return "$" + number.toFixed(2);
+  return number.toLocaleString("en-US", { style: "currency", currency: "USD" });
 }
 
 function notify(message) {
@@ -949,6 +1023,8 @@ function showView(id) {
   if (id === "favorites") renderFavorites();
   if (id === "cart") renderCart();
   if (id === "checkout") renderCheckout();
+  if (LEGAL_VIEWS.includes(id)) renderLegal(id);
+  if (id === "faq") renderFaq();
   if (id === "admin") checkAdmin();
 }
 
@@ -1017,7 +1093,7 @@ function productCard(product) {
         <button
           class="fav-button ${active ? "active" : ""}"
           onclick="event.stopPropagation();toggleFavorite(decodeURIComponent('${id}'))"
-          aria-label="Ajouter aux favoris"
+          aria-label="Add to favorites"
         >
           ${active ? "♥" : "♡"}
         </button>
@@ -1035,7 +1111,7 @@ function productCard(product) {
         </div>
 
         <div class="product-description">
-          ${escapeHTML(product.description || "Découvrez ce produit dans notre collection.")}
+          ${escapeHTML(product.description || "Discover this product in our collection.")}
         </div>
 
         <div class="product-bottom">
@@ -1048,7 +1124,7 @@ function productCard(product) {
             class="mini-add"
             onclick="addToCart(decodeURIComponent('${id}'))"
           >
-            ＋ Ajouter
+            ＋ Add
           </button>
 
         </div>
@@ -1090,8 +1166,8 @@ async function loadProducts() {
     if (home) {
       home.innerHTML = `
         <div class="empty-state">
-          Le catalogue est momentanément indisponible.
-          Vérifie la configuration Supabase.
+          The catalog is temporarily unavailable.
+          Please try again in a moment.
         </div>
       `;
     }
@@ -1099,7 +1175,7 @@ async function loadProducts() {
     if (shop) {
       shop.innerHTML = `
         <div class="empty-state">
-          Impossible de charger les produits.
+          Unable to load products.
         </div>
       `;
     }
@@ -1114,7 +1190,7 @@ function renderHome() {
 
   box.innerHTML = list.length
     ? list.map(productCard).join("")
-    : '<div class="empty-state">Les nouveaux produits seront bientôt disponibles.</div>';
+    : '<div class="empty-state">New products are coming soon.</div>';
 }
 
 function updateCategoryOptions() {
@@ -1132,7 +1208,7 @@ function updateCategoryOptions() {
   ].sort((a, b) => a.localeCompare(b));
 
   select.innerHTML =
-    '<option value="">Toutes les catégories</option>' +
+    '<option value="">All categories</option>' +
     categories.map(category => `
       <option value="${escapeHTML(category)}">
         ${escapeHTML(category)}
@@ -1185,7 +1261,7 @@ function renderShop() {
 
   box.innerHTML = list.length
     ? list.map(productCard).join("")
-    : '<div class="empty-state">Aucun produit ne correspond à ta recherche.</div>';
+    : '<div class="empty-state">No products match your search.</div>';
 }
 
 function filterCategory(category) {
@@ -1210,7 +1286,7 @@ function openProduct(id) {
   const product = products.find(item => item.id === id);
 
   if (!product) {
-    notify("Produit introuvable.");
+    notify("Product not found.");
     return;
   }
 
@@ -1234,7 +1310,7 @@ function openProduct(id) {
               <button
                 class="gallery-thumb ${index === 0 ? "active" : ""}"
                 onclick="setDetailImage(this)"
-                aria-label="Afficher la photo ${index + 1}"
+                aria-label="Show photo ${index + 1}"
               >
                 <img
                   src="${escapeHTML(url)}"
@@ -1273,14 +1349,20 @@ function openProduct(id) {
         </div>
 
         <p>
-          ${escapeHTML(product.description || "Un produit sélectionné par MAISON TECH.")}
+          ${escapeHTML(product.description || "A product selected by MAISON TECH.")}
         </p>
 
         <p>
           ${Number(product.stock) > 0
-            ? "Disponibilité affichée au catalogue."
-            : "Stock non disponible."}
+            ? "In stock. Estimated delivery: " + STORE.shipMinDays + "–" + STORE.shipMaxDays + " business days."
+            : "Currently out of stock."}
         </p>
+
+        <div class="pdp-note">
+          Secure checkout with Stripe ·
+          <a href="#" onclick="showView('returns');return false">${STORE.returnDays}-day returns</a> ·
+          <a href="#" onclick="showView('shipping');return false">Shipping info</a>
+        </div>
 
         <div class="detail-actions">
 
@@ -1288,14 +1370,14 @@ function openProduct(id) {
             class="btn-primary"
             onclick="addToCart(decodeURIComponent('${safeId(product.id)}'))"
           >
-            Ajouter au panier
+            Add to cart
           </button>
 
           <button
             class="btn-outline"
             onclick="toggleFavorite(decodeURIComponent('${safeId(product.id)}'))"
           >
-            ♡ Favoris
+            ♡ Favorite
           </button>
 
         </div>
@@ -1338,7 +1420,7 @@ function toggleFavorite(id) {
   renderShop();
   renderFavorites();
 
-  notify("Favoris mis à jour.");
+  notify("Favorites updated.");
 }
 
 function renderFavorites() {
@@ -1351,7 +1433,7 @@ function renderFavorites() {
 
   box.innerHTML = list.length
     ? list.map(productCard).join("")
-    : '<div class="empty-state">Tu n’as pas encore ajouté de favoris.</div>';
+    : '<div class="empty-state">You have no favorites yet.</div>';
 }
 
 /* =========================================
@@ -1364,7 +1446,7 @@ function addToCart(id) {
   if (!product) return;
 
   if (Number(product.stock) <= 0) {
-    notify("Ce produit n'est pas disponible.");
+    notify("This product is out of stock.");
     return;
   }
 
@@ -1372,7 +1454,7 @@ function addToCart(id) {
 
   if (existing) {
     if (existing.qty >= Number(product.stock)) {
-      notify("Quantité maximale disponible atteinte.");
+      notify("Maximum available quantity reached.");
       return;
     }
 
@@ -1386,7 +1468,7 @@ function addToCart(id) {
   updateCounts();
   renderCart();
 
-  notify("Produit ajouté au panier.");
+  notify("Added to cart.");
 }
 
 function removeFromCart(id) {
@@ -1407,7 +1489,7 @@ function changeQty(id, change) {
   const next = item.qty + change;
 
   if (next > Number(product.stock)) {
-    notify("Stock disponible insuffisant.");
+    notify("Not enough stock available.");
     return;
   }
 
@@ -1454,12 +1536,13 @@ function totalsHTML(t) {
   return `
     <div class="ship-note">
       ${left > 0
-        ? "Plus que " + money(left) + " pour la livraison offerte."
-        : "Livraison offerte."}
+        ? "Add " + money(left) + " more for free shipping."
+        : "You've unlocked free shipping."}
     </div>
     <div class="ship-bar"><i style="width:${pct}%"></i></div>
-    <div class="sum-row"><span>Sous-total</span><span>${money(t.subtotal)}</span></div>
-    <div class="sum-row"><span>Livraison</span><span>${t.shipping ? money(t.shipping) : "Offerte"}</span></div>
+    <div class="sum-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>${t.shipping ? money(t.shipping) : "Free"}</span></div>
+    <div class="sum-row"><span>Sales tax</span><span>Calculated at payment</span></div>
     <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
   `;
 }
@@ -1489,8 +1572,8 @@ function renderCart() {
 
     box.innerHTML = `
       <div class="empty-state">
-        Ton panier est vide.<br><br>
-        <button class="btn-primary" onclick="showView('shop')">Voir le catalogue</button>
+        Your cart is empty.<br><br>
+        <button class="btn-primary" onclick="showView('shop')">Browse the catalog</button>
       </div>
     `;
     return;
@@ -1514,20 +1597,20 @@ function renderCart() {
         <div class="cart-info">
           <span>${escapeHTML(product.category || "MAISON TECH")}</span>
           <strong>${escapeHTML(product.name)}</strong>
-          <p>${money(product.price)} l'unité</p>
+          <p>${money(product.price)} each</p>
         </div>
 
         <div class="qty">
-          <button class="small-btn" aria-label="Diminuer"
+          <button class="small-btn" aria-label="Decrease quantity"
             onclick="changeQty(decodeURIComponent('${id}'),-1)">−</button>
           <strong>${qty}</strong>
-          <button class="small-btn" aria-label="Augmenter"
+          <button class="small-btn" aria-label="Increase quantity"
             onclick="changeQty(decodeURIComponent('${id}'),1)">＋</button>
         </div>
 
         <div class="cart-line-total">${money(Number(product.price) * qty)}</div>
 
-        <button class="cart-remove" aria-label="Retirer du panier"
+        <button class="cart-remove" aria-label="Remove from cart"
           onclick="removeFromCart(decodeURIComponent('${id}'))">×</button>
 
       </article>
@@ -1535,115 +1618,20 @@ function renderCart() {
   }).join("");
 
   summary.innerHTML = `
-    <h2 class="panel-title">Récapitulatif</h2>
+    <h2 class="panel-title">Order summary</h2>
     ${totalsHTML(t)}
     <button class="btn-primary" style="width:100%;margin-top:20px"
-      onclick="showView('checkout')">Passer la commande</button>
+      onclick="showView('checkout')">Checkout</button>
     <button class="text-link" style="margin-top:14px"
-      onclick="showView('shop')">← Continuer mes achats</button>
+      onclick="showView('shop')">← Continue shopping</button>
   `;
 }
 
 /* =========================================
-   COMMANDE ET PAIEMENT
+   PAIEMENT STRIPE
 ========================================= */
 
 let isOrdering = false;
-let paymentMethod = "cod";
-
-function paymentMethods() {
-  const list = [
-    {
-      id: "cod",
-      title: "Paiement à la livraison",
-      text: "Tu paies en espèces à la réception de ta commande."
-    },
-    {
-      id: "mobile",
-      title: "Mobile Money",
-      text: "Tu envoies le montant depuis ton téléphone, puis tu indiques la référence de la transaction."
-    }
-  ];
-
-  if (safeImage(CARD_PAYMENT_URL)) {
-    list.push({
-      id: "card",
-      title: "Carte bancaire",
-      text: "Paiement sécurisé sur la page de notre prestataire, après validation de la commande."
-    });
-  }
-
-  return list;
-}
-
-function selectPayment(method) {
-  paymentMethod = method;
-  renderPayment();
-}
-
-function renderPayment() {
-  const options = document.getElementById("paymentOptions");
-  const extra = document.getElementById("paymentExtra");
-
-  if (!options || !extra) return;
-
-  const methods = paymentMethods();
-
-  if (!methods.some(m => m.id === paymentMethod)) {
-    paymentMethod = methods[0].id;
-  }
-
-  options.innerHTML = methods.map(m => `
-    <label class="pay-option ${m.id === paymentMethod ? "active" : ""}">
-      <input type="radio" name="payment" value="${m.id}"
-        ${m.id === paymentMethod ? "checked" : ""}
-        onchange="selectPayment('${m.id}')">
-      <div>
-        <strong>${escapeHTML(m.title)}</strong>
-        <span>${escapeHTML(m.text)}</span>
-      </div>
-    </label>
-  `).join("");
-
-  const total = money(cartTotals().total);
-
-  if (paymentMethod === "mobile") {
-    extra.innerHTML = `
-      <div class="pay-extra">
-        <p>
-          Envoie <strong>${total}</strong> au
-          <strong>${escapeHTML(MOBILE_MONEY.number)}</strong>
-          (${escapeHTML(MOBILE_MONEY.holder)}), puis remplis les deux champs ci-dessous.
-        </p>
-        <div class="form-field">
-          <label>Opérateur utilisé</label>
-          <select id="mmOperator">
-            ${MOBILE_MONEY.operators.map(op =>
-              `<option value="${escapeHTML(op)}">${escapeHTML(op)}</option>`
-            ).join("")}
-          </select>
-        </div>
-        <div class="form-field">
-          <label>Référence de la transaction *</label>
-          <input id="mmReference" autocomplete="off"
-            placeholder="Identifiant reçu par SMS après l'envoi">
-        </div>
-      </div>
-    `;
-  } else if (paymentMethod === "card") {
-    extra.innerHTML = `
-      <div class="pay-extra">
-        Après la confirmation, un bouton te mènera vers la page de paiement sécurisée.
-      </div>
-    `;
-  } else {
-    extra.innerHTML = `
-      <div class="pay-extra">
-        Prépare <strong>${total}</strong> : tu règles directement au livreur.
-      </div>
-    `;
-  }
-}
 
 function renderCheckout() {
   const t = cartTotals();
@@ -1661,188 +1649,103 @@ function renderCheckout() {
       </div>
     `).join("") + totalsHTML(t);
 
-  const saved = readStorage("mt_customer", {});
-
-  [
-    ["cName", "name"],
-    ["cPhone", "phone"],
-    ["cEmail", "email"],
-    ["cCity", "city"],
-    ["cAddress", "address"]
-  ].forEach(([field, key]) => {
-    const input = document.getElementById(field);
-
-    if (input && !input.value && saved[key]) {
-      input.value = saved[key];
-    }
-  });
-
+  document.getElementById("taxNote").textContent = SALES_TAX_NOTE;
   document.getElementById("checkoutMessage").textContent = "";
-
-  renderPayment();
 }
 
-function newReference() {
-  return "MT-" +
-    Date.now().toString(36).toUpperCase() +
-    Math.random().toString(36).slice(2, 6).toUpperCase();
-}
-
-async function placeOrder() {
+async function startCheckout() {
   if (isOrdering) return;
 
   const message = document.getElementById("checkoutMessage");
   const button = document.getElementById("placeOrderBtn");
 
-  const name = document.getElementById("cName").value.trim();
-  const phone = document.getElementById("cPhone").value.trim();
-  const email = document.getElementById("cEmail").value.trim();
-  const city = document.getElementById("cCity").value.trim();
-  const address = document.getElementById("cAddress").value.trim();
-  const notes = document.getElementById("cNotes").value.trim();
-
-  if (name.length < 2 || !city || !address) {
-    message.textContent = "Remplis ton nom, ta ville et ton adresse.";
+  if (!document.getElementById("agreeTerms").checked) {
+    message.textContent =
+      "Please accept the Terms, Return Policy and Shipping Policy to continue.";
     return;
   }
 
-  if (phone.replace(/\D/g, "").length < 8) {
-    message.textContent = "Entre un numéro de téléphone valide.";
+  if (!cart.length) {
+    showView("cart");
     return;
-  }
-
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-    message.textContent = "L'adresse email semble invalide.";
-    return;
-  }
-
-  let operator = null;
-  let paymentRef = null;
-
-  if (paymentMethod === "mobile") {
-    operator = document.getElementById("mmOperator")?.value || "";
-    paymentRef = (document.getElementById("mmReference")?.value || "").trim();
-
-    if (paymentRef.length < 4) {
-      message.textContent =
-        "Indique la référence de ta transaction Mobile Money.";
-      return;
-    }
   }
 
   isOrdering = true;
   message.textContent = "";
   button.disabled = true;
-  button.textContent = "Envoi de la commande...";
+  button.textContent = "Redirecting to Stripe...";
 
   try {
-    /* Recharge le catalogue pour utiliser les prix et stocks actuels */
-    await loadProducts();
-
-    const t = cartTotals();
-
-    if (!t.lines.length) {
-      throw new Error("Ton panier est vide.");
-    }
-
-    for (const line of t.lines) {
-      if (line.qty > Number(line.product.stock)) {
-        throw new Error(
-          "Stock insuffisant pour « " + line.product.name + " »."
-        );
+    const { data, error } = await db.functions.invoke("create-checkout", {
+      body: {
+        items: cart.map(item => ({ id: item.id, qty: item.qty }))
       }
+    });
+
+    if (error) throw new Error("Checkout is temporarily unavailable. Please try again.");
+    if (data?.error) throw new Error(data.error);
+
+    const target = new URL(data?.url || "");
+
+    if (target.protocol !== "https:" || target.hostname !== "checkout.stripe.com") {
+      throw new Error("Checkout is temporarily unavailable. Please try again.");
     }
 
-    const method = paymentMethod;
+    window.location.href = target.href;
 
-    const order = {
-      reference: newReference(),
-      customer_name: name,
-      phone,
-      email: email || null,
-      address,
-      city,
-      notes: notes || null,
-      payment_method: method === "mobile" ? "mobile_money:" + operator : method,
-      payment_reference: paymentRef,
-      items: t.lines.map(line => ({
-        id: line.product.id,
-        name: line.product.name,
-        price: Number(line.product.price),
-        qty: line.qty
-      })),
-      subtotal: t.subtotal,
-      shipping: t.shipping,
-      total: t.total,
-      status: "pending"
-    };
+  } catch (error) {
+    console.error("Checkout :", error);
 
-    const { error } = await db.from("orders").insert(order);
+    message.textContent = error.message || "Checkout is temporarily unavailable.";
 
-    if (error) throw error;
+    isOrdering = false;
+    button.disabled = false;
+    button.textContent = "Pay securely with Stripe";
+  }
+}
 
-    saveStorage("mt_customer", { name, phone, email, city, address });
+function handleCheckoutReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const state = params.get("checkout");
 
+  if (!state) return;
+
+  const ref = (params.get("ref") || "")
+    .replace(/[^A-Za-z0-9-]/g, "")
+    .slice(0, 40);
+
+  window.history.replaceState(null, "", window.location.pathname);
+
+  if (state === "success") {
     cart = [];
     saveStorage("mt_cart", cart);
 
     updateCounts();
     renderCart();
+    showConfirmation(ref);
+  }
 
-    showConfirmation(order, method);
-
-  } catch (error) {
-    console.error("Commande :", error);
-
-    message.textContent =
-      "Commande impossible : " + (error.message || "erreur inconnue.");
-
-  } finally {
-    isOrdering = false;
-    button.disabled = false;
-    button.textContent = "Confirmer la commande";
+  if (state === "cancelled") {
+    showView("cart");
+    notify("Payment cancelled. Your cart is still here.");
   }
 }
 
-function showConfirmation(order, method) {
-  const box = document.getElementById("confirmationBox");
-
-  let next = "";
-
-  if (method === "cod") {
-    next = `<p>Tu régleras <strong>${money(order.total)}</strong> à la réception de ta commande.</p>`;
-  }
-
-  if (method === "mobile") {
-    next = `<p>Nous vérifions ton paiement Mobile Money (référence
-      <strong>${escapeHTML(order.payment_reference)}</strong>) avant l'expédition.</p>`;
-  }
-
-  const cardUrl = safeImage(CARD_PAYMENT_URL);
-
-  if (method === "card" && cardUrl) {
-    const separator = cardUrl.includes("?") ? "&" : "?";
-
-    const link = cardUrl + separator +
-      "client_reference_id=" + encodeURIComponent(order.reference);
-
-    next = `
-      <p>Il reste à régler ta commande sur la page de paiement sécurisée.</p>
-      <a class="btn-primary" style="display:inline-block;margin-top:16px"
-        href="${escapeHTML(link)}">Payer par carte ↗</a>
-    `;
-  }
-
-  box.innerHTML = `
+function showConfirmation(ref) {
+  document.getElementById("confirmationBox").innerHTML = `
     <div class="panel confirm-card">
       <div class="confirm-icon">✓</div>
-      <h1>Commande enregistrée.</h1>
-      <p>Merci ${escapeHTML(order.customer_name)}. Conserve ta référence :</p>
-      <div class="ref-box">${escapeHTML(order.reference)}</div>
-      ${next}
-      <p style="margin-top:16px">Nous te contactons au ${escapeHTML(order.phone)} pour la livraison.</p>
-      <button class="btn-outline" style="margin-top:22px"
-        onclick="showView('shop')">Retour au catalogue</button>
+      <h1>Thank you for your order.</h1>
+      <p>Your payment is being confirmed. Stripe emails your receipt, and we start preparing your order right away.</p>
+      ${ref ? `<div class="ref-box">${escapeHTML(ref)}</div>
+      <p>Keep this order number to track your package.</p>` : ""}
+      <p style="margin-top:12px">Estimated delivery:
+        ${STORE.processMinDays + STORE.shipMinDays}–${STORE.processMaxDays + STORE.shipMaxDays}
+        business days from today.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+        <button class="btn-primary" onclick="showView('track')">Track my order</button>
+        <button class="btn-outline" onclick="showView('shop')">Keep shopping</button>
+      </div>
     </div>
   `;
 
@@ -1850,78 +1753,185 @@ function showConfirmation(order, method) {
 }
 
 /* =========================================
+   SUIVI DE COMMANDE (CLIENT)
+========================================= */
+
+const TRACK_STEPS = [
+  ["paid", "Order confirmed"],
+  ["processing", "Preparing your order"],
+  ["shipped", "Shipped"],
+  ["delivered", "Delivered"]
+];
+
+const CARRIER_LINKS = {
+  USPS: "https://tools.usps.com/go/TrackConfirmAction?tLabels=",
+  UPS: "https://www.ups.com/track?tracknum=",
+  FedEx: "https://www.fedex.com/fedextrack/?trknbr=",
+  DHL: "https://www.dhl.com/us-en/home/tracking.html?tracking-id=",
+  Other: "https://t.17track.net/en#nums="
+};
+
+function trackingLink(carrier, number) {
+  const base = CARRIER_LINKS[carrier] || CARRIER_LINKS.Other;
+  return base + encodeURIComponent(number);
+}
+
+async function trackOrder() {
+  const ref = document.getElementById("trackRef").value.trim();
+  const email = document.getElementById("trackEmail").value.trim();
+  const box = document.getElementById("trackResult");
+  const button = document.getElementById("trackBtn");
+
+  if (!ref || !email) {
+    box.innerHTML = '<p class="track-meta">Enter your order number and email.</p>';
+    return;
+  }
+
+  button.disabled = true;
+  box.innerHTML = '<p class="track-meta">Looking up your order...</p>';
+
+  try {
+    const { data, error } = await db.rpc("track_order", {
+      p_reference: ref,
+      p_email: email
+    });
+
+    if (error) throw error;
+
+    const order = Array.isArray(data) ? data[0] : null;
+
+    if (!order) {
+      box.innerHTML = `<p class="track-meta">We couldn't find an order with these details.
+        Check the order number and email, or <a href="#" onclick="showView('contact');return false">contact us</a>.</p>`;
+      return;
+    }
+
+    if (order.status === "cancelled" || order.status === "refunded") {
+      box.innerHTML = `<p class="track-meta"><strong>Order ${escapeHTML(order.reference)}</strong><br>
+        This order was ${order.status === "refunded" ? "refunded" : "cancelled"}.
+        Questions? <a href="#" onclick="showView('contact');return false">Contact us</a>.</p>`;
+      return;
+    }
+
+    const index = TRACK_STEPS.findIndex(step => step[0] === order.status);
+    const current = order.status === "pending" ? 0 : Math.max(index, 0);
+
+    const steps = TRACK_STEPS.map((step, i) =>
+      `<li class="${i <= current ? "done" : ""}">${step[1]}</li>`
+    ).join("");
+
+    const items = (Array.isArray(order.items) ? order.items : [])
+      .map(item => `${Number(item.qty)} × ${escapeHTML(item.name)}`)
+      .join("<br>");
+
+    const tracking = order.tracking_number
+      ? `<p class="track-meta">Carrier: <strong>${escapeHTML(order.carrier || "—")}</strong><br>
+         Tracking number: <strong>${escapeHTML(order.tracking_number)}</strong><br>
+         <a href="${escapeHTML(trackingLink(order.carrier, order.tracking_number))}"
+            target="_blank" rel="noopener noreferrer">Track your package ↗</a></p>`
+      : `<p class="track-meta">A tracking number will appear here as soon as your order ships.</p>`;
+
+    box.innerHTML = `
+      <p class="track-meta"><strong>Order ${escapeHTML(order.reference)}</strong><br>${items}</p>
+      <ul class="timeline">${steps}</ul>
+      ${tracking}
+    `;
+
+  } catch (error) {
+    console.error(error);
+    box.innerHTML = '<p class="track-meta">Tracking is temporarily unavailable. Please try again later.</p>';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* =========================================
    COMMANDES (ADMINISTRATION)
 ========================================= */
 
 const STATUS_LABELS = {
-  pending: "En attente",
-  paid: "Payée",
+  pending_payment: "Non payée",
+  paid: "Payée — à commander",
+  processing: "Commandée au fournisseur",
   shipped: "Expédiée",
   delivered: "Livrée",
-  cancelled: "Annulée"
+  cancelled: "Annulée",
+  refunded: "Remboursée"
 };
 
-function paymentLabel(value) {
-  const text = String(value || "");
-
-  if (text === "cod") return "À la livraison";
-  if (text === "card") return "Carte bancaire";
-  if (text.startsWith("mobile_money:")) {
-    return "Mobile Money · " + text.split(":")[1];
-  }
-
-  return text;
-}
+let adminOrders = [];
 
 async function loadOrders() {
   if (!isAdmin) return;
 
+  const showUnpaid = document.getElementById("showUnpaid")?.checked;
+
   try {
-    const { data, error } = await db
+    let query = db
       .from("orders")
       .select("*")
       .order("created_at", { ascending: false })
       .limit(100);
 
+    if (!showUnpaid) {
+      query = query.not("status", "in", "(pending_payment,cancelled)");
+    }
+
+    const { data, error } = await query;
+
     if (error) throw error;
 
-    const rows = document.getElementById("orderRows");
+    adminOrders = data || [];
 
-    rows.innerHTML = (data || []).map(order => {
+    document.getElementById("orderRows").innerHTML = adminOrders.map((order, i) => {
       const id = safeId(order.id);
 
       const items = (Array.isArray(order.items) ? order.items : [])
         .map(item => `${Number(item.qty)}× ${escapeHTML(item.name)}`)
-        .join(", ");
+        .join("<br>");
 
-      const options = Object.entries(STATUS_LABELS).map(([value, label]) => `
-        <option value="${value}" ${order.status === value ? "selected" : ""}>
-          ${label}
-        </option>
+      const statusOptions = Object.entries(STATUS_LABELS).map(([value, label]) => `
+        <option value="${value}" ${order.status === value ? "selected" : ""}>${label}</option>
+      `).join("");
+
+      const carrierOptions = Object.keys(CARRIER_LINKS).map(name => `
+        <option value="${name}" ${order.carrier === name ? "selected" : ""}>${name}</option>
       `).join("");
 
       return `
         <tr>
-          <td><strong>${escapeHTML(order.reference)}</strong></td>
-          <td>${new Date(order.created_at).toLocaleString("fr-FR")}</td>
           <td>
-            ${escapeHTML(order.customer_name)}
-            <small>${escapeHTML(order.phone)} · ${escapeHTML(order.city)}</small>
-            <small>${escapeHTML(order.address)}</small>
+            <strong>${escapeHTML(order.reference)}</strong>
+            <small>${new Date(order.created_at).toLocaleString("fr-FR")}</small>
+          </td>
+          <td>
+            ${escapeHTML(order.customer_name || "—")}
+            <small>${escapeHTML(order.email || "")}</small>
+            <small>${escapeHTML(order.phone || "")}</small>
+          </td>
+          <td>
+            ${escapeHTML(order.address_line1 || "—")}
+            ${order.address_line2 ? "<small>" + escapeHTML(order.address_line2) + "</small>" : ""}
+            <small>${escapeHTML([order.city, order.state, order.postal_code].filter(Boolean).join(", "))}</small>
+            <button class="small-btn" onclick="copyAddress(${i})">Copier l'adresse</button>
           </td>
           <td>${items}</td>
           <td>
-            ${escapeHTML(paymentLabel(order.payment_method))}
-            ${order.payment_reference
-              ? `<small>Réf. ${escapeHTML(order.payment_reference)}</small>`
-              : ""}
+            ${money(order.total_paid ?? order.total)}
+            <small>dont taxe ${money(order.tax || 0)}</small>
           </td>
-          <td>${money(order.total)}</td>
           <td>
             <select class="status-select"
               onchange="updateOrderStatus(decodeURIComponent('${id}'), this.value)">
-              ${options}
+              ${statusOptions}
             </select>
+          </td>
+          <td>
+            <div class="admin-sub">
+              <select class="status-select" id="car-${i}">${carrierOptions}</select>
+              <input id="trk-${i}" placeholder="N° de suivi" value="${escapeHTML(order.tracking_number || "")}">
+              <button class="small-btn" onclick="saveTracking(${i})">Enregistrer</button>
+            </div>
           </td>
         </tr>
       `;
@@ -1930,6 +1940,27 @@ async function loadOrders() {
   } catch (error) {
     console.error(error);
     notify("Commandes indisponibles : " + error.message);
+  }
+}
+
+async function copyAddress(index) {
+  const order = adminOrders[index];
+  if (!order) return;
+
+  const text = [
+    order.customer_name,
+    order.address_line1,
+    order.address_line2,
+    [order.city, order.state, order.postal_code].filter(Boolean).join(", "),
+    order.country || "US",
+    order.phone ? "Tel: " + order.phone : ""
+  ].filter(Boolean).join("\n");
+
+  try {
+    await navigator.clipboard.writeText(text);
+    notify("Adresse copiée.");
+  } catch {
+    notify("Copie impossible sur cet appareil.");
   }
 }
 
@@ -1947,6 +1978,214 @@ async function updateOrderStatus(id, status) {
   }
 
   notify("Statut mis à jour.");
+}
+
+async function saveTracking(index) {
+  const order = adminOrders[index];
+  if (!isAdmin || !order) return;
+
+  const carrier = document.getElementById("car-" + index).value;
+  const number = document.getElementById("trk-" + index).value.trim();
+
+  const update = { carrier, tracking_number: number || null };
+
+  if (number && ["paid", "processing"].includes(order.status)) {
+    update.status = "shipped";
+  }
+
+  const { error } = await db
+    .from("orders")
+    .update(update)
+    .eq("id", order.id);
+
+  if (error) {
+    notify("Enregistrement impossible : " + error.message);
+    return;
+  }
+
+  notify("Suivi enregistré.");
+  loadOrders();
+}
+
+/* =========================================
+   PAGES LÉGALES, FAQ ET CONFIGURATION
+========================================= */
+
+const LEGAL_VIEWS = ["shipping", "returns", "privacy", "terms"];
+
+function legalSection(title, ...paragraphs) {
+  return `<h2>${title}</h2>` + paragraphs.map(p =>
+    p.startsWith("<ul>") ? p : `<p>${p}</p>`
+  ).join("");
+}
+
+function legalHTML(key) {
+  const S = STORE;
+  const mail = `<a href="mailto:${escapeHTML(S.email)}">${escapeHTML(S.email)}</a>`;
+  const updated = `<p class="updated">Last updated: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>`;
+
+  if (key === "shipping") return `
+    <div class="eyebrow">Delivery</div><h1 style="font:600 40px 'Space Grotesk';margin:12px 0">Shipping Policy</h1>${updated}
+    ${legalSection("Where we ship",
+      "We currently ship to addresses in the United States only.")}
+    ${legalSection("Processing time",
+      `Orders are processed in ${S.processMinDays}–${S.processMaxDays} business days after payment is confirmed. Orders placed on weekends or holidays are processed the next business day.`)}
+    ${legalSection("Delivery time",
+      `Many of our products ship directly from partner warehouses, which may be located inside or outside the United States. Once your order has shipped, estimated delivery is ${S.shipMinDays}–${S.shipMaxDays} business days. These are estimates, not guarantees, and carrier delays can happen.`)}
+    ${legalSection("Shipping rates",
+      `Standard shipping is ${money(SHIPPING_FEE)}. Orders with a subtotal of ${money(FREE_SHIPPING_FROM)} or more ship free. The exact amount is shown before you pay.`)}
+    ${legalSection("Tracking",
+      "When your order ships, a tracking number is added to your order. Use the Track order page with your order number and email. Tracking can take a few days to show movement after the label is created.")}
+    ${legalSection("Multiple items",
+      "Items in the same order may ship separately and arrive on different days.")}
+    ${legalSection("Wrong address",
+      "Please check your shipping address carefully on the payment page. If you notice a mistake, contact us right away. We cannot guarantee changes once an order has shipped.")}
+    ${legalSection("Lost or damaged packages",
+      `If your package has not arrived after ${S.shipMaxDays + 5} business days from the shipping date, or arrives damaged, email ${mail} with your order number and we will make it right with a replacement or refund.`)}`;
+
+  if (key === "returns") return `
+    <div class="eyebrow">Easy returns</div><h1 style="font:600 40px 'Space Grotesk';margin:12px 0">Returns &amp; Refunds</h1>${updated}
+    ${legalSection(`${S.returnDays}-day returns`,
+      `You may request a return within ${S.returnDays} days of delivery. Items must be unused, in their original packaging and in the same condition you received them.`)}
+    ${legalSection("How to start a return",
+      `Email ${mail} with your order number and the reason for the return. We will reply with return instructions and a return address. Please do not send items back without contacting us first, because we may not be able to process them.`)}
+    ${legalSection("Refunds",
+      "Once we receive and inspect your return, we refund the item price to your original payment method. Banks usually take 5–10 business days to show the refund. Original shipping fees are not refunded unless the return is due to our error.")}
+    ${legalSection("Return shipping",
+      "You are responsible for return shipping costs, unless the item arrived damaged, defective or was not what you ordered. In those cases we cover the cost.")}
+    ${legalSection("Damaged, defective or wrong items",
+      `Contact us within 7 days of delivery at ${mail} with your order number and photos of the problem. We will send a replacement or a refund, at your choice.`)}
+    ${legalSection("Cancellations",
+      "You can ask us to cancel an order before it ships. Once an order has shipped, it can no longer be cancelled, but you can return it under this policy.")}
+    ${legalSection("Non-returnable items",
+      "Items that show signs of use or damage caused by the customer, and items returned after the return period, cannot be refunded.")}`;
+
+  if (key === "privacy") return `
+    <div class="eyebrow">Your data</div><h1 style="font:600 40px 'Space Grotesk';margin:12px 0">Privacy Policy</h1>${updated}
+    <p>This policy explains how ${escapeHTML(S.legalName)} ("we", "us") collects and uses personal information when you use this website.</p>
+    ${legalSection("Information we collect",
+      "<ul><li>Order information: your name, email address, phone number, shipping and billing address, and the items you purchased.</li><li>Technical information: your cart and favorites are saved in your browser's local storage on your own device.</li><li>Messages you send us by email.</li></ul>")}
+    ${legalSection("Payments",
+      "Payments are processed by Stripe. Your card details are entered on Stripe's secure page and are never received or stored by us. Stripe's use of your data is described in its own privacy policy.")}
+    ${legalSection("How we use your information",
+      "<ul><li>To process and deliver your orders and send order updates.</li><li>To provide customer support and handle returns.</li><li>To prevent fraud and meet legal, tax and accounting obligations.</li></ul>")}
+    ${legalSection("Who we share it with",
+      "We share the information needed to fulfill your order with our service providers: payment processor, hosting and database provider, suppliers and shipping carriers. We do not sell your personal information and we do not share it for cross-context behavioral advertising.")}
+    ${legalSection("Retention",
+      "We keep order records as long as needed to provide the service and to comply with tax, accounting and legal requirements.")}
+    ${legalSection("Your rights",
+      `Depending on where you live (for example California), you may have the right to know what personal information we hold about you, to request a copy, correct or delete it, and to not be discriminated against for exercising these rights. To make a request, email ${mail}. We may need to verify your identity first.`)}
+    ${legalSection("Children",
+      "Our store is not directed to children under 13 and we do not knowingly collect their personal information.")}
+    ${legalSection("Changes",
+      "We may update this policy from time to time. The date at the top shows the latest version.")}
+    ${legalSection("Contact",
+      `${escapeHTML(S.legalName)}<br>${escapeHTML(S.address)}<br>${mail}`)}`;
+
+  return `
+    <div class="eyebrow">The fine print</div><h1 style="font:600 40px 'Space Grotesk';margin:12px 0">Terms of Service</h1>${updated}
+    <p>These terms govern your use of this website and your purchases from ${escapeHTML(S.legalName)} ("we", "us"). By using the site or placing an order, you agree to them.</p>
+    ${legalSection("Orders and acceptance",
+      "When you place an order you make an offer to buy. We may accept or decline any order, for example if an item is out of stock, a price is wrong or we suspect fraud. If we decline an order after payment, you are refunded in full.")}
+    ${legalSection("Prices and payment",
+      "Prices are in U.S. dollars. Shipping and applicable sales tax are shown before you pay. Payment is processed by Stripe at the time of purchase.")}
+    ${legalSection("Shipping and returns",
+      "Shipping is governed by our Shipping Policy and returns and refunds by our Return Policy, both incorporated into these terms.")}
+    ${legalSection("Product information",
+      "We try to describe and display products accurately, but colors, sizes and specifications may vary slightly. We do not warrant that descriptions are error-free.")}
+    ${legalSection("Use of the site",
+      "You agree not to misuse the site, attempt to access it without authorization, interfere with its operation or use it for unlawful purposes.")}
+    ${legalSection("Intellectual property",
+      "The site's content, design and branding belong to us or our licensors. You may not copy or reuse them without permission.")}
+    ${legalSection("Disclaimer and limitation of liability",
+      "The site and products are provided as described, and to the fullest extent permitted by law we exclude implied warranties. Our total liability for any claim relating to an order is limited to the amount you paid for that order. Nothing in these terms limits rights you have under applicable consumer law.")}
+    ${legalSection("Governing law",
+      `These terms are governed by the laws of the State of ${escapeHTML(S.state)}, without regard to conflict-of-law rules.`)}
+    ${legalSection("Contact",
+      `${escapeHTML(S.legalName)}<br>${escapeHTML(S.address)}<br>${mail}`)}`;
+}
+
+function renderLegal(id) {
+  const box = document.getElementById(id + "Box");
+  if (box) box.innerHTML = legalHTML(id);
+}
+
+function renderFaq() {
+  const S = STORE;
+  const items = [
+    ["How long does delivery take?",
+     `Orders are processed in ${S.processMinDays}–${S.processMaxDays} business days, then delivered in ${S.shipMinDays}–${S.shipMaxDays} business days. Many items ship directly from partner warehouses.`],
+    ["How much is shipping?",
+     `Standard shipping is ${money(SHIPPING_FEE)}, and free on orders of ${money(FREE_SHIPPING_FROM)} or more.`],
+    ["Do you ship outside the United States?",
+     "Not at the moment. We only ship to U.S. addresses."],
+    ["How do I track my order?",
+     "Open the <a href='#' onclick=\"showView('track');return false\">Track order</a> page and enter your order number and the email you used at checkout. The tracking number appears once your order ships."],
+    ["Which payment methods do you accept?",
+     "Payments are handled by Stripe. You can pay by credit or debit card, and with digital wallets when your device supports them."],
+    ["Is my payment information safe?",
+     "Yes. You enter your card details on Stripe's secure page. We never see or store them."],
+    ["Is sales tax charged?",
+     "Where required, sales tax is calculated and shown on the payment page before you confirm."],
+    ["Can I return an item?",
+     `Yes, within ${S.returnDays} days of delivery. See our <a href='#' onclick=\"showView('returns');return false\">Returns &amp; Refunds</a> page.`],
+    ["My order arrived damaged or incorrect. What now?",
+     `Email <a href="mailto:${escapeHTML(S.email)}">${escapeHTML(S.email)}</a> within 7 days of delivery with your order number and photos. We will send a replacement or a refund.`],
+    ["Can I change or cancel my order?",
+     "Contact us as soon as possible. We can cancel an order before it ships."]
+  ];
+
+  document.getElementById("faqBox").innerHTML = items.map(([q, a]) =>
+    `<details><summary>${q}</summary><p>${a}</p></details>`
+  ).join("");
+}
+
+function applyStoreConfig() {
+  const S = STORE;
+
+  const values = {
+    announce: "Free U.S. shipping on orders over " + money(FREE_SHIPPING_FROM) +
+      "  ·  Secure checkout with Stripe",
+    deliveryRange: S.shipMinDays + "–" + S.shipMaxDays + " business days",
+    shipShort: S.shipMinDays + "–" + S.shipMaxDays + " days",
+    returnShort: S.returnDays + " days",
+    freeShip: money(FREE_SHIPPING_FROM)
+  };
+
+  document.querySelectorAll("[data-store]").forEach(el => {
+    const value = values[el.dataset.store];
+    if (value) el.textContent = value;
+  });
+
+  const mail = document.getElementById("contactMail");
+
+  if (mail) {
+    mail.href = "mailto:" + S.email;
+    mail.textContent = S.email;
+  }
+
+  const address = document.getElementById("contactAddress");
+  if (address) address.textContent = S.legalName + " · " + S.address;
+}
+
+function initNotice() {
+  try {
+    if (!localStorage.getItem("mt_notice")) {
+      document.getElementById("notice").hidden = false;
+    }
+  } catch {
+    /* stockage indisponible : on n'affiche rien */
+  }
+}
+
+function closeNotice() {
+  document.getElementById("notice").hidden = true;
+
+  try {
+    localStorage.setItem("mt_notice", "1");
+  } catch {
+    /* ignoré */
+  }
 }
 
 function updateCounts() {
@@ -2584,9 +2823,12 @@ db.auth.onAuthStateChange((event) => {
    DÉMARRAGE
 ========================================= */
 
+applyStoreConfig();
 updateCounts();
 loadProducts();
 checkAdmin();
+handleCheckoutReturn();
+initNotice();
 
 </script>
 </body>
