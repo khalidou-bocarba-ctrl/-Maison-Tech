@@ -1,1251 +1,817 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090c16">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060d">
 <title>MAISON TECH — Technology without limits</title>
-<meta name="description" content="MAISON TECH : découvrez une nouvelle génération d'accessoires technologiques.">
-
+<meta name="description" content="Smart tech accessories shipped across the United States. Secure PayPal checkout, tracked delivery, easy returns.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1022'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='700' text-anchor='middle' fill='%236cf2ff'%3EM%3C/text%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#070916;
-  --bg2:#0b1022;
-  --panel:rgba(18,26,52,.66);
-  --panel2:rgba(28,38,76,.58);
-  --white:#f7f8ff;
-  --muted:#9ca9c9;
-  --line:rgba(165,180,255,.14);
-  --blue:#477cff;
-  --cyan:#62e8ff;
-  --violet:#9865ff;
-  --radius:22px;
-  --shadow:0 24px 80px rgba(0,0,0,.35);
-  --glass:blur(22px) saturate(145%);
-}
+:root{--bg:#05060d;--ink:#f5f7ff;--mut:#9aa6c4;--line:rgba(150,175,255,.16);--cyan:#5cf0ff;--blue:#4f7cff;--vio:#a67bff;--pink:#ff7ad9;--glass:rgba(16,22,48,.55)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background:
-    radial-gradient(ellipse at 10% 0%,rgba(63,91,255,.14),transparent 35%),
-    radial-gradient(ellipse at 95% 30%,rgba(144,75,255,.12),transparent 34%),
-    var(--bg);
-  color:var(--white);
-  font-family:"DM Sans",sans-serif;
-  overflow-x:hidden;
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background-image:
-    linear-gradient(rgba(130,155,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(130,155,255,.025) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(to bottom,#000,transparent 85%);
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-  outline:2px solid var(--cyan);outline-offset:3px
-}
-.container{width:min(1200px,90%);margin:auto}
-.announcement{
-  background:rgba(15,22,48,.8);
-  border-bottom:1px solid var(--line);
-  text-align:center;padding:10px;font-size:10px;
-  letter-spacing:2px;color:#c4cbea;text-transform:uppercase;
-  backdrop-filter:var(--glass)
-}
-.announcement span{color:var(--cyan)}
-header{
-  height:82px;position:sticky;top:0;z-index:50;
-  background:rgba(7,9,22,.76);
-  backdrop-filter:blur(24px) saturate(160%);
-  border-bottom:1px solid var(--line)
-}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.brand{
-  font-family:"Space Grotesk",sans-serif;font-size:23px;
-  font-weight:700;letter-spacing:2px;white-space:nowrap
-}
-.brand span{
-  background:linear-gradient(100deg,var(--cyan),#8c9cff,var(--violet));
-  -webkit-background-clip:text;background-clip:text;color:transparent
-}
-.brand small{
-  display:block;font:9px "DM Sans",sans-serif;
-  letter-spacing:4px;color:var(--muted);margin-top:2px
-}
-.nav-links{display:flex;align-items:center;gap:28px}
-.nav-links button,.nav-actions button{
-  background:none;border:0;color:#d5dced;font-size:12px;transition:.25s
-}
-.nav-links button:hover,.nav-actions button:hover{color:var(--cyan)}
-.nav-actions{display:flex;align-items:center;gap:18px}
-.nav-actions button{white-space:nowrap}
-.menu-toggle{display:none}
-.pill{
-  display:inline-flex;align-items:center;gap:9px;
-  border:1px solid rgba(98,232,255,.24);
-  background:rgba(98,232,255,.07);
-  border-radius:40px;padding:10px 16px;color:var(--cyan);
-  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
-  backdrop-filter:blur(15px)
-}
-.dot{
-  width:7px;height:7px;border-radius:50%;background:var(--cyan);
-  box-shadow:0 0 15px var(--cyan)
-}
-.hero{
-  position:relative;overflow:hidden;min-height:650px;
-  display:flex;align-items:center;
-  background:
-    radial-gradient(ellipse at 76% 48%,rgba(68,104,255,.25),transparent 38%),
-    radial-gradient(ellipse at 90% 12%,rgba(149,103,255,.22),transparent 32%),
-    linear-gradient(130deg,#080b19 25%,#111a38 100%);
-  border-bottom:1px solid var(--line)
-}
-.hero:before{
-  content:"";position:absolute;inset:0;opacity:.2;
-  background-image:
-    linear-gradient(rgba(130,160,220,.15) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(130,160,220,.15) 1px,transparent 1px);
-  background-size:52px 52px;
-  mask-image:linear-gradient(to right,transparent,#000)
-}
-.hero:after{
-  content:"";position:absolute;width:420px;height:420px;
-  border-radius:50%;right:12%;top:10%;
-  background:rgba(77,105,255,.12);filter:blur(100px)
-}
-.hero-content{
-  position:relative;z-index:2;width:min(1200px,90%);
-  margin:auto;display:grid;grid-template-columns:1.05fr .95fr;
-  align-items:center;gap:30px;padding:90px 0
-}
-.hero-copy{max-width:600px}
-.eyebrow{
-  color:var(--cyan);font-size:10px;letter-spacing:3px;
-  text-transform:uppercase;font-weight:700
-}
-.hero h1{
-  font-family:"Space Grotesk",sans-serif;
-  font-size:clamp(45px,6.4vw,82px);font-weight:600;
-  line-height:1.03;letter-spacing:-4px;margin:25px 0
-}
-.gradient-text{
-  background:linear-gradient(95deg,#64e6f1,#7e9cff 55%,#b28aff);
-  -webkit-background-clip:text;background-clip:text;color:transparent
-}
-.hero-copy p{color:#aebbd8;font-size:15px;line-height:1.9;max-width:480px}
-.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-.btn-primary,.btn-outline{
-  padding:15px 22px;border-radius:12px;font-size:11px;
-  font-weight:700;letter-spacing:1px;text-transform:uppercase;
-  transition:.25s
-}
-.btn-primary{
-  background:linear-gradient(105deg,#397dff,#7654ed);
-  border:1px solid rgba(155,185,255,.4);color:white;
-  box-shadow:0 8px 35px rgba(75,115,255,.3)
-}
-.btn-primary:hover{
-  transform:translateY(-3px);
-  box-shadow:0 14px 45px rgba(92,110,255,.45)
-}
-.btn-outline{
-  background:rgba(255,255,255,.045);
-  border:1px solid rgba(174,190,255,.2);
-  color:white;backdrop-filter:blur(15px)
-}
-.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
-.hero-visual{
-  min-height:420px;position:relative;
-  display:flex;align-items:center;justify-content:center
-}
-.orbit{
-  position:absolute;width:min(410px,90%);aspect-ratio:1;
-  border:1px solid rgba(105,153,255,.27);border-radius:50%;
-  transform:rotate(-22deg);
-  box-shadow:0 0 80px rgba(77,125,255,.12),inset 0 0 60px rgba(77,125,255,.1)
-}
-.orbit:before,.orbit:after{
-  content:"";position:absolute;border:1px solid rgba(85,229,239,.18);
-  border-radius:50%;inset:35px
-}
-.orbit:after{inset:75px;border-color:rgba(149,103,255,.24)}
-.tech-object{
-  width:260px;height:310px;position:relative;z-index:2;
-  border-radius:34px;
-  background:linear-gradient(145deg,rgba(69,111,190,.55),rgba(15,24,49,.8) 55%,rgba(83,63,150,.5));
-  border:1px solid rgba(160,190,255,.4);
-  transform:rotate(-12deg);
-  box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 65px rgba(75,140,255,.25);
-  display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(25px)
-}
-.tech-object:before{
-  content:"";position:absolute;inset:12px;border-radius:25px;
-  border:1px solid rgba(255,255,255,.17)
-}
-.tech-symbol{
-  font-family:"Space Grotesk",sans-serif;font-size:100px;
-  font-weight:700;color:#d8faff;text-shadow:0 0 40px rgba(85,229,239,.8)
-}
-.float-card{
-  position:absolute;z-index:3;
-  background:rgba(20,30,61,.55);
-  border:1px solid rgba(160,184,255,.2);
-  padding:14px 17px;border-radius:15px;
-  box-shadow:var(--shadow);backdrop-filter:blur(22px)
-}
-.float-card small{display:block;font-size:9px;color:var(--muted);letter-spacing:1px}
-.float-card strong{font-size:12px;display:block;margin-top:5px}
-.float-one{top:11%;right:0}
-.float-two{bottom:12%;left:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:45px;max-width:470px}
-.stat{border-left:2px solid var(--blue);padding-left:13px}
-.stat strong{display:block;font:24px "Space Grotesk"}
-.stat span{font-size:10px;color:var(--muted)}
-.section{padding:88px 0}
-.section-head{
-  display:flex;align-items:end;justify-content:space-between;
-  gap:25px;margin-bottom:32px
-}
-.section-title{
-  font:600 clamp(28px,4vw,42px) "Space Grotesk";letter-spacing:-1.5px
-}
-.section-sub{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.7}
-.text-link{border:0;background:none;color:var(--cyan);font-size:11px;letter-spacing:1px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.category-card{
-  text-align:left;min-height:155px;padding:22px;
-  border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(145deg,rgba(33,48,91,.55),rgba(12,18,39,.7));
-  transition:.3s;position:relative;overflow:hidden;color:white;
-  backdrop-filter:blur(20px)
-}
-.category-card:after{
-  content:"";position:absolute;width:120px;height:120px;
-  right:-40px;bottom:-55px;border-radius:50%;
-  background:var(--glow,rgba(75,140,255,.2));filter:blur(20px)
-}
-.category-card:hover{
-  transform:translateY(-6px);border-color:rgba(98,232,255,.45);
-  box-shadow:0 15px 45px rgba(39,91,255,.12)
-}
-.category-icon{font-size:25px;margin-bottom:20px;display:block;color:var(--cyan)}
-.category-card strong{font:600 15px "Space Grotesk";display:block}
-.category-card small{font-size:10px;color:var(--muted);display:block;margin-top:7px}
-.product-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.search-box,.filter-select{
-  border:1px solid var(--line);
-  background:rgba(20,29,58,.72);color:var(--white);
-  border-radius:12px;padding:13px 15px;font-size:12px;
-  backdrop-filter:blur(18px)
-}
-.search-box{flex:1;min-width:190px}
-.filter-select{min-width:160px}
-.search-box::placeholder{color:#77839b}
-.products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
-.product-card{
-  min-width:0;
-  background:linear-gradient(145deg,rgba(27,39,77,.76),rgba(13,19,39,.8));
-  border:1px solid rgba(165,180,255,.13);
-  border-radius:20px;overflow:hidden;transition:.3s;
-  position:relative;backdrop-filter:blur(20px)
-}
-.product-card:hover{
-  transform:translateY(-7px);
-  border-color:rgba(98,232,255,.38);
-  box-shadow:0 22px 55px rgba(0,0,0,.32),0 0 30px rgba(69,106,255,.1)
-}
-.product-visual{
-  height:230px;
-  background:radial-gradient(circle at 50% 45%,rgba(79,131,255,.27),transparent 60%),linear-gradient(145deg,#1b2945,#10182a);
-  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center
-}
-.product-visual img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.product-card:hover .product-visual img{transform:scale(1.045)}
-.product-placeholder{
-  font:700 55px "Space Grotesk";color:rgba(173,218,255,.8);
-  text-shadow:0 0 35px rgba(75,140,255,.5)
-}
-.product-tag{
-  position:absolute;top:13px;left:13px;padding:7px 10px;
-  border-radius:30px;background:rgba(8,13,25,.72);
-  border:1px solid rgba(150,180,255,.16);
-  color:var(--cyan);font-size:9px;letter-spacing:1px;text-transform:uppercase;
-  backdrop-filter:blur(12px)
-}
-.fav-button{
-  position:absolute;top:10px;right:10px;
-  border:1px solid rgba(255,255,255,.2);
-  background:rgba(8,13,25,.65);color:white;
-  width:36px;height:36px;border-radius:50%;font-size:17px;
-  backdrop-filter:blur(12px)
-}
-.fav-button.active{color:#ff82b1}
-.product-body{padding:18px}
-.product-category{font-size:9px;color:var(--cyan);letter-spacing:1.7px;text-transform:uppercase}
-.product-name{font:600 16px "Space Grotesk";margin:8px 0;line-height:1.35}
-.product-description{color:var(--muted);font-size:11px;line-height:1.6;min-height:35px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
-.product-price{font:700 17px "Space Grotesk"}
-.mini-add{
-  background:rgba(75,140,255,.14);color:#b4caff;
-  border:1px solid rgba(75,140,255,.4);
-  padding:9px 12px;border-radius:9px;font-size:10px;transition:.2s
-}
-.mini-add:hover{background:var(--blue);color:white}
-.empty-state{
-  padding:45px 15px;border:1px dashed rgba(165,180,255,.2);
-  border-radius:18px;color:var(--muted);text-align:center;
-  grid-column:1/-1;font-size:13px;background:rgba(255,255,255,.02)
-}
-.ai-banner{
-  padding:48px;border:1px solid rgba(126,120,255,.25);
-  border-radius:25px;overflow:hidden;
-  background:radial-gradient(circle at 85% 30%,rgba(133,92,255,.25),transparent 35%),
-  linear-gradient(110deg,rgba(22,31,62,.9),rgba(23,27,62,.72));
-  display:flex;align-items:center;justify-content:space-between;gap:30px;
-  backdrop-filter:blur(20px);box-shadow:var(--shadow)
-}
-.ai-banner h2{font:600 clamp(25px,4vw,37px) "Space Grotesk";margin:15px 0}
-.ai-banner p{font-size:12px;color:#a8b2c8;line-height:1.8;max-width:540px}
-.ai-orb{
-  flex:0 0 145px;width:145px;height:145px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#a1f8ff,#497dff 35%,#7043dc 70%,#151b35);
-  box-shadow:0 0 75px rgba(94,126,255,.4);position:relative
-}
-.ai-orb:after{
-  content:"";position:absolute;inset:-14px;border-radius:50%;
-  border:1px solid rgba(122,153,255,.4)
-}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.benefit{
-  padding:27px;border:1px solid var(--line);border-radius:19px;
-  background:rgba(23,33,65,.5);backdrop-filter:blur(18px);
-  transition:.25s
-}
-.benefit:hover{border-color:rgba(98,232,255,.3);transform:translateY(-4px)}
-.benefit .icon{font-size:23px;color:var(--cyan)}
-.benefit h3{font:600 16px "Space Grotesk";margin:17px 0 8px}
-.benefit p{font-size:11px;color:var(--muted);line-height:1.8}
-footer{
-  background:rgba(5,8,19,.92);border-top:1px solid var(--line);
-  padding:55px 0 22px
-}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
-footer h4{font:600 11px "Space Grotesk";letter-spacing:2px;margin-bottom:17px}
-footer p,footer a{font-size:11px;color:var(--muted);line-height:2}
-footer a:hover{color:var(--cyan)}
-.footer-bottom{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:#65718a;font-size:10px}
-.view{display:none;min-height:65vh;padding:65px 0}
-.view.active{display:block}
-.page-heading{margin-bottom:30px}
-.page-heading h1{font:600 clamp(32px,5vw,48px) "Space Grotesk"}
-.page-heading p{color:var(--muted);font-size:12px;margin-top:10px}
-.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
-.detail-gallery{min-width:0}
-.detail-image{
-  background:rgba(20,29,58,.7);border:1px solid var(--line);
-  border-radius:22px;overflow:hidden;min-height:400px;
-  display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(18px)
-}
-.detail-image img{
-  width:100%;height:100%;min-height:400px;max-height:600px;
-  object-fit:contain;background:#10182a
-}
-.detail-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
-.gallery-thumb{
-  width:75px;height:75px;border-radius:12px;overflow:hidden;
-  border:1px solid var(--line);background:var(--panel);
-  padding:0;opacity:.7
-}
-.gallery-thumb.active,.gallery-thumb:hover{border:2px solid var(--cyan);opacity:1}
-.gallery-thumb img{width:100%;height:100%;object-fit:cover}
-.detail-copy h1{font:600 38px "Space Grotesk";margin:15px 0}
-.detail-copy p{font-size:13px;color:var(--muted);line-height:1.9;margin:20px 0}
-.detail-price{font:700 27px "Space Grotesk"}
-.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
-.panel{
-  background:rgba(20,29,58,.68);
-  border:1px solid rgba(165,180,255,.16);
-  border-radius:20px;padding:25px;
-  backdrop-filter:blur(22px);box-shadow:0 15px 50px rgba(0,0,0,.15)
-}
-.notice{
-  background:rgba(85,229,239,.07);
-  border:1px solid rgba(85,229,239,.2);color:#b9e8ed;
-  border-radius:12px;padding:13px;font-size:11px;
-  line-height:1.7;margin:15px 0
-}
-.form-field{margin:14px 0}
-.form-field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-.form-field input,.form-field textarea,.form-field select{
-  width:100%;padding:13px;border-radius:11px;
-  border:1px solid var(--line);background:rgba(7,12,28,.8);
-  color:white;font-size:12px
-}
-.form-field textarea{min-height:100px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.photo-preview-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
-.photo-preview-item{
-  width:90px;height:90px;position:relative;border-radius:12px;
-  overflow:hidden;border:1px solid var(--line);background:#0b1120
-}
-.photo-preview-item img{width:100%;height:100%;object-fit:cover}
-.photo-preview-item span{
-  position:absolute;bottom:0;left:0;right:0;
-  background:rgba(0,0,0,.75);font-size:9px;text-align:center;padding:4px
-}
-.admin-layout{display:grid;grid-template-columns:210px 1fr;gap:20px}
-.admin-menu{
-  padding:15px;background:rgba(16,25,48,.8);
-  border:1px solid var(--line);border-radius:17px;
-  height:max-content;backdrop-filter:blur(20px)
-}
-.admin-menu button{
-  display:block;width:100%;padding:13px 10px;
-  background:none;border:0;border-bottom:1px solid var(--line);
-  color:#d5dced;text-align:left;font-size:12px
-}
-.admin-menu button:hover{color:var(--cyan)}
-.admin-content{min-width:0}
-.table-scroll{overflow-x:auto;border-radius:13px}
-table{width:100%;border-collapse:collapse;background:rgba(18,26,52,.8);font-size:11px}
-th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--cyan);font-weight:600}
-td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
-.small-btn{
-  border:1px solid var(--line);border-radius:8px;
-  padding:8px 10px;background:rgba(255,255,255,.04);
-  color:white;font-size:10px;margin:2px
-}
-.small-btn.delete{color:#ff9eae;border-color:rgba(255,100,120,.3)}
-.cart-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;padding:17px;margin:12px 0;
-  background:rgba(20,29,58,.7);border:1px solid var(--line);
-  border-radius:15px;backdrop-filter:blur(16px)
-}
-.cart-row p{color:var(--muted);font-size:11px;margin-top:5px}
-.cart-total{font:600 25px "Space Grotesk";margin-top:22px}
-#toast{
-  display:none;position:fixed;z-index:100;left:50%;bottom:22px;
-  transform:translateX(-50%);background:rgba(27,42,78,.94);
-  border:1px solid rgba(85,229,239,.35);color:white;
-  padding:13px 20px;border-radius:13px;box-shadow:var(--shadow);
-  font-size:12px;max-width:90%;backdrop-filter:blur(20px)
-}
-@media(max-width:900px){
-  .nav-links{gap:15px}
-  .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero-content{grid-template-columns:1fr 1fr}
-  .hero-visual{min-height:350px}
-  .tech-object{width:210px;height:260px}
-}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0)}
+h1,h2,h3,.brand,.display{font-family:Sora,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1180px,90%);margin:auto}
+
+/* Fond aurore animé + lueur qui suit le doigt/curseur */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:560px;height:560px;background:#2f55ff;left:-10%;top:-8%}
+.aurora i:nth-child(2){width:480px;height:480px;background:#8a4dff;right:-8%;top:25%;animation-delay:-7s}
+.aurora i:nth-child(3){width:420px;height:420px;background:#00c8e0;left:30%;bottom:-12%;animation-delay:-13s;opacity:.32}
+@keyframes drift{to{transform:translate(90px,-60px) scale(1.2)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(140,165,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(140,165,255,.045) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(92,240,255,.13),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .3s}
+
+/* Barre de progression + annonce + en-tête */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--cyan),var(--vio),var(--pink))}
+.announce{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:rgba(8,12,28,.8);padding:9px 0;font-size:11px;color:#c5cdea}
+.announce div{display:inline-block;padding-left:100%;animation:marq 32s linear infinite}
+.announce span{margin:0 26px}.announce b{color:var(--cyan);font-weight:600}
+@keyframes marq{to{transform:translateX(-100%)}}
+header{position:sticky;top:0;z-index:60;height:74px;background:rgba(5,6,13,.7);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--line);transition:.3s}
+header.shrink{height:62px;background:rgba(5,6,13,.92)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:21px;font-weight:800;letter-spacing:2px;white-space:nowrap}
+.brand span{background:linear-gradient(100deg,var(--cyan),var(--vio),var(--pink));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.links{display:flex;gap:26px}
+.links button,.acts button{background:none;border:0;font-size:12px;font-weight:600;color:#d7def5;transition:.25s;position:relative}
+.links button:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--cyan);transition:.3s}
+.links button:hover:after,.links button.on:after{width:100%}
+.links button:hover,.acts button:hover{color:var(--cyan)}
+.acts{display:flex;gap:16px;align-items:center}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:linear-gradient(110deg,var(--blue),var(--vio));font-size:10px;text-align:center;line-height:18px;margin-left:3px}
+.badge.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.6)}}
+.burger{display:none!important;font-size:20px!important}
+
+/* Boutons */
+.btn{position:relative;overflow:hidden;display:inline-block;padding:15px 26px;border-radius:14px;border:1px solid rgba(160,190,255,.4);background:linear-gradient(110deg,#3a7bff,#7d52f4);color:#fff;font-weight:700;font-size:12px;letter-spacing:.6px;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 34px rgba(70,100,255,.35)}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:.6s}
+.btn:hover:after{left:130%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(100,110,255,.55)}
+.btn.ghost{background:rgba(255,255,255,.05);box-shadow:none;backdrop-filter:blur(14px)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.link{background:none;border:0;color:var(--cyan);font-size:12px;font-weight:600}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:center;padding:60px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(92,240,255,.35);border-radius:40px;background:rgba(92,240,255,.07);color:var(--cyan);font-size:11px;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 var(--cyan);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(46px,8vw,96px);line-height:.98;letter-spacing:-4px;margin:26px 0;font-weight:700}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.hero h1 .w span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.grad{background:linear-gradient(95deg,var(--cyan),#7e9cff 45%,var(--pink),var(--cyan));background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.hero p.lead{color:#c3cde8;max-width:470px;font-size:15px;line-height:1.9;opacity:0;animation:fade .8s .9s forwards}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:fade .8s 1.1s forwards}
+@keyframes fade{to{opacity:1}}
+.stats{display:flex;gap:34px;margin-top:44px;opacity:0;animation:fade .8s 1.3s forwards}
+.stat strong{display:block;font:700 26px Sora}.stat span{font-size:11px;color:var(--mut)}
+
+.stage{position:relative;height:460px;display:grid;place-items:center;perspective:1000px}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(110,160,255,.3);animation:spin 30s linear infinite}
+.ring:nth-child(1){width:420px;height:420px;box-shadow:0 0 80px rgba(80,120,255,.2),inset 0 0 60px rgba(80,120,255,.12)}
+.ring:nth-child(2){width:310px;height:310px;border-color:rgba(92,240,255,.3);animation-duration:20s;animation-direction:reverse}
+.ring:nth-child(3){width:520px;height:520px;border-style:dashed;border-color:rgba(166,123,255,.22);animation-duration:50s}
+.ring:before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.device{position:relative;width:240px;height:300px;border-radius:44px;transform-style:preserve-3d;transition:transform .15s;background:radial-gradient(circle at 30% 18%,rgba(108,230,255,.5),transparent 45%),linear-gradient(145deg,#27418a,#0d1534 55%,#4b2d8a);border:1px solid rgba(180,205,255,.5);box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(80,140,255,.4),inset 0 1px 0 rgba(255,255,255,.3);display:grid;place-items:center;animation:bob 6s ease-in-out infinite}
+.device:before{content:"";position:absolute;inset:12px;border-radius:34px;border:1px solid rgba(255,255,255,.16)}
+.device b{font:800 100px Sora;color:#e4fbff;text-shadow:0 0 50px rgba(92,240,255,.95);transform:translateZ(60px)}
+@keyframes bob{50%{translate:0 -14px}}
+.chip{position:absolute;padding:11px 15px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);font-size:11px;animation:bob 5s ease-in-out infinite}
+.chip small{display:block;color:var(--mut);font-size:9px}.chip strong{font-size:12px}
+.chip.a{top:12%;right:0}.chip.b{bottom:14%;left:0;animation-delay:-2.5s}
+
+/* Sections */
+section.s{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.head h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-2px;line-height:1.05}
+.head p{color:var(--mut);margin-top:8px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);background:rgba(6,9,22,.7);backdrop-filter:blur(14px)}
+.trust div{padding:22px 28px;border-right:1px solid var(--line);color:var(--mut);font-size:12px}.trust div:last-child{border:0}
+.trust strong{display:block;color:var(--ink);font:600 14px Sora}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{position:relative;overflow:hidden;text-align:left;min-height:170px;padding:26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(28,40,84,.75),rgba(8,12,30,.9));transition:.35s}
+.cat:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(92,240,255,.18),transparent 55%);opacity:0;transition:.3s}
+.cat:hover{transform:translateY(-8px);border-color:rgba(92,240,255,.55)}.cat:hover:before{opacity:1}
+.cat em{display:block;font-style:normal;font-size:30px;color:var(--cyan);margin-bottom:24px;text-shadow:0 0 20px rgba(92,240,255,.6)}
+.cat strong{font:600 17px Sora;display:block}.cat small{color:var(--mut);font-size:11px}
+
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.tools input,.tools select{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(12,18,40,.85);font-size:13px;backdrop-filter:blur(14px)}
+.tools input{flex:1;min-width:180px}.tools option{background:#0b1022}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{position:relative;min-width:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,rgba(28,40,84,.8),rgba(8,12,30,.92));transition:border-color .3s,box-shadow .3s,transform .2s;transform-style:preserve-3d}
+.card:hover{border-color:rgba(92,240,255,.55);box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 40px rgba(70,110,255,.18)}
+.pv{position:relative;height:240px;overflow:hidden;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(82,135,255,.35),transparent 60%),#10193a}
+.pv img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .pv img{transform:scale(1.08)}
+.ph{font:800 54px Sora;color:rgba(173,218,255,.75)}
+.tag{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:30px;background:rgba(5,8,20,.75);border:1px solid var(--line);color:var(--cyan);font-size:10px;font-weight:600;backdrop-filter:blur(10px)}
+.fav{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(5,8,20,.65);font-size:17px;transition:.25s}.fav.on{color:#ff7ab0;transform:scale(1.1)}.fav:hover{transform:scale(1.2)}
+.pb{padding:18px}.pc{font-size:10px;color:var(--cyan);font-weight:600}
+.pn{font:600 16px/1.4 Sora;margin:6px 0}.pd{color:var(--mut);font-size:12px;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}.pp{font:700 18px Sora}
+.add{padding:10px 14px;border-radius:10px;border:1px solid rgba(98,160,255,.45);background:rgba(72,126,255,.16);color:#bcd0ff;font-size:11px;font-weight:600;transition:.2s}.add:hover{background:linear-gradient(100deg,#397dff,#7955f1);color:#fff}
+.empty{grid-column:1/-1;padding:44px 16px;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--mut)}
+.sk{height:380px;border-radius:22px;background:linear-gradient(100deg,#0c1228 30%,#18224a 50%,#0c1228 70%);background-size:300%;animation:shim 1.4s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+
+.banner{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:30px;padding:64px 56px;border-radius:30px;border:1px solid rgba(143,126,255,.4);background:radial-gradient(circle at 85% 25%,rgba(139,91,255,.35),transparent 42%),linear-gradient(100deg,#080c1e,#141a3c)}
+.banner h2{font-size:clamp(26px,4vw,42px);letter-spacing:-1.5px;margin-bottom:14px}.banner p{color:#b7c1d9;max-width:500px;margin-bottom:22px}
+.orb{flex:0 0 150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a1f8ff,#497dff 35%,#7043dc 70%,#151b35);box-shadow:0 0 70px rgba(94,126,255,.55);animation:bob 5s ease-in-out infinite;position:relative}
+.orb:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(122,153,255,.45)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ben{padding:30px;border-radius:22px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);transition:.3s}.ben:hover{transform:translateY(-5px);border-color:rgba(92,240,255,.4)}
+.ben i{font-style:normal;font-size:24px;color:var(--cyan)}.ben h3{font:600 18px Sora;margin:14px 0 6px}.ben p{color:var(--mut);font-size:12px}
+
+footer{margin-top:40px;border-top:1px solid rgba(92,240,255,.18);background:#03040a;padding:52px 0 calc(22px + env(safe-area-inset-bottom,0))}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{font:600 11px Sora;letter-spacing:2px;margin-bottom:14px}
+footer p,footer a{font-size:12px;color:var(--mut);line-height:2.1;display:block;cursor:pointer}footer a:hover{color:var(--cyan)}
+.fb{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#65718a;font-size:11px}
+
+/* Pages internes */
+.view{display:none;padding:64px 0;min-height:65vh}
+.view.active{display:block;animation:pg .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}}
+#home{padding:0}
+.ph1 h1{font-size:clamp(36px,5vw,54px);letter-spacing:-2px;margin-bottom:8px}.ph1{margin-bottom:28px}.ph1 p{color:var(--mut)}
+.panel{padding:26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,34,72,.85),rgba(8,12,30,.94));backdrop-filter:blur(20px)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start}
+.sum{position:sticky;top:96px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--mut);font-size:13px}
+.row.t{color:#fff;font:700 20px Sora;border-top:1px solid var(--line);margin-top:8px;padding-top:15px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--vio));transition:width .6s}
+.item{display:grid;grid-template-columns:80px minmax(0,1fr) auto 80px 34px;gap:14px;align-items:center;min-width:0;padding:13px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:rgba(14,22,50,.7);animation:pg .4s}.item>*{min-width:0}.item .lt{white-space:nowrap;font-variant-numeric:tabular-nums}.item .qty{white-space:nowrap}
+.th{width:80px;height:80px;border-radius:13px;overflow:hidden;background:#10193a;display:grid;place-items:center;font:700 20px Sora;color:#9cc4ff}.th img{width:100%;height:100%;object-fit:cover}
+.item strong{font:600 14px Sora;display:block}.item small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:9px}.qty button,.x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05)}.x{border-radius:50%;color:#ff9eae}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mut);margin:16px 0}.agree input{margin-top:3px;accent-color:#5cf0ff}.agree a{color:var(--cyan);display:inline;cursor:pointer}
+#paypal-box{min-height:50px;margin-top:6px;position:relative}
+#paypal-box.locked{opacity:.35;pointer-events:none;filter:grayscale(.6)}
+.err{color:#ff9eae;font-size:12px;margin-top:12px}
+.notice{padding:13px;border-radius:12px;border:1px solid rgba(92,240,255,.25);background:rgba(92,240,255,.07);color:#bfeaef;font-size:12px;margin:14px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.steps span{padding:8px 14px;border:1px solid var(--line);border-radius:30px;font-size:11px;color:var(--mut)}.steps .on{color:var(--cyan);border-color:rgba(92,240,255,.5);background:rgba(92,240,255,.07)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.dimg{border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:380px;display:grid;place-items:center;background:radial-gradient(circle,rgba(74,117,255,.22),#0c142a)}.dimg img{width:100%;max-height:560px;object-fit:contain}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.thumbs button{width:70px;height:70px;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:0;opacity:.7}.thumbs button.on{border:2px solid var(--cyan);opacity:1}.thumbs img{width:100%;height:100%;object-fit:cover}
+.det h1{font-size:36px;letter-spacing:-1px;margin:10px 0}.det .price{font:700 28px Sora}.det p{color:var(--mut);margin:16px 0}
+.field{margin:14px 0}.field label{display:block;color:var(--mut);font-size:12px;margin-bottom:6px}.field input{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:rgba(5,9,24,.85)}
+.tl{list-style:none;margin:20px 0}.tl li{position:relative;padding:0 0 20px 32px;color:var(--mut)}.tl li:before{content:"";position:absolute;left:4px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:#050914}.tl li:after{content:"";position:absolute;left:9px;top:18px;bottom:-4px;width:2px;background:var(--line)}.tl li:last-child:after{display:none}.tl li.done{color:#fff}.tl li.done:before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.prose{max-width:760px}.prose h2{font:600 19px Sora;margin:28px 0 8px}.prose p,.prose li{color:#b9c4dc;line-height:1.95}.prose ul{margin-left:20px}.prose a{color:var(--cyan)}
+details{border:1px solid var(--line);border-radius:16px;background:rgba(14,22,48,.6);padding:0 20px;margin:10px 0;max-width:760px}summary{cursor:pointer;padding:17px 0;font:600 14px Sora;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:var(--cyan)}details[open] summary:after{content:"–"}details p{color:#b9c4dc;padding-bottom:16px}
+.done-card{max-width:600px;margin:auto;text-align:center}
+.check{width:84px;height:84px;margin:0 auto 20px}.check circle{fill:none;stroke:var(--cyan);stroke-width:3;stroke-dasharray:252;stroke-dashoffset:252;animation:dash .8s .1s forwards}.check path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dash .5s .8s forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.ref{display:inline-block;margin:18px 0;padding:13px 22px;border:1px solid rgba(92,240,255,.4);border-radius:14px;font:700 20px Sora;letter-spacing:2px;color:var(--cyan);background:rgba(92,240,255,.06)}
+#toast{position:fixed;z-index:300;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);opacity:0;pointer-events:none;padding:13px 20px;border-radius:16px;background:rgba(20,32,66,.96);border:1px solid rgba(92,240,255,.4);box-shadow:0 15px 50px rgba(0,0,0,.5);font-size:13px;max-width:90%;transition:.35s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.notice-ck{position:fixed;z-index:90;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));max-width:540px;margin:auto;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid rgba(92,240,255,.3);border-radius:16px;background:rgba(10,16,36,.96);font-size:11px;color:#c6d0e8}
+.notice-ck[hidden]{display:none}.notice-ck a{color:var(--cyan);cursor:pointer}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .wrap{grid-template-columns:1fr}.stage{height:380px}.layout,.det{grid-template-columns:1fr}.sum{position:static}}
 @media(max-width:650px){
-  header{height:70px}
-  .brand{font-size:19px}
-  .nav-links{
-    display:none;position:absolute;top:70px;left:0;right:0;
-    padding:20px;background:rgba(9,14,31,.97);
-    border-bottom:1px solid var(--line);backdrop-filter:blur(20px)
-  }
-  .nav-links.open{display:flex;flex-direction:column;align-items:stretch}
-  .nav-links button{text-align:left;padding:10px}
-  .menu-toggle{display:block!important}
-  .nav-actions{gap:11px}
-  .nav-actions button{font-size:10px}
-  .hero-content{grid-template-columns:1fr;padding:65px 0 35px}
-  .hero h1{letter-spacing:-2px}
-  .hero-visual{min-height:320px}
-  .tech-object{width:180px;height:230px}
-  .tech-symbol{font-size:75px}
-  .float-one{right:3%}
-  .float-two{left:3%}
-  .stats{margin-top:30px}
-  .section{padding:60px 0}
-  .categories{grid-template-columns:repeat(2,1fr)}
-  .category-card{min-height:140px;padding:17px}
-  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .product-visual{height:175px}
-  .product-body{padding:12px}
-  .product-name{font-size:14px}
-  .product-description{font-size:10px}
-  .product-price{font-size:14px}
-  .mini-add{padding:8px;font-size:9px}
-  .section-head{align-items:start;flex-direction:column}
-  .ai-banner{padding:25px;align-items:flex-start}
-  .ai-orb{width:75px;height:75px;flex-basis:75px}
-  .benefits{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr;gap:25px}
-  .view{padding:45px 0}
-  .detail-layout{grid-template-columns:1fr;gap:25px}
-  .detail-image,.detail-image img{min-height:280px}
-  .detail-copy h1{font-size:30px}
-  .admin-layout{grid-template-columns:1fr}
-  .admin-menu{display:flex;overflow-x:auto}
-  .admin-menu button{white-space:nowrap;border:0}
-  .form-grid{grid-template-columns:1fr}
-  .cart-row{align-items:flex-start;flex-wrap:wrap}
+header{height:64px}.brand{font-size:17px}
+.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:2px;padding:14px 6%;background:rgba(5,8,20,.98);border-bottom:1px solid var(--line)}.links.open{display:flex}.links button{text-align:left;font-size:15px;padding:13px 6px}
+.burger{display:block!important}.hero{padding:36px 0}.hero h1{letter-spacing:-3px}.stage{height:320px}.ring:nth-child(1){width:290px;height:290px}.ring:nth-child(2){width:210px;height:210px}.ring:nth-child(3){width:340px;height:340px}.device{width:170px;height:215px;border-radius:32px}.device b{font-size:68px}.stats{gap:22px}
+section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{grid-template-columns:repeat(2,1fr)}.cat{min-height:140px;padding:18px}
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pv{height:160px}.pb{padding:12px}.pn{font-size:13px}.pf{flex-direction:column;align-items:stretch}.add{width:100%}
+.trust,.benefits,.fg{grid-template-columns:1fr}.trust div{border-right:0;border-bottom:1px solid var(--line)}.banner{padding:32px 22px}.orb{display:none}
+.item{position:relative;grid-template-columns:64px minmax(0,1fr);gap:10px 12px;padding:12px 42px 14px 12px;align-items:start}.item .th{grid-column:1;grid-row:1 / span 3;width:64px;height:64px}.item>div:nth-child(2){grid-column:2;grid-row:1;overflow-wrap:anywhere;padding-right:2px}.item .qty{grid-column:2;grid-row:2;justify-self:start;gap:8px}.item .lt{grid-column:2;grid-row:3;text-align:left!important;justify-self:start;font-size:17px;white-space:nowrap}.item .x{position:absolute;right:10px;top:10px;width:28px;height:28px}.item strong{overflow-wrap:anywhere}.view{padding:42px 0}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .w span,.hero p.lead,.hero .cta,.stats{opacity:1;transform:none}}
 </style>
-
 </head>
-
 <body>
-<div class="announcement"><span>MAISON TECH</span> — THE FUTURE OF EVERYDAY TECHNOLOGY</div>
+<div id="bar"></div>
+<div class="aurora"><i></i><i></i><i></i></div><div class="grid-bg"></div><div id="glow"></div>
 
-<header>
-<div class="container nav">
-<a class="brand" href="#" onclick="showView('home');return false">MAISON <span>TECH</span><small>TECHNOLOGY WITHOUT LIMITS</small></a>
-<nav class="nav-links" id="navLinks">
-<button onclick="showView('home')">Accueil</button>
-<button onclick="showView('shop')">Produits</button>
-<button onclick="showView('about')">À propos</button>
-<button onclick="showView('contact')">Contact</button>
+<div class="announce"><div id="announce"></div></div>
+<header id="hdr"><div class="wrap nav">
+<a class="brand" href="#" onclick="go('home');return false">MAISON <span>TECH</span></a>
+<nav class="links" id="links">
+<button data-v="home" onclick="go('home')">Home</button><button data-v="shop" onclick="go('shop')">Shop</button><button data-v="track" onclick="go('track')">Track order</button><button data-v="faq" onclick="go('faq')">FAQ</button><button data-v="contact" onclick="go('contact')">Contact</button>
 </nav>
-<div class="nav-actions">
-<button onclick="showView('favorites')">♡ <span id="favCount">0</span></button>
-<button onclick="showView('cart')">Panier <span id="cartCount">0</span></button>
-<button onclick="showView('admin')">Admin</button>
-<button class="menu-toggle" onclick="toggleMenu()">☰</button>
-</div>
-</div>
-</header>
+<div class="acts"><button onclick="go('favorites')" aria-label="Favorites">♡<span class="badge" id="favN">0</span></button><button onclick="go('cart')">Cart<span class="badge" id="cartN">0</span></button><button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">☰</button></div>
+</div></header>
 
 <main>
-<section class="view active" id="home" style="padding:0">
-<div class="hero">
-<div class="hero-content">
-<div class="hero-copy">
-<div class="pill"><span class="dot"></span> Explore the next generation</div>
-<h1>La technologie.<br><span class="gradient-text">En mieux.</span></h1>
-<p>Découvrez une sélection d'accessoires technologiques qui associent innovation, design et simplicité. Repensez votre quotidien avec MAISON TECH.</p>
-<div class="hero-buttons">
-<button class="btn-primary" onclick="showView('shop')">Explorer les produits ↗</button>
-<button class="btn-outline" onclick="showView('about')">Notre univers</button>
+<section class="view active" id="home">
+<div class="hero"><div class="wrap">
+<div>
+<div class="pill"><i></i>Ships across the USA</div>
+<h1 class="display"><span class="w"><span style="animation-delay:.1s">Technology.</span></span><br><span class="w"><span class="grad" style="animation-delay:.3s,0s">Made better.</span></span></h1>
+<p class="lead">Smart accessories that combine design, innovation and everyday simplicity. Pay safely with PayPal, follow your package, return within 30 days.</p>
+<div class="cta"><button class="btn" onclick="go('shop')">Shop now</button><button class="btn ghost" onclick="go('about')">Our story</button></div>
+<div class="stats"><div class="stat"><strong data-count="15" data-pre="7–" data-suf=" days"></strong><span>Delivery</span></div><div class="stat"><strong data-count="30" data-suf=" days"></strong><span>Returns</span></div><div class="stat"><strong data-count="75" data-pre="$"></strong><span>Free shipping from</span></div></div>
 </div>
-<div class="stats">
-<div class="stat"><strong>01</strong><span>Design</span></div>
-<div class="stat"><strong>02</strong><span>Innovation</span></div>
-<div class="stat"><strong>03</strong><span>Technologie</span></div>
+<div class="stage" id="stage">
+<div class="ring"></div><div class="ring"></div><div class="ring"></div>
+<div class="device" id="device"><b>M.</b></div>
+<div class="chip a"><small>PAYMENT</small><strong>Protected by PayPal</strong></div>
+<div class="chip b"><small>MAISON TECH</small><strong>Innovation in every detail</strong></div>
 </div>
-</div>
-<div class="hero-visual">
-<div class="orbit"></div><div class="tech-object"><div class="tech-symbol">M.</div></div>
-<div class="float-card float-one"><small>FUTURE READY</small><strong>Technology redefined</strong></div>
-<div class="float-card float-two"><small>MAISON TECH</small><strong>Innovation in every detail</strong></div>
-</div>
-</div>
-</div>
+</div></div>
 
-<section class="section"><div class="container">
-<div class="section-head"><div><div class="eyebrow">Explore by category</div><h2 class="section-title">Nos univers</h2><p class="section-sub">La technologie sous toutes ses formes.</p></div><button class="text-link" onclick="showView('shop')">Tout découvrir ↗</button></div>
-<div class="categories">
-<button class="category-card" style="--glow:rgba(75,140,255,.3)" onclick="filterCategory('Audio')"><span class="category-icon">◉</span><strong>Audio</strong><small>Écouteurs, casques et son</small></button>
-<button class="category-card" style="--glow:rgba(85,229,239,.25)" onclick="filterCategory('Accessoires')"><span class="category-icon">⌁</span><strong>Accessoires</strong><small>Les essentiels connectés</small></button>
-<button class="category-card" style="--glow:rgba(149,103,255,.3)" onclick="filterCategory('Smart')"><span class="category-icon">◷</span><strong>Smart devices</strong><small>Des objets intelligents</small></button>
-<button class="category-card" style="--glow:rgba(255,145,110,.2)" onclick="filterCategory('Charge')"><span class="category-icon">ϟ</span><strong>Charge & énergie</strong><small>La puissance au quotidien</small></button>
-</div>
+<div class="trust"><div><strong>Free U.S. shipping</strong>On orders over $75</div><div><strong>Tracked delivery</strong>Estimated 7–15 business days after dispatch</div><div><strong>PayPal Buyer Protection</strong>Pay without sharing card details</div></div>
+
+<section class="s"><div class="wrap">
+<div class="head rv"><div><h2>Our worlds</h2><p>Technology in every form.</p></div><button class="link" onclick="go('shop')">See everything</button></div>
+<div class="cats rv">
+<button class="cat" onclick="cat('Audio')"><em>◉</em><strong>Audio</strong><small>Earbuds, headphones, sound</small></button>
+<button class="cat" onclick="cat('Accessor')"><em>⌁</em><strong>Accessories</strong><small>Connected essentials</small></button>
+<button class="cat" onclick="cat('Smart')"><em>◷</em><strong>Smart devices</strong><small>Intelligent everyday objects</small></button>
+<button class="cat" onclick="cat('Charg')"><em>ϟ</em><strong>Charging &amp; power</strong><small>Power for your day</small></button>
+</div></div></section>
+
+<section class="s" style="padding-top:10px"><div class="wrap">
+<div class="head rv"><div><h2>Featured</h2><p>Fresh picks from the catalog.</p></div><button class="link" onclick="go('shop')">View all products</button></div>
+<div class="pgrid" id="homeP"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </div></section>
 
-<section class="section" style="padding-top:15px"><div class="container">
-<div class="section-head"><div><div class="eyebrow">Selected for you</div><h2 class="section-title">À découvrir</h2><p class="section-sub">Une sélection issue du catalogue MAISON TECH.</p></div><button class="text-link" onclick="showView('shop')">Voir tous les produits ↗</button></div>
-<div class="products-grid" id="homeProducts"><div class="empty-state">Chargement du catalogue...</div></div>
-</div></section>
+<section class="s"><div class="wrap"><div class="banner rv"><div><h2>The future starts<br>in your everyday life.</h2><p>Clean lines, fluid use and intelligent design, delivered to your door.</p><button class="btn" onclick="go('shop')">Discover the collection</button></div><div class="orb"></div></div></div></section>
 
-<section class="section"><div class="container">
-<div class="ai-banner"><div><div class="eyebrow">Technology meets imagination</div><h2>Le futur commence<br>dans votre quotidien.</h2><p>Un univers inspiré par les interfaces technologiques de nouvelle génération : lignes épurées, expériences fluides et design intelligent.</p><button class="btn-primary" onclick="showView('shop')" style="margin-top:22px">Découvrir la collection</button></div><div class="ai-orb"></div></div>
-</div></section>
-
-<section class="section" style="padding-top:5px"><div class="container">
-<div class="section-head"><div><div class="eyebrow">The MAISON TECH standard</div><h2 class="section-title">Notre vision</h2></div></div>
-<div class="benefits">
-<div class="benefit"><div class="icon">✧</div><h3>Design contemporain</h3><p>Une expérience visuelle cohérente, inspirée des nouvelles tendances technologiques.</p></div>
-<div class="benefit"><div class="icon">⌁</div><h3>Innovation utile</h3><p>Des accessoires sélectionnés pour leur utilité et leur place dans le quotidien.</p></div>
-<div class="benefit"><div class="icon">◈</div><h3>Expérience digitale</h3><p>Un catalogue accessible sur mobile, avec une navigation simple et intuitive.</p></div>
-</div>
+<section class="s"><div class="wrap">
+<div class="head rv"><div><h2>Our vision</h2></div></div>
+<div class="benefits rv"><div class="ben"><i>✧</i><h3>Contemporary design</h3><p>A consistent look inspired by the latest technology.</p></div><div class="ben"><i>⌁</i><h3>Useful innovation</h3><p>Accessories chosen for how well they fit daily life.</p></div><div class="ben"><i>◈</i><h3>Simple shopping</h3><p>Fast on mobile, from first tap to tracking link.</p></div></div>
 </div></section>
 </section>
 
-<section class="view" id="shop"><div class="container">
-<div class="page-heading"><div class="eyebrow">Discover our collection</div><h1>Le catalogue.</h1><p>Découvrez les produits disponibles chez MAISON TECH.</p></div>
-<div class="product-toolbar">
-<input class="search-box" id="searchInput" placeholder="⌕  Rechercher un produit..." oninput="renderShop()">
-<select class="filter-select" id="categoryFilter" onchange="renderShop()"><option value="">Toutes les catégories</option></select>
-<select class="filter-select" id="sortFilter" onchange="renderShop()">
-<option value="default">Trier par défaut</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="name">Nom A–Z</option>
-</select>
-</div>
-<div class="products-grid" id="shopProducts"></div>
+<section class="view" id="shop"><div class="wrap">
+<div class="ph1"><h1>The catalog.</h1><p>Browse everything available at MAISON TECH.</p></div>
+<div class="tools"><input id="q" placeholder="Search products..." oninput="renderShop()"><select id="cf" onchange="renderShop()"><option value="">All categories</option></select><select id="sf" onchange="renderShop()"><option value="">Sort: featured</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option><option value="n">Name A–Z</option></select></div>
+<div class="pgrid" id="shopP"></div></div></section>
+
+<section class="view" id="product"><div class="wrap"><button class="link" onclick="go('shop')">← Back to the catalog</button><div id="detail" style="margin-top:24px"></div></div></section>
+<section class="view" id="favorites"><div class="wrap"><div class="ph1"><h1>Favorites.</h1></div><div class="pgrid" id="favP"></div></div></section>
+
+<section class="view" id="cart"><div class="wrap">
+<div class="steps"><span class="on">1 · Cart</span><span>2 · Pay with PayPal</span><span>3 · Confirmation</span></div>
+<div class="ph1"><h1>Your cart.</h1></div>
+<div class="layout" id="cartLay"><div id="cartItems"></div><aside class="panel sum" id="cartSum"></aside></div>
 </div></section>
 
-<section class="view" id="product"><div class="container">
-<button class="text-link" onclick="showView('shop')">← Retour au catalogue</button>
-<div id="productDetail" style="margin-top:25px"></div>
-</div></section>
+<section class="view" id="checkout"><div class="wrap">
+<div class="steps"><span>1 · Cart</span><span class="on">2 · Pay with PayPal</span><span>3 · Confirmation</span></div>
+<div class="ph1"><h1>Pay with PayPal.</h1></div>
+<div class="layout">
+<div class="panel"><h2 class="display" style="font-size:19px;margin-bottom:12px">How it works</h2>
+<ol style="margin-left:18px;color:#c6d0e8;line-height:2"><li>Accept the terms on the right.</li><li>Tap the PayPal button and log in. Your U.S. shipping address comes from your PayPal account and you can change it there.</li><li>Get your order number right here, then follow your package on the Track order page.</li></ol>
+<div class="notice">Estimated delivery: <b>7–15 business days</b> after dispatch. We ship to U.S. addresses only. Your PayPal login and card details are never seen or stored by this site.</div></div>
+<aside class="panel sum"><h2 class="display" style="font-size:19px;margin-bottom:12px">Order summary</h2><div id="coSum"></div>
+<label class="agree"><input type="checkbox" id="agree" onchange="lockPay()"><span>I agree to the <a onclick="go('terms')">Terms</a>, <a onclick="go('returns')">Return Policy</a> and <a onclick="go('shipping')">Shipping Policy</a>.</span></label>
+<div id="paypal-box" class="locked"></div>
+<p class="err" id="coMsg"></p>
+<button class="link" style="margin-top:12px" onclick="go('cart')">← Edit cart</button></aside>
+</div></div></section>
 
-<section class="view" id="favorites"><div class="container">
-<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mes favoris.</h1></div>
-<div class="products-grid" id="favoriteProducts"></div>
-</div></section>
+<section class="view" id="confirmation"><div class="wrap"><div class="steps"><span>1 · Cart</span><span>2 · Pay with PayPal</span><span class="on">3 · Confirmation</span></div><div id="confBox"></div></div></section>
 
-<section class="view" id="cart"><div class="container">
-<div class="page-heading"><div class="eyebrow">Your selection</div><h1>Mon panier.</h1></div>
-<div id="cartItems"></div>
-<div class="notice">Panier de démonstration : les articles sont enregistrés sur cet appareil. Aucun paiement ni achat réel n'est activé sur cette version.</div>
-</div></section>
+<section class="view" id="track"><div class="wrap">
+<div class="ph1"><h1>Track your order.</h1><p>Enter the order number and the PayPal email used at checkout.</p></div>
+<div class="panel" style="max-width:520px">
+<div class="field"><label>Order number</label><input id="tRef" placeholder="MT-XXXXXXXX" autocomplete="off"></div>
+<div class="field"><label>Email</label><input id="tMail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<button class="btn" id="tBtn" onclick="trackOrder()">Track order</button><div id="tRes" style="margin-top:22px"></div></div></div></section>
 
-<section class="view" id="about"><div class="container">
-<div class="page-heading"><div class="eyebrow">Who we are</div><h1>La technologie<br><span class="gradient-text">autrement.</span></h1></div>
-<div class="panel" style="max-width:800px"><p style="font-size:14px;line-height:2;color:#b3bfd5">MAISON TECH est un univers dédié aux accessoires technologiques. Notre ambition est de réunir design contemporain, innovation et simplicité dans une expérience digitale moderne.</p></div>
-</div></section>
-
-<section class="view" id="contact"><div class="container">
-<div class="page-heading"><div class="eyebrow">Get in touch</div><h1>Parlons technologie.</h1></div>
-<div class="panel" style="max-width:600px">
-<p style="color:var(--muted);font-size:13px;line-height:1.8">Une question sur le catalogue ou l'univers MAISON TECH ? Contactez notre équipe.</p>
-<p style="margin-top:20px;font-size:13px">Email : contact@maisontech.example</p>
-<p style="font-size:10px;color:var(--muted);margin-top:12px">Adresse provisoire à remplacer par une adresse de contact officielle avant publication.</p>
-</div>
-</div></section>
-
-<section class="view" id="admin"><div class="container">
-<div class="page-heading"><div class="eyebrow">Secure workspace</div><h1>Administration.</h1></div>
-<div id="loginPanel" class="panel" style="max-width:470px">
-<h2 style="font:600 23px 'Space Grotesk'">Connexion administrateur</h2>
-<p style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px">Accède à ton espace de gestion avec le compte administrateur Supabase.</p>
-<div class="form-field"><label>Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Adresse email"></div>
-<div class="form-field"><label>Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mot de passe"></div>
-<button class="btn-primary" onclick="adminLogin()">Se connecter</button>
-<p id="loginMessage" style="font-size:11px;margin-top:15px"></p>
-</div>
-
-<div id="adminDashboard" style="display:none">
-<div class="notice">Espace réservé au compte administrateur autorisé. Les changements sont enregistrés dans Supabase.</div>
-<div class="admin-layout">
-<aside class="admin-menu">
-<button onclick="adminTab('list')">◈ Catalogue</button>
-<button onclick="newProduct()">＋ Ajouter un produit</button>
-<button onclick="adminLogout()">↗ Déconnexion</button>
-</aside>
-<div class="admin-content">
-<div id="adminListTab">
-<h2 style="font:600 22px 'Space Grotesk';margin-bottom:18px">Gestion des produits</h2>
-<div class="table-scroll"><table>
-<thead><tr><th>Photo</th><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
-<tbody id="adminRows"></tbody>
-</table></div>
-</div>
-
-<div id="adminFormTab" style="display:none">
-<h2 id="formTitle" style="font:600 22px 'Space Grotesk';margin-bottom:18px">Ajouter un produit</h2>
-<div class="panel">
-<input type="hidden" id="editId">
-<div class="form-field"><label>Nom du produit</label><input id="pName" placeholder="Nom du produit"></div>
-<div class="form-field"><label>Description</label><textarea id="pDescription" placeholder="Présente le produit..."></textarea></div>
-<div class="form-grid">
-<div class="form-field"><label>Prix en USD</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="49.99"></div>
-<div class="form-field"><label>Quantité en stock</label><input id="pStock" type="number" min="0" step="1" value="10"></div>
-</div>
-<div class="form-field"><label>Catégorie</label><input id="pCategory" placeholder="Ex. Audio, Accessoires, Smart, Charge"></div>
-<div class="form-field">
-<label>Photos du produit — galerie de ton iPhone (8 maximum)</label>
-<input id="pImage" type="file" accept="image/*" multiple onchange="previewPhoto(event)">
-<div id="photoPreview" class="photo-preview-grid"></div>
-<p style="font-size:10px;color:var(--muted);margin-top:9px">Tu peux sélectionner plusieurs photos. Maximum 8 photos au total, 5 Mo par photo. Les photos déjà enregistrées sont conservées lors d'une modification.</p>
-</div>
-<label style="font-size:11px"><input id="pActive" type="checkbox" checked> Afficher ce produit dans la boutique</label>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-<button class="btn-primary" onclick="saveProduct()">Enregistrer</button>
-<button class="btn-outline" onclick="resetProductForm()">Annuler</button>
-</div>
-<p id="productMessage" style="font-size:11px;margin-top:15px"></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<section class="view" id="faq"><div class="wrap"><div class="ph1"><h1>Questions.</h1></div><div id="faqBox"></div></div></section>
+<section class="view" id="shipping"><div class="wrap"><div class="prose" id="shippingBox"></div></div></section>
+<section class="view" id="returns"><div class="wrap"><div class="prose" id="returnsBox"></div></div></section>
+<section class="view" id="privacy"><div class="wrap"><div class="prose" id="privacyBox"></div></div></section>
+<section class="view" id="terms"><div class="wrap"><div class="prose" id="termsBox"></div></div></section>
+<section class="view" id="about"><div class="wrap"><div class="ph1"><h1>Technology<br><span class="grad">done differently.</span></h1></div><div class="panel" style="max-width:800px"><p style="color:#b3bfd5;line-height:2">MAISON TECH is a store dedicated to tech accessories. Many products ship directly from partner warehouses, so delivery takes a little longer than at a big-box retailer. We always show the estimated delivery time before you pay and give you a tracking link once your order ships.</p></div></div></section>
+<section class="view" id="contact"><div class="wrap"><div class="ph1"><h1>Contact us.</h1></div><div class="panel" style="max-width:600px"><p style="color:var(--mut)">Questions about an order, a product or a return? Email us with your order number. We usually reply within 1–2 business days.</p><p style="margin-top:18px;font-size:15px"><a id="cMail" style="color:var(--cyan)"></a></p><p style="font-size:12px;color:var(--mut);margin-top:10px" id="cAddr"></p></div></div></section>
 </main>
 
-<footer><div class="container">
-<div class="footer-grid">
-<div><div class="brand">MAISON <span>TECH</span></div><p style="margin-top:15px;max-width:310px">Technology without limits. Un nouvel univers pour les accessoires technologiques.</p></div>
-<div><h4>EXPLORER</h4><p><a href="#" onclick="showView('shop');return false">Catalogue</a></p><p><a href="#" onclick="showView('about');return false">Notre univers</a></p></div>
-<div><h4>INFORMATION</h4><p><a href="#" onclick="showView('contact');return false">Contact</a></p><p><a href="#" onclick="showView('admin');return false">Administration</a></p></div>
-</div>
-<div class="footer-bottom">© 2026 MAISON TECH. Tous droits réservés.</div>
-</div></footer>
-<div id="toast"></div>
+<footer><div class="wrap">
+<div class="fg">
+<div><div class="brand">MAISON <span>TECH</span></div><p style="max-width:300px;margin-top:12px">Technology without limits. Smart accessories shipped across the United States.</p><p>Secure payments with PayPal.</p></div>
+<div><h4>SHOP</h4><a onclick="go('shop')">Catalog</a><a onclick="go('about')">Our story</a><a onclick="go('favorites')">Favorites</a></div>
+<div><h4>HELP</h4><a onclick="go('track')">Track order</a><a onclick="go('shipping')">Shipping</a><a onclick="go('returns')">Returns &amp; refunds</a><a onclick="go('faq')">FAQ</a><a onclick="go('contact')">Contact</a></div>
+<div><h4>LEGAL</h4><a onclick="go('privacy')">Privacy Policy</a><a onclick="go('terms')">Terms of Service</a></div>
+</div><div class="fb">© 2026 MAISON TECH. All rights reserved.</div></div></footer>
+
+<div id="toast" role="status"></div>
+<div class="notice-ck" id="ck" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a onclick="go('privacy')">Privacy Policy</a></span><button class="btn ghost" style="padding:9px 16px" onclick="closeCk()">OK</button></div>
 
 <script>
-/* CONFIGURATION SUPABASE : clé publique uniquement */
+"use strict";
+/* ============ CONFIGURATION ============ */
 const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
-const BUCKET="product-images";
-const MAX_PHOTOS=8;
-const MAX_FILE_SIZE=5*1024*1024;
+const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";   // clé PUBLIQUE (Client ID) PayPal LIVE
+const FN="create-checkout";
+const FN_LEGACY="create-checkout";
+const STORE={legalName:"MAISON TECH",email:"Khalidou-Bocar.ba@ism.esu.sn",address:"Gt53-bis, Dakar/Gt/Boghe 57436, Senegal",state:"Senegal",pMin:1,pMax:3,sMin:7,sMax:15,ret:30};
+const SHIP=5.99,FREE=75;   // identiques à la fonction
 
+if(!window.supabase){document.body.innerHTML="<p style='padding:30px'>Unable to load the store. Check your connection and reload.</p>";throw 0}
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let products=[];
-let favorites=JSON.parse(localStorage.getItem("mt_favorites")||"[]");
-let cart=JSON.parse(localStorage.getItem("mt_cart")||"[]");
-let isAdmin=false;
-let editingPhotos=[];
+/* ============ OUTILS ============ */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const money=v=>{const n=Number(v);return Number.isFinite(n)?n.toLocaleString("en-US",{style:"currency",currency:"USD"}):"$0.00"};
+const rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const safeImg=u=>{try{const p=new URL(u);return p.protocol==="https:"?p.href:""}catch{return""}};
+const photos=p=>[...new Set([...(Array.isArray(p?.image_urls)?p.image_urls:[]),p?.image_url].map(safeImg).filter(Boolean))].slice(0,8);
+const qid=id=>encodeURIComponent(id);
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2800)}
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-})[char]);
+let products=[],favs=rd("mt_fav",[]),cart=rd("mt_cart",[]);
+
+/* ============ NAVIGATION ============ */
+const LEGAL=["shipping","returns","privacy","terms"];
+function go(id){
+  const page=$(id);if(!page)return;
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  page.classList.add("active");$("links").classList.remove("open");
+  document.querySelectorAll(".links button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+  window.scrollTo({top:0});
+  if(id==="shop")renderShop();if(id==="favorites")renderFav();if(id==="cart")renderCart();
+  if(id==="checkout")renderCheckout();if(id==="faq")renderFaq();if(LEGAL.includes(id))$(id+"Box").innerHTML=legal(id);
+  reveal();
 }
 
-function safeImage(url){
-if(typeof url!=="string")return "";
-try{
-const parsed=new URL(url);
-return ["https:","http:"].includes(parsed.protocol)?escapeHTML(url):"";
-}catch{return ""}
+/* ============ PRODUITS ============ */
+
+function card(p){
+  const id = qid(p.id);
+  const on = favs.includes(p.id);
+  const ph = photos(p)[0];
+
+  const demo = String(p.description || "")
+    .startsWith("Demo listing.");
+
+  const available = Number(p.stock) > 0;
+
+  return `
+  <article class="card rv" data-tilt>
+
+    <div class="pv"
+      role="button"
+      tabindex="0"
+      onclick="openProduct(decodeURIComponent('${id}'))"
+      onkeydown="if(event.key==='Enter')openProduct(decodeURIComponent('${id}'))">
+
+      ${ph
+        ? `<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy">`
+        : '<div class="ph">MT</div>'}
+
+      <span class="tag">
+        ${demo ? "DEMO · " : ""}${esc(p.category || "Technology")}
+      </span>
+
+      <button class="fav ${on ? "on" : ""}"
+        aria-label="Favorite"
+        onclick="event.stopPropagation();toggleFav(decodeURIComponent('${id}'))">
+        ${on ? "♥" : "♡"}
+      </button>
+    </div>
+
+    <div class="pb">
+      <div class="pc">${esc(p.category || "MAISON TECH")}</div>
+
+      <div class="pn">${esc(p.name)}</div>
+
+      <div class="pd">
+        ${esc(p.description || "Discover this product in our collection.")}
+      </div>
+
+      <div class="pf">
+        <span class="pp">${money(p.price)}</span>
+
+        <button class="add"
+          ${available ? "" : "disabled"}
+          style="${available ? "" : "opacity:.55;cursor:not-allowed"}"
+          onclick="addCart(decodeURIComponent('${id}'))">
+
+          ${available ? "＋ Add" : "Coming soon"}
+
+        </button>
+      </div>
+    </div>
+
+  </article>`;
 }
 
-/* Compatibilité avec les produits qui ont une seule ancienne photo */
-function productPhotos(product){
-if(!product)return [];
-const list=[
-...(Array.isArray(product.image_urls)?product.image_urls:[]),
-product.image_url
-].filter(Boolean);
-return [...new Set(list.map(url=>String(url)).filter(url=>safeImage(url)))].slice(0,MAX_PHOTOS);
-}
-
-function money(value){return "$"+Number(value||0).toFixed(2)}
-
-function notify(message){
-const box=document.getElementById("toast");
-box.textContent=message;
-box.style.display="block";
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>box.style.display="none",3000);
-}
-
-function toggleMenu(){
-document.getElementById("navLinks").classList.toggle("open");
-}
-
-function showView(id){
-document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
-const page=document.getElementById(id);
-if(page)page.classList.add("active");
-document.getElementById("navLinks").classList.remove("open");
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="shop")renderShop();
-if(id==="favorites")renderFavorites();
-if(id==="cart")renderCart();
-if(id==="admin")checkAdmin();
-}
-
-function updateCounts(){
-document.getElementById("favCount").textContent=favorites.length;
-document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
-}
-
-/* Image principale sur les cartes du catalogue */
-function imageMarkup(product){
-const photos=productPhotos(product);
-const url=safeImage(photos[0]);
-if(url)return `<img src="${url}" alt="${escapeHTML(product.name)}" loading="lazy">`;
-return '<div class="product-placeholder">MT</div>';
-}
-
-function productCard(product){
-const active=favorites.includes(product.id);
-return `
-<article class="product-card">
-<div class="product-visual" role="button" tabindex="0"
-onclick="openProduct('${escapeHTML(product.id)}')"
-onkeydown="if(event.key==='Enter')openProduct('${escapeHTML(product.id)}')">
-${imageMarkup(product)}
-<span class="product-tag">${escapeHTML(product.category||"Technology")}</span>
-<button class="fav-button ${active?"active":""}"
-onclick="event.stopPropagation();toggleFavorite('${escapeHTML(product.id)}')"
-aria-label="Ajouter aux favoris">${active?"♥":"♡"}</button>
-</div>
-<div class="product-body">
-<div class="product-category">${escapeHTML(product.category||"MAISON TECH")}</div>
-<div class="product-name">${escapeHTML(product.name)}</div>
-<div class="product-description">${escapeHTML(product.description||"Découvrez ce produit dans notre collection.")}</div>
-<div class="product-bottom">
-<span class="product-price">${money(product.price)}</span>
-<button class="mini-add" onclick="addToCart('${escapeHTML(product.id)}')">＋ Ajouter</button>
-</div>
-</div>
-</article>`;
-}
-
-/* Chargement du catalogue public */
 async function loadProducts(){
-const {data,error}=await db.from("products")
-.select("id,name,description,price,image_url,image_urls,category,stock,active")
-.eq("active",true)
-.order("created_at",{ascending:false});
-
-if(error){
-console.error(error);
-document.getElementById("homeProducts").innerHTML='<div class="empty-state">Le catalogue est momentanément indisponible. Vérifie la connexion Supabase et la colonne image_urls.</div>';
-document.getElementById("shopProducts").innerHTML='<div class="empty-state">Impossible de charger les produits.</div>';
-return;
+  try{
+    const{data,error}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,stock,active").eq("active",true).order("created_at",{ascending:false});
+    if(error)throw error;
+    products=data||[];
+    $("homeP").innerHTML=products.length?products.slice(0,4).map(card).join(""):'<div class="empty">New products are coming soon.</div>';
+    const cats=[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))].sort();
+    $("cf").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    renderShop();renderFav();renderCart();count();reveal();
+  }catch(e){console.error(e);$("homeP").innerHTML='<div class="empty">The catalog is temporarily unavailable. Please try again in a moment.</div>'}
 }
-
-products=data||[];
-renderHome();
-renderShop();
-renderFavorites();
-renderCart();
-updateCategoryOptions();
-}
-
-function renderHome(){
-const list=products.slice(0,4);
-document.getElementById("homeProducts").innerHTML=list.length
-?list.map(productCard).join("")
-:'<div class="empty-state">Les nouveaux produits seront bientôt disponibles.</div>';
-}
-
-function updateCategoryOptions(){
-const select=document.getElementById("categoryFilter");
-const previous=select.value;
-const categories=[...new Set(products.map(p=>p.category).filter(Boolean))];
-select.innerHTML='<option value="">Toutes les catégories</option>'+
-categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-if(categories.includes(previous))select.value=previous;
-}
-
 function renderShop(){
-const search=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
-const category=document.getElementById("categoryFilter")?.value||"";
-const sort=document.getElementById("sortFilter")?.value||"default";
-let list=products.filter(p=>
-(p.name||"").toLowerCase().includes(search)&&
-(!category||p.category===category)
-);
-if(sort==="priceAsc")list.sort((a,b)=>Number(a.price)-Number(b.price));
-if(sort==="priceDesc")list.sort((a,b)=>Number(b.price)-Number(a.price));
-if(sort==="name")list.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
-document.getElementById("shopProducts").innerHTML=list.length
-?list.map(productCard).join("")
-:'<div class="empty-state">Aucun produit ne correspond à ta recherche.</div>';
+  const s=$("q").value.toLowerCase().trim(),c=$("cf").value,o=$("sf").value;
+  let l=products.filter(p=>[p.name,p.description,p.category].join(" ").toLowerCase().includes(s)&&(!c||p.category===c));
+  if(o==="a")l.sort((a,b)=>a.price-b.price);if(o==="d")l.sort((a,b)=>b.price-a.price);if(o==="n")l.sort((a,b)=>String(a.name).localeCompare(b.name));
+  $("shopP").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No products match your search.</div>';reveal();
 }
+function cat(k){go("shop");const s=$("cf"),o=[...s.options].find(x=>x.value.toLowerCase().includes(k.toLowerCase()));s.value=o?o.value:"";renderShop()}
 
-function filterCategory(category){
-showView("shop");
-const select=document.getElementById("categoryFilter");
-const option=[...select.options].find(o=>o.value.toLowerCase().includes(category.toLowerCase()));
-select.value=option?option.value:"";
-renderShop();
-}
-
-/* Galerie photo de la fiche produit */
 function openProduct(id){
-const p=products.find(item=>item.id===id);
-if(!p)return;
-const photos=productPhotos(p);
-const firstPhoto=photos.length?safeImage(photos[0]):"";
-
-const gallery=firstPhoto?`
-<div class="detail-gallery">
-<div class="detail-image">
-<img id="detailMainImage" src="${firstPhoto}" alt="${escapeHTML(p.name)}">
-</div>
-${photos.length>1?`
-<div class="detail-thumbs">
-${photos.map((url,index)=>`
-<button class="gallery-thumb ${index===0?"active":""}" onclick="setDetailImage(this)" aria-label="Afficher la photo ${index+1}">
-<img src="${safeImage(url)}" alt="Photo ${index+1}">
-</button>`).join("")}
-</div>`:""}
-</div>`:`
-<div class="detail-gallery">
-<div class="detail-image"><div class="product-placeholder">MT</div></div>
-</div>`;
-
-document.getElementById("productDetail").innerHTML=`
-<div class="detail-layout">
-${gallery}
-<div class="detail-copy">
-<div class="eyebrow">${escapeHTML(p.category||"Technology")}</div>
-<h1>${escapeHTML(p.name)}</h1>
-<div class="detail-price">${money(p.price)}</div>
-<p>${escapeHTML(p.description||"Un produit sélectionné par MAISON TECH.")}</p>
-<p>${Number(p.stock)>0?"Disponibilité affichée au catalogue.":"Stock non disponible."}</p>
-<div class="detail-actions">
-<button class="btn-primary" onclick="addToCart('${escapeHTML(p.id)}')">Ajouter au panier</button>
-<button class="btn-outline" onclick="toggleFavorite('${escapeHTML(p.id)}')">♡ Favoris</button>
-</div>
-</div>
-</div>`;
-showView("product");
+  const p=products.find(x=>x.id===id);if(!p)return toast("Product not found.");
+  const ph=photos(p);
+  $("detail").innerHTML=`<div class="det"><div>
+  <div class="dimg">${ph.length?`<img id="mainImg" src="${esc(ph[0])}" alt="${esc(p.name)}">`:'<div class="ph">MT</div>'}</div>
+  ${ph.length>1?`<div class="thumbs">${ph.map((u,i)=>`<button class="${i?"":"on"}" aria-label="Photo ${i+1}" onclick="$('mainImg').src=this.querySelector('img').src;document.querySelectorAll('.thumbs button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}
+  </div><div><div class="pc">${esc(p.category||"Technology")}</div><h1>${esc(p.name)}</h1><div class="price">${money(p.price)}</div>
+  <p>${esc(p.description||"A product selected by MAISON TECH.")}</p>
+  <p>${Number(p.stock)>0?`In stock. Estimated delivery: ${STORE.sMin}–${STORE.sMax} business days.`:"Currently out of stock."}</p>
+  <p style="font-size:12px">Pay with PayPal · <a style="color:var(--cyan);cursor:pointer" onclick="go('returns')">${STORE.ret}-day returns</a> · <a style="color:var(--cyan);cursor:pointer" onclick="go('shipping')">Shipping info</a></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn" onclick="addCart(decodeURIComponent('${qid(p.id)}'))">Add to cart</button><button class="btn ghost" onclick="toggleFav(decodeURIComponent('${qid(p.id)}'))">♡ Favorite</button></div></div></div>`;
+  go("product");
 }
 
-function setDetailImage(button){
-const image=button.querySelector("img");
-const main=document.getElementById("detailMainImage");
-if(!image||!main)return;
-main.src=image.src;
-document.querySelectorAll(".gallery-thumb").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
+/* ============ FAVORIS & PANIER ============ */
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];wr("mt_fav",favs);count("fav");
+  $("homeP").innerHTML=products.slice(0,4).map(card).join("");renderShop();renderFav();reveal();toast("Favorites updated.")}
+function renderFav(){const l=products.filter(p=>favs.includes(p.id));$("favP").innerHTML=l.length?l.map(card).join(""):'<div class="empty">You have no favorites yet.</div>'}
+function count(w){$("favN").textContent=favs.length;$("cartN").textContent=cart.reduce((s,i)=>s+Number(i.qty||0),0);
+  if(w){const b=$(w==="fav"?"favN":"cartN");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
+function addCart(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  if(Number(p.stock)<=0)return toast("This product is out of stock.");
+  const e=cart.find(i=>i.id===id);
+  if(e){if(e.qty>=Number(p.stock))return toast("Maximum available quantity reached.");e.qty++}else cart.push({id,qty:1});
+  wr("mt_cart",cart);count("cart");renderCart();toast("Added to cart.");
 }
-
-function toggleFavorite(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-localStorage.setItem("mt_favorites",JSON.stringify(favorites));
-updateCounts();renderHome();renderShop();renderFavorites();
-notify("Favoris mis à jour.");
+function chQty(id,d){const i=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(!i||!p)return;
+  const n=i.qty+d;if(n>Number(p.stock))return toast("Not enough stock available.");
+  if(n<=0)cart=cart.filter(x=>x.id!==id);else i.qty=n;wr("mt_cart",cart);count();renderCart()}
+function totals(){
+  const lines=cart.map(i=>({p:products.find(p=>p.id===i.id),qty:i.qty})).filter(l=>l.p);
+  const sub=lines.reduce((s,l)=>s+Number(l.p.price)*l.qty,0),ship=!lines.length||sub>=FREE?0:SHIP;
+  return{lines,sub,ship,total:sub+ship};
 }
-
-function renderFavorites(){
-const list=products.filter(p=>favorites.includes(p.id));
-document.getElementById("favoriteProducts").innerHTML=list.length
-?list.map(productCard).join("")
-:'<div class="empty-state">Tu n’as pas encore ajouté de favoris.</div>';
+function totalsHTML(t){
+  const left=Math.max(0,FREE-t.sub),pct=Math.min(100,Math.round(t.sub/FREE*100));
+  return `<div style="font-size:12px;color:#bfeaef">${left>0?`Add ${money(left)} more for free shipping.`:"You've unlocked free shipping."}</div><div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div><div class="row"><span>Shipping</span><span>${t.ship?money(t.ship):"Free"}</span></div>
+  <div class="row t"><span>Total</span><span>${money(t.total)}</span></div>`;
 }
-
-function addToCart(id){
-const product=products.find(p=>p.id===id);
-if(!product)return;
-const existing=cart.find(item=>item.id===id);
-if(existing)existing.qty+=1;
-else cart.push({id,qty:1});
-localStorage.setItem("mt_cart",JSON.stringify(cart));
-updateCounts();renderCart();notify("Produit ajouté au panier.");
-}
-
-function removeFromCart(id){
-cart=cart.filter(item=>item.id!==id);
-localStorage.setItem("mt_cart",JSON.stringify(cart));
-updateCounts();renderCart();
-}
-
-function changeQty(id,change){
-const item=cart.find(x=>x.id===id);
-if(!item)return;
-item.qty+=change;
-if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-localStorage.setItem("mt_cart",JSON.stringify(cart));
-updateCounts();renderCart();
-}
-
 function renderCart(){
-const box=document.getElementById("cartItems");
-if(!cart.length){
-box.innerHTML='<div class="empty-state">Ton panier est vide.</div>';
-return;
-}
-let total=0;
-const rows=cart.map(item=>{
-const p=products.find(product=>product.id===item.id);
-if(!p)return "";
-total+=Number(p.price)*item.qty;
-return `
-<div class="cart-row">
-<div><strong>${escapeHTML(p.name)}</strong><p>${money(p.price)} l'unité</p></div>
-<div style="display:flex;align-items:center;gap:10px">
-<button class="small-btn" onclick="changeQty('${escapeHTML(p.id)}',-1)">−</button>
-<strong>${item.qty}</strong>
-<button class="small-btn" onclick="changeQty('${escapeHTML(p.id)}',1)">＋</button>
-<button class="small-btn delete" onclick="removeFromCart('${escapeHTML(p.id)}')">Retirer</button>
-</div>
-</div>`;
-}).join("");
-box.innerHTML=rows+`<div class="cart-total">Total indicatif : ${money(total)}</div>`;
+  if(products.length){cart=cart.filter(i=>products.some(p=>p.id===i.id));wr("mt_cart",cart)}
+  const t=totals();$("cartLay").style.gridTemplateColumns=t.lines.length?"":"1fr";
+  if(!t.lines.length){$("cartSum").style.display="none";$("cartItems").innerHTML='<div class="empty">Your cart is empty.<br><br><button class="btn" onclick="go(\'shop\')">Browse the catalog</button></div>';return}
+  $("cartSum").style.display="block";
+  $("cartItems").innerHTML=t.lines.map(({p,qty})=>{const id=qid(p.id),im=photos(p)[0];
+    return `<article class="item"><div class="th">${im?`<img src="${esc(im)}" alt="">`:"MT"}</div>
+    <div><small>${esc(p.category||"")}</small><strong>${esc(p.name)}</strong><small>${money(p.price)} each</small></div>
+    <div class="qty"><button aria-label="Decrease" onclick="chQty(decodeURIComponent('${id}'),-1)">−</button><strong>${qty}</strong><button aria-label="Increase" onclick="chQty(decodeURIComponent('${id}'),1)">＋</button></div>
+    <div class="lt display" style="text-align:right;font-weight:700">${money(p.price*qty)}</div>
+    <button class="x" aria-label="Remove" onclick="chQty(decodeURIComponent('${id}'),-999)">×</button></article>`}).join("");
+  $("cartSum").innerHTML=`<h2 class="display" style="font-size:19px;margin-bottom:12px">Order summary</h2>${totalsHTML(t)}<button class="btn" style="width:100%;margin-top:18px" onclick="go('checkout')">Checkout</button><button class="link" style="margin-top:12px" onclick="go('shop')">← Continue shopping</button>`;
 }
 
-/* ESPACE ADMINISTRATEUR */
-async function checkAdmin(){
-const {data}=await db.auth.getSession();
-const user=data?.session?.user;
-isAdmin=!!user&&user.app_metadata?.role==="admin";
-document.getElementById("loginPanel").style.display=isAdmin?"none":"block";
-document.getElementById("adminDashboard").style.display=isAdmin?"block":"none";
-if(isAdmin)loadAdminProducts();
+/* ============ PAYPAL ============ */
+let sdkPromise=null,rendered=false;
+function loadSdk(){
+  if(window.paypal)return Promise.resolve();
+  if(sdkPromise)return sdkPromise;
+  sdkPromise=new Promise((ok,ko)=>{
+    const s=document.createElement("script");
+    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&components=buttons&currency=USD&intent=capture&enable-funding=card`;
+    s.onload=ok;
+    s.onerror=()=>{sdkPromise=null;ko(new Error("PayPal could not be loaded."))};
+    document.head.appendChild(s);
+  });
+  return sdkPromise;
+}
+function lockPay(){$("paypal-box").classList.toggle("locked",!$("agree").checked);if($("agree").checked)$("coMsg").textContent=""}
+async function fnCall(body){
+  let result;
+  try{
+    result=await db.functions.invoke(FN,{body});
+    // Compatibilité avec l'ancien nom de fonction, si le nouveau n'existe pas.
+    if(result.error && result.error.context?.status===404){
+      result=await db.functions.invoke(FN_LEGACY,{body});
+    }
+  }catch(e){
+    console.error("Supabase function invocation failed:",e);
+    throw new Error("Impossible de contacter le service de paiement. Vérifie ta connexion et le déploiement de la fonction.");
+  }
+  const {data,error}=result;
+  if(error){
+    const status=error.context?.status;
+    let detail="";
+    try{
+      const response=error.context;
+      if(response && typeof response.clone==="function"){
+        const copy=response.clone();
+        const type=copy.headers?.get("content-type")||"";
+        if(type.includes("application/json")){
+          const payload=await copy.json();
+          detail=payload?.error||payload?.message||payload?.msg||"";
+        }else{
+          detail=(await copy.text()).slice(0,240);
+        }
+      }
+    }catch(parseError){console.warn("Could not read Edge Function error response",parseError)}
+    console.error("Supabase checkout error:",{status,message:error.message,detail});
+    if(status===404)throw new Error("Fonction de paiement introuvable. Déploie dans Supabase une Edge Function nommée create-checkout (ou conserve l'ancien nom create-checkout).");
+    if(status===401||status===403)throw new Error("Accès refusé par Supabase. Vérifie les paramètres d'authentification de la fonction.");
+    if(status===500)throw new Error("La fonction de paiement Supabase a rencontré une erreur interne. Ouvre Edge Functions → Logs pour voir la cause.");
+    throw new Error(detail||error.message||"Le service de paiement est temporairement indisponible.");
+  }
+  if(!data)throw new Error("Supabase n'a renvoyé aucune réponse pour le paiement.");
+  if(data.error)throw new Error(data.error);
+  if(body.action==="create" && !data.id)throw new Error("La fonction Supabase n'a pas renvoyé l'identifiant PayPal attendu (id). Vérifie sa réponse JSON.");
+  return data;
+}
+async function renderCheckout(){
+  const t=totals();if(!t.lines.length)return go("cart");
+  $("coSum").innerHTML=t.lines.map(({p,qty})=>`<div class="mini"><span>${qty} × ${esc(p.name)}</span><span>${money(p.price*qty)}</span></div>`).join("")+totalsHTML(t);
+  $("coMsg").textContent="";lockPay();
+  if(rendered)return;
+  const box=$("paypal-box");
+  if(PAYPAL_CLIENT_ID.startsWith("COLLE")){$("coMsg").textContent="PayPal is not configured yet (Client ID missing).";return}
+  try{
+    await loadSdk();
+    window.paypal.Buttons({
+      style:{layout:"vertical",color:"gold",shape:"pill",label:"paypal",height:50},
+      onClick:(d,a)=>{if(!$("agree").checked){$("coMsg").textContent="Please accept the Terms, Return Policy and Shipping Policy to continue.";return a.reject()}$("coMsg").textContent=""},
+      createOrder:async()=>{const r=await fnCall({action:"create",items:cart.map(i=>({id:i.id,qty:i.qty}))});return r.id},
+      onApprove:async d=>{
+        box.classList.add("locked");$("coMsg").style.color="#bfeaef";$("coMsg").textContent="Confirming your payment...";
+        try{const r=await fnCall({action:"capture",orderID:d.orderID});
+          cart=[];wr("mt_cart",cart);count();renderCart();loadProducts();$("coMsg").textContent="";showConfirm(r.reference)}
+        catch(e){$("coMsg").style.color="";$("coMsg").textContent=e.message;box.classList.remove("locked")}
+      },
+      onCancel:()=>{$("coMsg").style.color="";$("coMsg").textContent="Payment cancelled. Your cart is still here."},
+      onError:e=>{console.error(e);$("coMsg").style.color="";$("coMsg").textContent=(e&&e.message&&!/popup|window/i.test(e.message)?e.message:"PayPal encountered a problem. Please try again.")}
+    }).render("#paypal-box");
+    rendered=true;
+  }catch(e){$("coMsg").textContent=e.message}
+}
+function showConfirm(ref){
+  $("confBox").innerHTML=`<div class="panel done-card"><svg class="check" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
+  <h1 class="display" style="font-size:36px;letter-spacing:-1.5px;margin-bottom:10px">Thank you for your order.</h1>
+  <p style="color:var(--mut)">Your payment is confirmed. PayPal emails your receipt and we start preparing your order right away.</p>
+  <div class="ref">${esc(ref)}</div><p style="color:var(--mut)">Keep this order number to track your package.</p>
+  <p style="margin-top:10px;color:var(--mut)">Estimated delivery: ${STORE.pMin+STORE.sMin}–${STORE.pMax+STORE.sMax} business days from today.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px"><button class="btn" onclick="go('track')">Track my order</button><button class="btn ghost" onclick="go('shop')">Keep shopping</button></div></div>`;
+  go("confirmation");
 }
 
-async function adminLogin(){
-const email=document.getElementById("adminEmail").value.trim();
-const password=document.getElementById("adminPassword").value;
-const message=document.getElementById("loginMessage");
-if(!email||!password){message.textContent="Remplis les deux champs.";return;}
-message.textContent="Connexion en cours...";
-const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error){message.textContent="Connexion impossible : "+error.message;return;}
-if(data.user?.app_metadata?.role!=="admin"){
-await db.auth.signOut();
-message.textContent="Ce compte ne possède pas le rôle administrateur.";
-return;
-}
-message.textContent="";
-notify("Bienvenue dans ton espace administrateur.");
-checkAdmin();
-}
-
-async function adminLogout(){
-await db.auth.signOut();
-isAdmin=false;
-checkAdmin();
-notify("Déconnexion effectuée.");
+/* ============ SUIVI ============ */
+const STEPS=[["paid","Order confirmed"],["processing","Preparing your order"],["shipped","Shipped"],["delivered","Delivered"]];
+const CARR={USPS:"https://tools.usps.com/go/TrackConfirmAction?tLabels=",UPS:"https://www.ups.com/track?tracknum=",FedEx:"https://www.fedex.com/fedextrack/?trknbr=",DHL:"https://www.dhl.com/us-en/home/tracking.html?tracking-id="};
+async function trackOrder(){
+  const ref=$("tRef").value.trim(),mail=$("tMail").value.trim(),box=$("tRes"),b=$("tBtn");
+  if(!ref||!mail){box.innerHTML='<p style="color:var(--mut)">Enter your order number and email.</p>';return}
+  b.disabled=true;box.innerHTML='<p style="color:var(--mut)">Looking up your order...</p>';
+  try{
+    const{data,error}=await db.rpc("track_order",{p_reference:ref,p_email:mail});if(error)throw error;
+    const o=Array.isArray(data)?data[0]:null;
+    if(!o){box.innerHTML='<p style="color:var(--mut)">No order found with these details. Check them or <a style="color:var(--cyan);cursor:pointer" onclick="go(\'contact\')">contact us</a>.</p>';return}
+    if(["cancelled","refunded"].includes(o.status)){box.innerHTML=`<p style="color:var(--mut)"><b>Order ${esc(o.reference)}</b><br>This order was ${o.status}.</p>`;return}
+    const cur=Math.max(STEPS.findIndex(s=>s[0]===o.status),0);
+    const items=(Array.isArray(o.items)?o.items:[]).map(i=>`${Number(i.qty)} × ${esc(i.name)}`).join("<br>");
+    const link=o.tracking_number?`<p style="color:var(--mut)">Carrier: <b>${esc(o.carrier||"—")}</b><br>Tracking number: <b>${esc(o.tracking_number)}</b><br><a style="color:var(--cyan)" target="_blank" rel="noopener noreferrer" href="${esc((CARR[o.carrier]||"https://t.17track.net/en#nums=")+encodeURIComponent(o.tracking_number))}">Track your package ↗</a></p>`:'<p style="color:var(--mut)">A tracking number will appear here as soon as your order ships.</p>';
+    box.innerHTML=`<p style="color:var(--mut)"><b style="color:#fff">Order ${esc(o.reference)}</b><br>${items}</p><ul class="tl">${STEPS.map((s,i)=>`<li class="${i<=cur?"done":""}">${s[1]}</li>`).join("")}</ul>${link}`;
+  }catch(e){console.error(e);box.innerHTML='<p style="color:var(--mut)">Tracking is temporarily unavailable. Please try again later.</p>'}
+  finally{b.disabled=false}
 }
 
-function adminTab(tab){
-document.getElementById("adminListTab").style.display=tab==="list"?"block":"none";
-document.getElementById("adminFormTab").style.display=tab==="form"?"block":"none";
-if(tab==="list")loadAdminProducts();
+/* ============ PAGES LÉGALES & FAQ ============ */
+function legal(k){
+  const S=STORE,m=`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`,sec=(t,p)=>`<h2>${t}</h2><p>${p}</p>`;
+  const up=`<p style="font-size:12px;color:var(--mut)">Last updated: December 16, 2026</p>`;
+  const H=t=>`<h1 class="display" style="font-size:40px;letter-spacing:-1.5px;margin-bottom:6px">${t}</h1>${up}`;
+  if(k==="shipping")return H("Shipping Policy")+sec("Where we ship","We currently ship to addresses in the United States only.")+sec("Processing time",`Orders are processed in ${S.pMin}–${S.pMax} business days after payment is confirmed.`)+sec("Delivery time",`Many products ship from partner warehouses, inside or outside the United States. Once shipped, estimated delivery is ${S.sMin}–${S.sMax} business days. These are estimates, not guarantees.`)+sec("Shipping rates",`Standard shipping is ${money(SHIP)}. Orders of ${money(FREE)} or more ship free. The exact amount is shown before you pay.`)+sec("Tracking","When your order ships, a tracking number is added. Use the Track order page with your order number and PayPal email.")+sec("Shipping address","Your shipping address is taken from your PayPal account. Check it in PayPal before paying. We cannot change it once an order has shipped.")+sec("Lost or damaged packages",`If your package has not arrived ${S.sMax+5} business days after shipping, or arrives damaged, email ${m} with your order number and we will send a replacement or refund.`);
+  if(k==="returns")return H("Returns &amp; Refunds")+sec(`${S.ret}-day returns`,`You may request a return within ${S.ret} days of delivery. Items must be unused and in original packaging.`)+sec("How to start",`Email ${m} with your order number and the reason. We reply with instructions and a return address. Please do not send items back before contacting us.`)+sec("Refunds","Once we receive and inspect your return, we refund the item price to your PayPal account. Original shipping fees are not refunded unless the return is due to our error.")+sec("Return shipping","You pay return shipping, unless the item arrived damaged, defective or incorrect.")+sec("Damaged or wrong items",`Contact us within 7 days of delivery at ${m} with photos. We send a replacement or a refund.`)+sec("Cancellations","You can ask us to cancel an order before it ships.");
+  if(k==="privacy")return H("Privacy Policy")+`<p>This policy explains how ${esc(S.legalName)} collects and uses personal information on this website.</p>`+sec("What we collect","Order information (name, PayPal email, phone, shipping address, items bought) and messages you email us. Your cart and favorites stay in your browser's local storage.")+sec("Payments","Payments are processed by PayPal. Your PayPal login and card details are never received or stored by us.")+sec("How we use it","To process and deliver orders, send updates, provide support, handle returns, prevent fraud and meet legal and tax obligations.")+sec("Who we share it with","Service providers needed to fulfill your order: PayPal, hosting and database, suppliers and carriers. We do not sell personal information.")+sec("Your rights",`Depending on where you live (for example California), you may request access, correction or deletion of your data. Email ${m}.`)+sec("Children","The store is not directed to children under 13.")+sec("Contact",`${esc(S.legalName)}<br>${esc(S.address)}<br>${m}`);
+  return H("Terms of Service")+`<p>These terms govern your use of this website and purchases from ${esc(S.legalName)}. By placing an order you agree to them.</p>`+sec("Orders","We may accept or decline any order (out of stock, pricing error, suspected fraud). If we decline after payment, you are refunded in full.")+sec("Prices and payment","Prices are in U.S. dollars. Shipping is shown before you pay. Payment is processed by PayPal at purchase.")+sec("Shipping and returns","Governed by our Shipping Policy and Return Policy, incorporated into these terms.")+sec("Product information","We try to describe products accurately, but colors and specifications may vary slightly.")+sec("Liability","To the extent permitted by law, our liability for any claim relating to an order is limited to the amount you paid for it. Nothing here limits your rights under applicable consumer law.")+sec("Governing law",`These terms are governed by the laws of ${esc(S.state)}.`)+sec("Contact",`${esc(S.legalName)}<br>${esc(S.address)}<br>${m}`);
+}
+function renderFaq(){
+  const S=STORE;
+  $("faqBox").innerHTML=[
+    ["How long does delivery take?",`Orders are processed in ${S.pMin}–${S.pMax} business days, then delivered in ${S.sMin}–${S.sMax} business days.`],
+    ["How much is shipping?",`${money(SHIP)}, free on orders of ${money(FREE)} or more.`],
+    ["Which payment method do you accept?","PayPal only. You can pay with your PayPal balance or the cards linked to your PayPal account."],
+    ["Do you ship outside the United States?","Not at the moment. U.S. addresses only."],
+    ["How do I track my order?","Open Track order and enter your order number and PayPal email. The tracking number appears once your order ships."],
+    ["Can I return an item?",`Yes, within ${S.ret} days of delivery. See Returns &amp; Refunds.`],
+    ["My order arrived damaged. What now?",`Email ${esc(S.email)} within 7 days of delivery with your order number and photos.`]
+  ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
 
-function newProduct(){
-resetProductForm();
-adminTab("form");
+/* ============ ANIMATIONS ============ */
+let io;
+function reveal(){
+  if(!("IntersectionObserver"in window)){document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));return}
+  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv:not(.in)").forEach((e,i)=>{e.style.transitionDelay=Math.min(i%4,3)*70+"ms";io.observe(e)});
+}
+function counters(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const n=+el.dataset.count,pre=el.dataset.pre||"",suf=el.dataset.suf||"",t0=performance.now();
+    (function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)})(t0);
+  });
+}
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+addEventListener("scroll",()=>{
+  const h=document.documentElement;$("bar").style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+"%";
+  $("hdr").classList.toggle("shrink",scrollY>30);
+},{passive:true});
+if(fine&&!calm){
+  addEventListener("pointermove",e=>{const g=$("glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+  const st=$("stage"),dv=$("device");
+  st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dv.style.transform=`rotateY(${x*28}deg) rotateX(${-y*28}deg) rotate(-8deg)`});
+  st.addEventListener("pointerleave",()=>dv.style.transform="");
+  document.addEventListener("pointermove",e=>{
+    const c=e.target.closest&&e.target.closest("[data-tilt]");
+    if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-6px)`;c.style.transitionDelay="0ms"}
+    document.querySelectorAll("[data-tilt]").forEach(o=>{if(o!==c&&o.style.transform)o.style.transform=""});
+    const k=e.target.closest&&e.target.closest(".cat");if(k){const r=k.getBoundingClientRect();k.style.setProperty("--mx",(e.clientX-r.left)+"px");k.style.setProperty("--my",(e.clientY-r.top)+"px")}
+  });
 }
 
-/* Liste des produits dans le tableau admin */
-async function loadAdminProducts(){
-if(!isAdmin)return;
-const {data,error}=await db.from("products")
-.select("id,name,price,image_url,image_urls,category,stock,active")
-.order("created_at",{ascending:false});
-if(error){notify("Erreur catalogue : "+error.message);return;}
-
-document.getElementById("adminRows").innerHTML=(data||[]).map(p=>{
-const photos=productPhotos(p);
-const thumb=photos.length?safeImage(photos[0]):"";
-return `
-<tr>
-<td>${thumb?`<img src="${thumb}" alt="">`:"—"}</td>
-<td>${escapeHTML(p.name)}${photos.length>1?` <span style="color:var(--cyan)">(${photos.length} photos)</span>`:""}</td>
-<td>${money(p.price)}</td>
-<td>${Number(p.stock||0)}</td>
-<td>
-<button class="small-btn" onclick="editProduct('${escapeHTML(p.id)}')">Modifier</button>
-<button class="small-btn delete" onclick="deleteProduct('${escapeHTML(p.id)}')">Supprimer</button>
-</td>
-</tr>`;
-}).join("")||'<tr><td colspan="5">Aucun produit.</td></tr>';
-}
-
-/* Prévisualisation des photos existantes et des nouvelles photos */
-function renderPhotoPreview(newFiles=[]){
-const preview=document.getElementById("photoPreview");
-preview.innerHTML="";
-
-editingPhotos.forEach((url,index)=>{
-const item=document.createElement("div");
-item.className="photo-preview-item";
-const img=document.createElement("img");
-img.src=url;
-img.alt="Photo déjà enregistrée "+(index+1);
-const label=document.createElement("span");
-label.textContent="Photo "+(index+1)+" — enregistrée";
-item.append(img,label);
-preview.appendChild(item);
-});
-
-newFiles.forEach((file,index)=>{
-const item=document.createElement("div");
-item.className="photo-preview-item";
-const img=document.createElement("img");
-img.src=URL.createObjectURL(file);
-img.alt="Nouvelle photo "+(index+1);
-const label=document.createElement("span");
-label.textContent="Nouvelle photo "+(index+1);
-item.append(img,label);
-preview.appendChild(item);
-});
-}
-
-function previewPhoto(event){
-const files=[...(event.target.files||[])];
-if(editingPhotos.length+files.length>MAX_PHOTOS){
-notify("Maximum "+MAX_PHOTOS+" photos par produit. Tu as déjà "+editingPhotos.length+" photo(s).");
-event.target.value="";
-renderPhotoPreview();
-return;
-}
-for(const file of files){
-if(!file.type.startsWith("image/")){
-notify("Un fichier sélectionné n'est pas une image.");
-event.target.value="";
-renderPhotoPreview();
-return;
-}
-if(file.size>MAX_FILE_SIZE){
-notify("Chaque photo doit faire moins de 5 Mo.");
-event.target.value="";
-renderPhotoPreview();
-return;
-}
-}
-renderPhotoPreview(files);
-}
-
-/* Réinitialiser le formulaire */
-function resetProductForm(){
-["editId","pName","pDescription","pPrice","pCategory"].forEach(id=>{
-document.getElementById(id).value="";
-});
-document.getElementById("pStock").value=10;
-document.getElementById("pActive").checked=true;
-document.getElementById("pImage").value="";
-editingPhotos=[];
-renderPhotoPreview();
-document.getElementById("formTitle").textContent="Ajouter un produit";
-document.getElementById("productMessage").textContent="";
-}
-
-/* Modifier un produit et conserver ses photos */
-async function editProduct(id){
-const {data,error}=await db.from("products").select("*").eq("id",id).single();
-if(error){notify("Impossible de charger le produit : "+error.message);return;}
-
-document.getElementById("editId").value=data.id;
-document.getElementById("pName").value=data.name||"";
-document.getElementById("pDescription").value=data.description||"";
-document.getElementById("pPrice").value=data.price||0;
-document.getElementById("pStock").value=data.stock??0;
-document.getElementById("pCategory").value=data.category||"";
-document.getElementById("pActive").checked=!!data.active;
-document.getElementById("pImage").value="";
-
-/* Garde toutes les photos déjà enregistrées */
-editingPhotos=productPhotos(data);
-renderPhotoPreview();
-
-document.getElementById("formTitle").textContent="Modifier le produit";
-adminTab("form");
-}
-
-/* Enregistrer un produit avec plusieurs images */
-async function saveProduct(){
-if(!isAdmin){notify("Connexion administrateur requise.");return;}
-
-const message=document.getElementById("productMessage");
-const id=document.getElementById("editId").value;
-const name=document.getElementById("pName").value.trim();
-const description=document.getElementById("pDescription").value.trim();
-const price=Number(document.getElementById("pPrice").value);
-const stock=Number(document.getElementById("pStock").value);
-const category=document.getElementById("pCategory").value.trim();
-const active=document.getElementById("pActive").checked;
-const files=[...(document.getElementById("pImage").files||[])];
-
-if(!name||!category||!Number.isFinite(price)||price<0||
-!Number.isInteger(stock)||stock<0){
-message.textContent="Vérifie le nom, la catégorie, le prix et le stock.";
-return;
-}
-
-if(editingPhotos.length+files.length>MAX_PHOTOS){
-message.textContent="Maximum "+MAX_PHOTOS+" photos par produit.";
-return;
-}
-
-for(const file of files){
-if(!file.type.startsWith("image/")||file.size>MAX_FILE_SIZE){
-message.textContent="Une image est invalide ou dépasse 5 Mo.";
-return;
-}
-}
-
-message.textContent="Préparation de l'enregistrement...";
-const photoUrls=[...editingPhotos];
-
-for(let i=0;i<files.length;i++){
-const file=files[i];
-message.textContent="Envoi de la photo "+(i+1)+" sur "+files.length+"...";
-
-const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"")||"jpg";
-const unique=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
-const path=unique+"."+ext;
-
-const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{
-cacheControl:"3600",
-upsert:false,
-contentType:file.type
-});
-
-if(uploadError){
-message.textContent="Erreur photo : "+uploadError.message;
-return;
-}
-
-const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(path);
-if(urlData?.publicUrl)photoUrls.push(urlData.publicUrl);
-}
-
-/* image_url reste la première photo pour compatibilité.
-   image_urls contient toute la galerie. */
-const record={
-name,
-description,
-price,
-stock,
-category,
-active,
-image_urls:photoUrls,
-image_url:photoUrls[0]||null
-};
-
-message.textContent="Enregistrement du produit...";
-let result;
-if(id){
-result=await db.from("products").update(record).eq("id",id);
-}else{
-result=await db.from("products").insert(record);
-}
-
-if(result.error){
-message.textContent="Erreur Supabase : "+result.error.message;
-return;
-}
-
-message.textContent="Produit enregistré.";
-resetProductForm();
-await loadProducts();
-await loadAdminProducts();
-adminTab("list");
-notify("Catalogue MAISON TECH mis à jour.");
-}
-
-async function deleteProduct(id){
-if(!isAdmin)return;
-if(!confirm("Confirmer la suppression de ce produit ?"))return;
-const {error}=await db.from("products").delete().eq("id",id);
-if(error){notify("Suppression impossible : "+error.message);return;}
-await loadProducts();
-await loadAdminProducts();
-notify("Produit supprimé.");
-}
-
-db.auth.onAuthStateChange((event)=>{
-if(event==="SIGNED_IN"||event==="SIGNED_OUT"){
-setTimeout(checkAdmin,0);
-}
-});
-
-updateCounts();
-loadProducts();
-checkAdmin();
+/* ============ DÉMARRAGE ============ */
+function closeCk(){$("ck").hidden=true;try{localStorage.setItem("mt_ck","1")}catch{}}
+$("announce").innerHTML=Array(4).fill(`<span><b>Free U.S. shipping</b> on orders over ${money(FREE)}</span><span>Secure checkout with PayPal</span><span>${STORE.ret}-day returns</span>`).join("");
+$("cMail").href="mailto:"+STORE.email;$("cMail").textContent=STORE.email;$("cAddr").textContent=STORE.legalName+" · "+STORE.address;
+try{if(!localStorage.getItem("mt_ck"))$("ck").hidden=false}catch{}
+count();counters();reveal();loadProducts();
 </script>
+<!-- ====== MAISON TECH UPGRADE ====== -->
+<style>
+/* Fond image sombre (généré, aucune dépendance externe) */
+.bgimg{position:fixed;inset:0;z-index:-3;background:#05060d center/cover no-repeat;transform:scale(1.08);will-change:transform}
+.bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,13,.55),rgba(5,6,13,.88) 70%,#05060d)}
+/* Arrière-plan IA premium : halos, réseau neuronal et grille lumineuse */
+.bgimg:before{
+  content:"";position:absolute;inset:-12%;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(34,116,255,.30),transparent 34%),
+    radial-gradient(ellipse at 82% 28%,rgba(151,73,255,.25),transparent 32%),
+    radial-gradient(ellipse at 58% 82%,rgba(0,220,226,.17),transparent 34%),
+    linear-gradient(rgba(111,157,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,157,255,.055) 1px,transparent 1px);
+  background-size:auto,auto,auto,48px 48px,48px 48px;
+  mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);
+  animation:aiAtmosphere 24s ease-in-out infinite alternate;
+}
+@keyframes aiAtmosphere{
+  0%{transform:translate3d(-1%,0,0) scale(1);filter:hue-rotate(0deg)}
+  100%{transform:translate3d(1.5%,-1%,0) scale(1.06);filter:hue-rotate(24deg)}
+}
+.bgimg{background-color:#05060d}
+@media(prefers-reduced-motion:reduce){.bgimg:before{animation:none}}
+
+.aurora i{opacity:.28!important}
+/* Lueur qui suit le curseur sur les cartes */
+.card:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(92,240,255,.16),transparent 65%)}
+.card:hover:after,.panel:hover:after{opacity:1}
+.panel{position:relative;overflow:hidden}
+/* Ondulation sur les boutons */
+.btn .rp,.add .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+.add{position:relative;overflow:hidden}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+/* Titres : apparition fluide */
+.head h2,.ph1 h1{background:linear-gradient(95deg,#fff,#b9c8ff 60%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart-bump{animation:pop .45s}
+/* Assistant intelligent */
+#ai-fab{position:fixed;z-index:95;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:1px solid rgba(160,190,255,.5);background:linear-gradient(135deg,#3a7bff,#a67bff);color:#fff;font-size:24px;box-shadow:0 10px 34px rgba(80,110,255,.55);animation:aibob 3.5s ease-in-out infinite}
+@keyframes aibob{50%{transform:translateY(-6px)}}
+#ai-box{position:fixed;z-index:96;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));max-height:70vh;display:none;flex-direction:column;border-radius:20px;border:1px solid rgba(92,240,255,.35);background:rgba(8,12,28,.97);backdrop-filter:blur(20px);box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+#ai-box.open{display:flex;animation:pg .35s}
+#ai-box header{position:static;height:auto;padding:14px 16px;font:600 14px Sora;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;background:none;backdrop-filter:none}
+#ai-log{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.ai-m{padding:10px 13px;border-radius:14px;max-width:88%;line-height:1.5}
+.ai-m.bot{background:rgba(79,124,255,.16);border:1px solid var(--line)}
+.ai-m.me{align-self:flex-end;background:linear-gradient(110deg,#3a7bff,#7d52f4)}
+.ai-p{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:rgba(14,22,50,.7)}
+.ai-p img{width:44px;height:44px;border-radius:8px;object-fit:cover}.ai-p div{flex:1;min-width:0;font-size:12px}
+.ai-p b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-p button{padding:7px 10px;border-radius:9px;border:1px solid rgba(98,160,255,.45);background:rgba(72,126,255,.2);font-size:11px}
+#ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#ai-form input{flex:1;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,24,.9);font-size:16px}
+#ai-form button{padding:0 16px;border-radius:12px;border:0;background:linear-gradient(110deg,#3a7bff,#7d52f4);font-weight:600}
+#retryPay{display:none;margin-top:10px}
+@media(max-width:650px){#ai-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#ai-box{bottom:calc(154px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){#ai-fab{animation:none}.bgimg{transform:none}}
+</style>
+
+<div class="bgimg" id="bgimg"></div>
+<button id="ai-fab" aria-label="Open shopping assistant">✦</button>
+<div id="ai-box" role="dialog" aria-label="Shopping assistant">
+  <header><span>✦ MAISON assistant</span><button class="link" id="ai-x" aria-label="Close">✕</button></header>
+  <div id="ai-log"></div>
+  <form id="ai-form" autocomplete="off"><input id="ai-in" placeholder="e.g. earbuds under $50" aria-label="Ask the assistant"><button>Send</button></form>
+</div>
+
+<script>
+(function(){
+"use strict";
+function safe(fn){try{fn()}catch(e){console.warn("[upgrade]",e)}}
+
+/* 1) Image de fond. Pour utiliser TA photo : mets son lien https dans BG_URL */
+safe(function(){
+  var BG_URL="";   // ex: "https://.../mon-image.jpg" (laisser vide = image générée)
+  var el=document.getElementById("bgimg");
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><defs><radialGradient id="a" cx="30%" cy="25%" r="70%"><stop offset="0" stop-color="#1d3a8a" stop-opacity=".9"/><stop offset="1" stop-color="#05060d" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="80%" cy="70%" r="60%"><stop offset="0" stop-color="#5b2bb5" stop-opacity=".8"/><stop offset="1" stop-color="#05060d" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="#05060d"/><rect width="1600" height="1000" fill="url(#a)"/><rect width="1600" height="1000" fill="url(#b)"/><g fill="none" stroke="#5cf0ff" stroke-opacity=".22" stroke-width="1.5"><path d="M0 220h380l60 60h340l50-50h420"/><path d="M0 520h260l80-80h300l70 70h500l90-90h300"/><path d="M0 800h520l60-60h380l70 70h570"/><path d="M380 0v180l70 70v290M900 0v140l60 60v340l-80 80v380M1300 0v260l-70 70v360l90 90v220"/></g><g fill="#5cf0ff" fill-opacity=".55"><circle cx="440" cy="280" r="5"/><circle cx="780" cy="280" r="5"/><circle cx="340" cy="440" r="5"/><circle cx="960" cy="200" r="5"/><circle cx="1230" cy="330" r="5"/><circle cx="580" cy="740" r="5"/><circle cx="1320" cy="810" r="5"/></g></svg>';
+  var url=/^https:\/\//.test(BG_URL)?BG_URL:'data:image/svg+xml,'+encodeURIComponent(svg);
+  el.style.backgroundImage='url("'+url+'")';
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    addEventListener("scroll",function(){el.style.transform="translateY("+(scrollY*-.05)+"px) scale(1.08)"},{passive:true});
+});
+
+/* 2) Lueur sur cartes/panneaux + ondulation boutons */
+safe(function(){
+  document.addEventListener("pointermove",function(e){
+    var c=e.target.closest&&e.target.closest(".card,.panel");if(!c)return;
+    var r=c.getBoundingClientRect();c.style.setProperty("--sx",(e.clientX-r.left)+"px");c.style.setProperty("--sy",(e.clientY-r.top)+"px");
+  },{passive:true});
+  document.addEventListener("pointerdown",function(e){
+    var b=e.target.closest&&e.target.closest(".btn,.add");if(!b)return;
+    var r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height);
+    s.className="rp";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
+    b.appendChild(s);setTimeout(function(){s.remove()},650);
+  });
+});
+
+/* 3) Paiement : bouton "Retry" si PayPal ne charge pas + protection hors-ligne */
+safe(function(){
+  var msg=document.getElementById("coMsg");if(!msg)return;
+  var rb=document.createElement("button");rb.id="retryPay";rb.className="btn ghost";rb.type="button";rb.textContent="Reload PayPal";
+  msg.parentNode.insertBefore(rb,msg.nextSibling);
+  rb.addEventListener("click",function(){
+    if(!navigator.onLine){toast("You appear to be offline.");return}
+    rb.style.display="none";msg.textContent="";
+    try{var old=document.getElementById("paypal-box");old.innerHTML="";sdkPromise=null;rendered=false;renderCheckout()}catch(e){location.reload()}
+  });
+  new MutationObserver(function(){
+    rb.style.display=/could not be loaded|problem|unavailable/i.test(msg.textContent)?"inline-block":"none";
+  }).observe(msg,{childList:true,characterData:true,subtree:true});
+  addEventListener("offline",function(){toast("Connection lost. Your cart is saved.")});
+  addEventListener("online",function(){toast("Back online.")});
+  addEventListener("beforeunload",function(ev){
+    var co=document.getElementById("checkout");
+    if(co&&co.classList.contains("active")&&document.getElementById("paypal-box").classList.contains("locked")&&/Confirming/.test(msg.textContent)){ev.preventDefault();ev.returnValue=""}
+  });
+});
+
+/* 4) Assistant intelligent (recherche en langage naturel, sans API) */
+safe(function(){
+  var fab=document.getElementById("ai-fab"),box=document.getElementById("ai-box"),log=document.getElementById("ai-log"),form=document.getElementById("ai-form"),inp=document.getElementById("ai-in");
+  var STOP="the a an for and with under over less than more below above max min me you show find want need looking some any best cheap pour des les une avec moins plus que sous cherche veux besoin je un de du la le et".split(" ");
+  function add(cls,html){var d=document.createElement("div");d.className="ai-m "+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function open(v){box.classList.toggle("open",v);if(v){if(!log.children.length)add("bot","Hi! Tell me what you're looking for, for example <b>earbuds under $50</b> or <b>fast charger</b>.");setTimeout(function(){inp.focus()},50)}}
+  fab.addEventListener("click",function(){open(!box.classList.contains("open"))});
+  document.getElementById("ai-x").addEventListener("click",function(){open(false)});
+  function find(q){
+    q=q.toLowerCase();var m=q.match(/(\d+(?:[.,]\d+)?)/),max=m?parseFloat(m[1].replace(",",".")):null;
+    var cheap=/cheap|budget|pas cher|lowest/.test(q);
+    var words=q.replace(/[^a-z0-9àâçéèêëîïôûùü ]/g," ").split(/\s+/).filter(function(w){return w.length>2&&STOP.indexOf(w)<0&&!/^\d/.test(w)});
+    var list=(window.products||products||[]).filter(function(p){return Number(p.stock)>0});
+    var sc=list.map(function(p){var t=(p.name+" "+(p.description||"")+" "+(p.category||"")).toLowerCase(),s=0;
+      words.forEach(function(w){if(t.indexOf(w.replace(/s$/,""))>-1)s+=(String(p.name).toLowerCase().indexOf(w.replace(/s$/,""))>-1?3:1)});
+      return{p:p,s:s}});
+    sc=sc.filter(function(x){return(!words.length||x.s>0)&&(max===null||Number(x.p.price)<=max)});
+    sc.sort(function(a,b){return cheap?a.p.price-b.p.price:b.s-a.s||a.p.price-b.p.price});
+    return sc.slice(0,4).map(function(x){return x.p});
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();var q=inp.value.trim();if(!q)return;
+    add("me",esc(q));inp.value="";
+    var r=find(q);
+    if(!r.length){add("bot","I couldn't find a match. Try another keyword or a higher budget, or browse the <a style='color:var(--cyan);cursor:pointer' id='ai-shop'>full catalog</a>.");var l=document.getElementById("ai-shop");if(l)l.onclick=function(){open(false);go("shop")};return}
+    var d=add("bot","Here "+(r.length>1?"are my top picks":"is my top pick")+":");
+    r.forEach(function(p){
+      var im=(typeof photos==="function"?photos(p)[0]:"")||"",row=document.createElement("div");row.className="ai-p";
+      row.innerHTML=(im?'<img src="'+esc(im)+'" alt="">':"")+"<div><b>"+esc(p.name)+"</b>"+money(p.price)+"</div>";
+      var v=document.createElement("button");v.textContent="View";v.onclick=function(){open(false);openProduct(p.id)};
+      var a=document.createElement("button");a.textContent="Add";a.onclick=function(){addCart(p.id)};
+      row.appendChild(v);row.appendChild(a);log.appendChild(row);
+    });
+    log.scrollTop=log.scrollHeight;
+  });
+});
+})();
+</script>
+
 </body>
 </html>
