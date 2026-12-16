@@ -315,7 +315,7 @@ section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{gri
 const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
 const PAYPAL_CLIENT_ID="COLLE_ICI_TON_PAYPAL_CLIENT_ID";   // clé PUBLIQUE (Client ID) PayPal
-const FN="paypal-checkout";                                // nom de la fonction Supabase
+const FN="create-chekout";
 const STORE={legalName:"MAISON TECH LLC",email:"support@example.com",address:"Your business address, City, ST 00000, USA",state:"Delaware",pMin:1,pMax:3,sMin:7,sMax:15,ret:30};
 const SHIP=5.99,FREE=75;   // identiques à la fonction
 
@@ -441,7 +441,7 @@ function loadSdk(){
   if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((ok,ko)=>{
     const s=document.createElement("script");
-    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture&disable-funding=card,credit,paylater,venmo`;
+    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture&enable-funding=card
     s.onload=ok;s.onerror=()=>{sdkPromise=null;ko(new Error("PayPal could not be loaded."))};document.head.appendChild(s);
   });
   return sdkPromise;
