@@ -530,7 +530,7 @@ async function fnCall(body){
       }
     }catch(parseError){console.warn("Could not read Edge Function error response",parseError)}
     console.error("Supabase checkout error:",{status,message:error.message,detail});
-    if(status===404)throw new Error("Fonction de paiement introuvable. Déploie dans Supabase une Edge Function nommée create-checkout (ou conserve l'ancien nom create-chekout).");
+    if(status===404)throw new Error("Fonction de paiement introuvable. Déploie dans Supabase une Edge Function nommée create-checkout (ou conserve l'ancien nom create-checkout).");
     if(status===401||status===403)throw new Error("Accès refusé par Supabase. Vérifie les paramètres d'authentification de la fonction.");
     if(status===500)throw new Error("La fonction de paiement Supabase a rencontré une erreur interne. Ouvre Edge Functions → Logs pour voir la cause.");
     throw new Error(detail||error.message||"Le service de paiement est temporairement indisponible.");
