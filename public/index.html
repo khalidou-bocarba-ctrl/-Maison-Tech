@@ -314,9 +314,9 @@ section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{gri
 /* ============ CONFIGURATION ============ */
 const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
-const PAYPAL_CLIENT_ID="COLLE_ICI_TON_PAYPAL_CLIENT_ID";   // clé PUBLIQUE (Client ID) PayPal
+const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";   // clé PUBLIQUE (Client ID) PayPal LIVE
 const FN="create-chekout";
-const STORE={legalName:"MAISON TECH LLC",email:"support@example.com",address:"Your business address, City, ST 00000, USA",state:"Delaware",pMin:1,pMax:3,sMin:7,sMax:15,ret:30};
+const STORE={legalName:"MAISON TECH",email:"Khalidou-Bocar.ba@ism.esu.sn",address:"Gt53-bis, Dakar/Gt/Boghe 57436, Senegal",state:"Senegal",pMin:1,pMax:3,sMin:7,sMax:15,ret:30};
 const SHIP=5.99,FREE=75;   // identiques à la fonction
 
 if(!window.supabase){document.body.innerHTML="<p style='padding:30px'>Unable to load the store. Check your connection and reload.</p>";throw 0}
@@ -491,14 +491,10 @@ function loadSdk(){
   if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((ok,ko)=>{
     const s=document.createElement("script");
-   s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";)}&currency=USD&intent=capture&enable-funding=card`;
-
-s.onload = ok;
-s.onerror = () => {
-  sdkPromise = null;
-  ko(new Error("PayPal could not be loaded."));
-};
-document.head.appendChild(s);
+    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&components=buttons&currency=USD&intent=capture&enable-funding=card`;
+    s.onload=ok;
+    s.onerror=()=>{sdkPromise=null;ko(new Error("PayPal could not be loaded."))};
+    document.head.appendChild(s);
   });
   return sdkPromise;
 }
@@ -514,7 +510,7 @@ async function renderCheckout(){
   $("coMsg").textContent="";lockPay();
   if(rendered)return;
   const box=$("paypal-box");
-  if(const const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";.startsWith("COLLE")){$("coMsg").textContent="PayPal is not configured yet (Client ID missing).";return}
+  if(PAYPAL_CLIENT_ID.startsWith("COLLE")){$("coMsg").textContent="PayPal is not configured yet (Client ID missing).";return}
   try{
     await loadSdk();
     window.paypal.Buttons({
@@ -566,12 +562,12 @@ async function trackOrder(){
 /* ============ PAGES LÉGALES & FAQ ============ */
 function legal(k){
   const S=STORE,m=`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`,sec=(t,p)=>`<h2>${t}</h2><p>${p}</p>`;
-  const up=`<p style="font-size:12px;color:var(--mut)">Last updated: ${new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</p>`;
+  const up=`<p style="font-size:12px;color:var(--mut)">Last updated: December 16, 2026</p>`;
   const H=t=>`<h1 class="display" style="font-size:40px;letter-spacing:-1.5px;margin-bottom:6px">${t}</h1>${up}`;
   if(k==="shipping")return H("Shipping Policy")+sec("Where we ship","We currently ship to addresses in the United States only.")+sec("Processing time",`Orders are processed in ${S.pMin}–${S.pMax} business days after payment is confirmed.`)+sec("Delivery time",`Many products ship from partner warehouses, inside or outside the United States. Once shipped, estimated delivery is ${S.sMin}–${S.sMax} business days. These are estimates, not guarantees.`)+sec("Shipping rates",`Standard shipping is ${money(SHIP)}. Orders of ${money(FREE)} or more ship free. The exact amount is shown before you pay.`)+sec("Tracking","When your order ships, a tracking number is added. Use the Track order page with your order number and PayPal email.")+sec("Shipping address","Your shipping address is taken from your PayPal account. Check it in PayPal before paying. We cannot change it once an order has shipped.")+sec("Lost or damaged packages",`If your package has not arrived ${S.sMax+5} business days after shipping, or arrives damaged, email ${m} with your order number and we will send a replacement or refund.`);
   if(k==="returns")return H("Returns &amp; Refunds")+sec(`${S.ret}-day returns`,`You may request a return within ${S.ret} days of delivery. Items must be unused and in original packaging.`)+sec("How to start",`Email ${m} with your order number and the reason. We reply with instructions and a return address. Please do not send items back before contacting us.`)+sec("Refunds","Once we receive and inspect your return, we refund the item price to your PayPal account. Original shipping fees are not refunded unless the return is due to our error.")+sec("Return shipping","You pay return shipping, unless the item arrived damaged, defective or incorrect.")+sec("Damaged or wrong items",`Contact us within 7 days of delivery at ${m} with photos. We send a replacement or a refund.`)+sec("Cancellations","You can ask us to cancel an order before it ships.");
   if(k==="privacy")return H("Privacy Policy")+`<p>This policy explains how ${esc(S.legalName)} collects and uses personal information on this website.</p>`+sec("What we collect","Order information (name, PayPal email, phone, shipping address, items bought) and messages you email us. Your cart and favorites stay in your browser's local storage.")+sec("Payments","Payments are processed by PayPal. Your PayPal login and card details are never received or stored by us.")+sec("How we use it","To process and deliver orders, send updates, provide support, handle returns, prevent fraud and meet legal and tax obligations.")+sec("Who we share it with","Service providers needed to fulfill your order: PayPal, hosting and database, suppliers and carriers. We do not sell personal information.")+sec("Your rights",`Depending on where you live (for example California), you may request access, correction or deletion of your data. Email ${m}.`)+sec("Children","The store is not directed to children under 13.")+sec("Contact",`${esc(S.legalName)}<br>${esc(S.address)}<br>${m}`);
-  return H("Terms of Service")+`<p>These terms govern your use of this website and purchases from ${esc(S.legalName)}. By placing an order you agree to them.</p>`+sec("Orders","We may accept or decline any order (out of stock, pricing error, suspected fraud). If we decline after payment, you are refunded in full.")+sec("Prices and payment","Prices are in U.S. dollars. Shipping is shown before you pay. Payment is processed by PayPal at purchase.")+sec("Shipping and returns","Governed by our Shipping Policy and Return Policy, incorporated into these terms.")+sec("Product information","We try to describe products accurately, but colors and specifications may vary slightly.")+sec("Liability","To the extent permitted by law, our liability for any claim relating to an order is limited to the amount you paid for it. Nothing here limits your rights under applicable consumer law.")+sec("Governing law",`These terms are governed by the laws of the State of ${esc(S.state)}.`)+sec("Contact",`${esc(S.legalName)}<br>${esc(S.address)}<br>${m}`);
+  return H("Terms of Service")+`<p>These terms govern your use of this website and purchases from ${esc(S.legalName)}. By placing an order you agree to them.</p>`+sec("Orders","We may accept or decline any order (out of stock, pricing error, suspected fraud). If we decline after payment, you are refunded in full.")+sec("Prices and payment","Prices are in U.S. dollars. Shipping is shown before you pay. Payment is processed by PayPal at purchase.")+sec("Shipping and returns","Governed by our Shipping Policy and Return Policy, incorporated into these terms.")+sec("Product information","We try to describe products accurately, but colors and specifications may vary slightly.")+sec("Liability","To the extent permitted by law, our liability for any claim relating to an order is limited to the amount you paid for it. Nothing here limits your rights under applicable consumer law.")+sec("Governing law",`These terms are governed by the laws of ${esc(S.state)}.`)+sec("Contact",`${esc(S.legalName)}<br>${esc(S.address)}<br>${m}`);
 }
 function renderFaq(){
   const S=STORE;
@@ -624,7 +620,7 @@ $("cMail").href="mailto:"+STORE.email;$("cMail").textContent=STORE.email;$("cAdd
 try{if(!localStorage.getItem("mt_ck"))$("ck").hidden=false}catch{}
 count();counters();reveal();loadProducts();
 </script>
-<!-- ====== MAISON TECH UPGRADE : à coller juste AVANT </body> (après ton </script> existant) ====== -->
+<!-- ====== MAISON TECH UPGRADE ====== -->
 <style>
 /* Fond image sombre (généré, aucune dépendance externe) */
 .bgimg{position:fixed;inset:0;z-index:-3;background:#05060d center/cover no-repeat;transform:scale(1.08);will-change:transform}
