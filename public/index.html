@@ -568,5 +568,142 @@ $("cMail").href="mailto:"+STORE.email;$("cMail").textContent=STORE.email;$("cAdd
 try{if(!localStorage.getItem("mt_ck"))$("ck").hidden=false}catch{}
 count();counters();reveal();loadProducts();
 </script>
+<!-- ====== MAISON TECH UPGRADE : à coller juste AVANT </body> (après ton </script> existant) ====== -->
+<style>
+/* Fond image sombre (généré, aucune dépendance externe) */
+.bgimg{position:fixed;inset:0;z-index:-3;background:#05060d center/cover no-repeat;transform:scale(1.08);will-change:transform}
+.bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,13,.55),rgba(5,6,13,.88) 70%,#05060d)}
+.aurora i{opacity:.28!important}
+/* Lueur qui suit le curseur sur les cartes */
+.card:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(92,240,255,.16),transparent 65%)}
+.card:hover:after,.panel:hover:after{opacity:1}
+.panel{position:relative;overflow:hidden}
+/* Ondulation sur les boutons */
+.btn .rp,.add .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+.add{position:relative;overflow:hidden}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+/* Titres : apparition fluide */
+.head h2,.ph1 h1{background:linear-gradient(95deg,#fff,#b9c8ff 60%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart-bump{animation:pop .45s}
+/* Assistant intelligent */
+#ai-fab{position:fixed;z-index:95;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:1px solid rgba(160,190,255,.5);background:linear-gradient(135deg,#3a7bff,#a67bff);color:#fff;font-size:24px;box-shadow:0 10px 34px rgba(80,110,255,.55);animation:aibob 3.5s ease-in-out infinite}
+@keyframes aibob{50%{transform:translateY(-6px)}}
+#ai-box{position:fixed;z-index:96;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));max-height:70vh;display:none;flex-direction:column;border-radius:20px;border:1px solid rgba(92,240,255,.35);background:rgba(8,12,28,.97);backdrop-filter:blur(20px);box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+#ai-box.open{display:flex;animation:pg .35s}
+#ai-box header{position:static;height:auto;padding:14px 16px;font:600 14px Sora;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;background:none;backdrop-filter:none}
+#ai-log{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.ai-m{padding:10px 13px;border-radius:14px;max-width:88%;line-height:1.5}
+.ai-m.bot{background:rgba(79,124,255,.16);border:1px solid var(--line)}
+.ai-m.me{align-self:flex-end;background:linear-gradient(110deg,#3a7bff,#7d52f4)}
+.ai-p{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:rgba(14,22,50,.7)}
+.ai-p img{width:44px;height:44px;border-radius:8px;object-fit:cover}.ai-p div{flex:1;min-width:0;font-size:12px}
+.ai-p b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-p button{padding:7px 10px;border-radius:9px;border:1px solid rgba(98,160,255,.45);background:rgba(72,126,255,.2);font-size:11px}
+#ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#ai-form input{flex:1;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,24,.9);font-size:16px}
+#ai-form button{padding:0 16px;border-radius:12px;border:0;background:linear-gradient(110deg,#3a7bff,#7d52f4);font-weight:600}
+#retryPay{display:none;margin-top:10px}
+@media(max-width:650px){#ai-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#ai-box{bottom:calc(154px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){#ai-fab{animation:none}.bgimg{transform:none}}
+</style>
+
+<div class="bgimg" id="bgimg"></div>
+<button id="ai-fab" aria-label="Open shopping assistant">✦</button>
+<div id="ai-box" role="dialog" aria-label="Shopping assistant">
+  <header><span>✦ MAISON assistant</span><button class="link" id="ai-x" aria-label="Close">✕</button></header>
+  <div id="ai-log"></div>
+  <form id="ai-form" autocomplete="off"><input id="ai-in" placeholder="e.g. earbuds under $50" aria-label="Ask the assistant"><button>Send</button></form>
+</div>
+
+<script>
+(function(){
+"use strict";
+function safe(fn){try{fn()}catch(e){console.warn("[upgrade]",e)}}
+
+/* 1) Image de fond. Pour utiliser TA photo : mets son lien https dans BG_URL */
+safe(function(){
+  var BG_URL="";   // ex: "https://.../mon-image.jpg" (laisser vide = image générée)
+  var el=document.getElementById("bgimg");
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><defs><radialGradient id="a" cx="30%" cy="25%" r="70%"><stop offset="0" stop-color="#1d3a8a" stop-opacity=".9"/><stop offset="1" stop-color="#05060d" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="80%" cy="70%" r="60%"><stop offset="0" stop-color="#5b2bb5" stop-opacity=".8"/><stop offset="1" stop-color="#05060d" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="#05060d"/><rect width="1600" height="1000" fill="url(#a)"/><rect width="1600" height="1000" fill="url(#b)"/><g fill="none" stroke="#5cf0ff" stroke-opacity=".22" stroke-width="1.5"><path d="M0 220h380l60 60h340l50-50h420"/><path d="M0 520h260l80-80h300l70 70h500l90-90h300"/><path d="M0 800h520l60-60h380l70 70h570"/><path d="M380 0v180l70 70v290M900 0v140l60 60v340l-80 80v380M1300 0v260l-70 70v360l90 90v220"/></g><g fill="#5cf0ff" fill-opacity=".55"><circle cx="440" cy="280" r="5"/><circle cx="780" cy="280" r="5"/><circle cx="340" cy="440" r="5"/><circle cx="960" cy="200" r="5"/><circle cx="1230" cy="330" r="5"/><circle cx="580" cy="740" r="5"/><circle cx="1320" cy="810" r="5"/></g></svg>';
+  var url=/^https:\/\//.test(BG_URL)?BG_URL:'data:image/svg+xml,'+encodeURIComponent(svg);
+  el.style.backgroundImage='url("'+url+'")';
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    addEventListener("scroll",function(){el.style.transform="translateY("+(scrollY*-.05)+"px) scale(1.08)"},{passive:true});
+});
+
+/* 2) Lueur sur cartes/panneaux + ondulation boutons */
+safe(function(){
+  document.addEventListener("pointermove",function(e){
+    var c=e.target.closest&&e.target.closest(".card,.panel");if(!c)return;
+    var r=c.getBoundingClientRect();c.style.setProperty("--sx",(e.clientX-r.left)+"px");c.style.setProperty("--sy",(e.clientY-r.top)+"px");
+  },{passive:true});
+  document.addEventListener("pointerdown",function(e){
+    var b=e.target.closest&&e.target.closest(".btn,.add");if(!b)return;
+    var r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height);
+    s.className="rp";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
+    b.appendChild(s);setTimeout(function(){s.remove()},650);
+  });
+});
+
+/* 3) Paiement : bouton "Retry" si PayPal ne charge pas + protection hors-ligne */
+safe(function(){
+  var msg=document.getElementById("coMsg");if(!msg)return;
+  var rb=document.createElement("button");rb.id="retryPay";rb.className="btn ghost";rb.type="button";rb.textContent="Reload PayPal";
+  msg.parentNode.insertBefore(rb,msg.nextSibling);
+  rb.addEventListener("click",function(){
+    if(!navigator.onLine){toast("You appear to be offline.");return}
+    rb.style.display="none";msg.textContent="";
+    try{var old=document.getElementById("paypal-box");old.innerHTML="";sdkPromise=null;rendered=false;renderCheckout()}catch(e){location.reload()}
+  });
+  new MutationObserver(function(){
+    rb.style.display=/could not be loaded|problem|unavailable/i.test(msg.textContent)?"inline-block":"none";
+  }).observe(msg,{childList:true,characterData:true,subtree:true});
+  addEventListener("offline",function(){toast("Connection lost. Your cart is saved.")});
+  addEventListener("online",function(){toast("Back online.")});
+  addEventListener("beforeunload",function(ev){
+    var co=document.getElementById("checkout");
+    if(co&&co.classList.contains("active")&&document.getElementById("paypal-box").classList.contains("locked")&&/Confirming/.test(msg.textContent)){ev.preventDefault();ev.returnValue=""}
+  });
+});
+
+/* 4) Assistant intelligent (recherche en langage naturel, sans API) */
+safe(function(){
+  var fab=document.getElementById("ai-fab"),box=document.getElementById("ai-box"),log=document.getElementById("ai-log"),form=document.getElementById("ai-form"),inp=document.getElementById("ai-in");
+  var STOP="the a an for and with under over less than more below above max min me you show find want need looking some any best cheap pour des les une avec moins plus que sous cherche veux besoin je un de du la le et".split(" ");
+  function add(cls,html){var d=document.createElement("div");d.className="ai-m "+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function open(v){box.classList.toggle("open",v);if(v){if(!log.children.length)add("bot","Hi! Tell me what you're looking for, for example <b>earbuds under $50</b> or <b>fast charger</b>.");setTimeout(function(){inp.focus()},50)}}
+  fab.addEventListener("click",function(){open(!box.classList.contains("open"))});
+  document.getElementById("ai-x").addEventListener("click",function(){open(false)});
+  function find(q){
+    q=q.toLowerCase();var m=q.match(/(\d+(?:[.,]\d+)?)/),max=m?parseFloat(m[1].replace(",",".")):null;
+    var cheap=/cheap|budget|pas cher|lowest/.test(q);
+    var words=q.replace(/[^a-z0-9àâçéèêëîïôûùü ]/g," ").split(/\s+/).filter(function(w){return w.length>2&&STOP.indexOf(w)<0&&!/^\d/.test(w)});
+    var list=(window.products||products||[]).filter(function(p){return Number(p.stock)>0});
+    var sc=list.map(function(p){var t=(p.name+" "+(p.description||"")+" "+(p.category||"")).toLowerCase(),s=0;
+      words.forEach(function(w){if(t.indexOf(w.replace(/s$/,""))>-1)s+=(String(p.name).toLowerCase().indexOf(w.replace(/s$/,""))>-1?3:1)});
+      return{p:p,s:s}});
+    sc=sc.filter(function(x){return(!words.length||x.s>0)&&(max===null||Number(x.p.price)<=max)});
+    sc.sort(function(a,b){return cheap?a.p.price-b.p.price:b.s-a.s||a.p.price-b.p.price});
+    return sc.slice(0,4).map(function(x){return x.p});
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();var q=inp.value.trim();if(!q)return;
+    add("me",esc(q));inp.value="";
+    var r=find(q);
+    if(!r.length){add("bot","I couldn't find a match. Try another keyword or a higher budget, or browse the <a style='color:var(--cyan);cursor:pointer' id='ai-shop'>full catalog</a>.");var l=document.getElementById("ai-shop");if(l)l.onclick=function(){open(false);go("shop")};return}
+    var d=add("bot","Here "+(r.length>1?"are my top picks":"is my top pick")+":");
+    r.forEach(function(p){
+      var im=(typeof photos==="function"?photos(p)[0]:"")||"",row=document.createElement("div");row.className="ai-p";
+      row.innerHTML=(im?'<img src="'+esc(im)+'" alt="">':"")+"<div><b>"+esc(p.name)+"</b>"+money(p.price)+"</div>";
+      var v=document.createElement("button");v.textContent="View";v.onclick=function(){open(false);openProduct(p.id)};
+      var a=document.createElement("button");a.textContent="Add";a.onclick=function(){addCart(p.id)};
+      row.appendChild(v);row.appendChild(a);log.appendChild(row);
+    });
+    log.scrollTop=log.scrollHeight;
+  });
+});
+})();
+</script>
+
 </body>
 </html>
