@@ -155,7 +155,8 @@ footer p,footer a{font-size:12px;color:var(--mut);line-height:2.1;display:block;
 .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--mut);font-size:13px}
 .row.t{color:#fff;font:700 20px Sora;border-top:1px solid var(--line);margin-top:8px;padding-top:15px}
 .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--vio));transition:width .6s}
-.item{display:grid;grid-template-columns:80px minmax(0,1fr) auto 80px 34px;gap:14px;align-items:center;min-width:0;padding:13px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:rgba(14,22,50,.7);animation:pg .4s}.item>*{min-width:0}.item .lt{white-space:nowrap;font-variant-numeric:tabular-nums}.item .qty{white-space:nowrap}
+.item{display:grid;grid-template-columns:80px minmax(0,1fr) auto 80px 34px;gap:14px;align-items:center;min-width:0;padding:13px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:rgba(14,22,50,.7)}
+.item>*{min-width:0}.item .lt{white-space:nowrap;font-variant-numeric:tabular-nums}.item .qty{white-space:nowrap}
 .th{width:80px;height:80px;border-radius:13px;overflow:hidden;background:#10193a;display:grid;place-items:center;font:700 20px Sora;color:#9cc4ff}.th img{width:100%;height:100%;object-fit:cover}
 .item strong{font:600 14px Sora;display:block}.item small{color:var(--mut)}
 .qty{display:flex;align-items:center;gap:9px}.qty button,.x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05)}.x{border-radius:50%;color:#ff9eae}
@@ -198,6 +199,145 @@ section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{gri
 </style>
 </head>
 <body>
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="brand" href="#" onclick="go('home');return false">MAISON <span>TECH</span></a><p style="max-width:250px;margin-top:14px">Technology without limits. Smart accessories selected for modern everyday life.</p></div>
+<div><h4>EXPLORE</h4><a onclick="go('shop')">Shop</a><a onclick="go('about')">Our story</a><a onclick="go('faq')">FAQ</a></div>
+<div><h4>HELP</h4><a onclick="go('track')">Track order</a><a onclick="go('contact')">Contact</a><a onclick="go('returns')">Returns</a></div>
+<div><h4>INFORMATION</h4><a onclick="go('shipping')">Shipping policy</a><a onclick="go('privacy')">Privacy policy</a><a onclick="go('terms')">Terms</a></div>
+</div>
+<div class="fb">© <span id="year"></span> MAISON TECH. All rights reserved.</div>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="notice-ck" id="ck" hidden>
+<span>We use essential browser storage to remember your cart and preferences.</span>
+<button class="btn ghost" onclick="closeCk()">OK</button>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+
+const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
+const SUPABASE_KEY="YOUR_SUPABASE_PUBLISHABLE_KEY";
+const PAYPAL_CLIENT_ID="YOUR_PAYPAL_SANDBOX_CLIENT_ID";
+const FN="create-checkout";
+const FN_LEGACY="create-chekout";
+
+const STORE={
+  legalName:"MAISON TECH",
+  email:"YOUR_STORE_EMAIL",
+  address:"YOUR_BUSINESS_ADDRESS",
+  state:"Senegal",
+  pMin:1,
+  pMax:3,
+  sMin:7,
+  sMax:15,
+  ret:30
+};
+
+const SHIP=5.99,FREE=75;
+
+if(!window.supabase)throw new Error("Supabase SDK could not be loaded.");
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function money(v){
+  return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(v)||0);
+}
+function rd(k,f){
+  try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}
+}
+function wr(k,v){
+  try{localStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn(e)}
+}
+function safeImg(u){
+  if(typeof u!=="string")return "";
+  try{
+    const x=new URL(u,location.href);
+    return ["https:","http:"].includes(x.protocol)?x.href:"";
+  }catch{return ""}
+}
+function photos(p){
+  const a=Array.isArray(p.image_urls)?p.image_urls:[];
+  const all=[p.image_url,...a].map(safeImg).filter(Boolean);
+  return [...new Set(all)];
+}
+function qid(v){return encodeURIComponent(String(v))}
+function toast(s){
+  const t=$("toast");t.textContent=s;t.classList.add("show");
+  clearTimeout(window.mtToastTimer);
+  window.mtToastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+let products=[];
+let favs=rd("mt_fav",[]);
+let cart=rd("mt_cart",[]);
+
+function go(id){
+  if(!$("".concat(id)))return;
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $(id).classList.add("active");
+  document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+  $("links").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="cart"){renderCart()}
+  if(id==="checkout"){renderCheckout()}
+  if(id==="favorites"){renderFav()}
+  if(id==="faq"){renderFaq()}
+}
+
+const LEGAL={
+shipping:`
+<h1>Shipping policy</h1>
+<h2>Processing</h2>
+<p>Orders are normally processed within ${STORE.pMin}–${STORE.pMax} business days.</p>
+<h2>Delivery</h2>
+<p>Estimated delivery is ${STORE.sMin}–${STORE.sMax} business days after dispatch. Delivery estimates are not guarantees and can vary by destination, carrier and customs processing.</p>
+<h2>Shipping fees</h2>
+<p>Standard shipping costs ${money(SHIP)}. Shipping is free on orders of ${money(FREE)} or more.</p>
+<h2>Tracking</h2>
+<p>Once your order ships, use the tracking page and your order number to follow its progress.</p>
+`,
+returns:`
+<h1>Returns &amp; refunds</h1>
+<h2>Return window</h2>
+<p>You may request a return within ${STORE.ret} days after delivery.</p>
+<h2>How to request a return</h2>
+<p>Contact ${esc(STORE.email)} with your order number and a description of the issue. We will provide the next steps.</p>
+<h2>Refunds</h2>
+<p>Approved refunds are returned through the original payment method. Processing times depend on the payment provider.</p>
+`,
+privacy:`
+<h1>Privacy policy</h1>
+<h2>Information</h2>
+<p>We use the information required to process orders, provide customer support and help track deliveries.</p>
+<h2>Payments</h2>
+<p>PayPal handles payment details. This website does not receive or store your full card number or PayPal password.</p>
+<h2>Contact</h2>
+<p>For privacy questions, contact ${esc(STORE.email)}.</p>
+`,
+terms:`
+<h1>Terms &amp; conditions</h1>
+<h2>Orders</h2>
+<p>Product availability, prices and delivery estimates may change. An order is subject to confirmation and successful payment.</p>
+<h2>Product information</h2>
+<p>We aim to display accurate product descriptions and images. Minor differences may occur between product images and the item received.</p>
+<h2>Contact</h2>
+<p>Questions about these terms can be sent to ${esc(STORE.email)}.</p>
+`
+};
+
+Object.keys(LEGAL).forEach(k=>{
+  const target=$(k+"Box");
+  if(target)target.innerHTML=LEGAL[k];
+});
 <div id="bar"></div>
 <div class="aurora"><i></i><i></i><i></i></div><div class="grid-bg"></div><div id="glow"></div>
 
@@ -207,7 +347,7 @@ section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{gri
 <nav class="links" id="links">
 <button data-v="home" onclick="go('home')">Home</button><button data-v="shop" onclick="go('shop')">Shop</button><button data-v="track" onclick="go('track')">Track order</button><button data-v="faq" onclick="go('faq')">FAQ</button><button data-v="contact" onclick="go('contact')">Contact</button>
 </nav>
-<div class="acts"><button onclick="go('favorites')" aria-label="Favorites">♡<span class="badge" id="favN">0</span></button><button onclick="go('cart')">Cart<span class="badge" id="cartN">0</span></button><button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">☰</button></div>
+<div class="acts"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☼</button><button onclick="go('favorites')" aria-label="Favorites">♡<span class="badge" id="favN">0</span></button><button onclick="go('cart')">Cart<span class="badge" id="cartN">0</span></button><button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">☰</button></div>
 </div></header>
 
 <main>
@@ -297,137 +437,6 @@ section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{gri
 <section class="view" id="about"><div class="wrap"><div class="ph1"><h1>Technology<br><span class="grad">done differently.</span></h1></div><div class="panel" style="max-width:800px"><p style="color:#b3bfd5;line-height:2">MAISON TECH is a store dedicated to tech accessories. Many products ship directly from partner warehouses, so delivery takes a little longer than at a big-box retailer. We always show the estimated delivery time before you pay and give you a tracking link once your order ships.</p></div></div></section>
 <section class="view" id="contact"><div class="wrap"><div class="ph1"><h1>Contact us.</h1></div><div class="panel" style="max-width:600px"><p style="color:var(--mut)">Questions about an order, a product or a return? Email us with your order number. We usually reply within 1–2 business days.</p><p style="margin-top:18px;font-size:15px"><a id="cMail" style="color:var(--cyan)"></a></p><p style="font-size:12px;color:var(--mut);margin-top:10px" id="cAddr"></p></div></div></section>
 </main>
-
-<footer><div class="wrap">
-<div class="fg">
-<div><div class="brand">MAISON <span>TECH</span></div><p style="max-width:300px;margin-top:12px">Technology without limits. Smart accessories shipped across the United States.</p><p>Secure payments with PayPal.</p></div>
-<div><h4>SHOP</h4><a onclick="go('shop')">Catalog</a><a onclick="go('about')">Our story</a><a onclick="go('favorites')">Favorites</a></div>
-<div><h4>HELP</h4><a onclick="go('track')">Track order</a><a onclick="go('shipping')">Shipping</a><a onclick="go('returns')">Returns &amp; refunds</a><a onclick="go('faq')">FAQ</a><a onclick="go('contact')">Contact</a></div>
-<div><h4>LEGAL</h4><a onclick="go('privacy')">Privacy Policy</a><a onclick="go('terms')">Terms of Service</a></div>
-</div><div class="fb">© 2026 MAISON TECH. All rights reserved.</div></div></footer>
-
-<div id="toast" role="status"></div>
-<div class="notice-ck" id="ck" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a onclick="go('privacy')">Privacy Policy</a></span><button class="btn ghost" style="padding:9px 16px" onclick="closeCk()">OK</button></div>
-
-<script>
-"use strict";
-/* ============ CONFIGURATION ============ */
-const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
-const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
-const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";   // clé PUBLIQUE (Client ID) PayPal LIVE
-const FN="create-checkout";
-const FN_LEGACY="create-checkout";
-const STORE={legalName:"MAISON TECH",email:"Khalidou-Bocar.ba@ism.esu.sn",address:"Gt53-bis, Dakar/Gt/Boghe 57436, Senegal",state:"Senegal",pMin:1,pMax:3,sMin:7,sMax:15,ret:30};
-const SHIP=5.99,FREE=75;   // identiques à la fonction
-
-if(!window.supabase){document.body.innerHTML="<p style='padding:30px'>Unable to load the store. Check your connection and reload.</p>";throw 0}
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-/* ============ OUTILS ============ */
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-const money=v=>{const n=Number(v);return Number.isFinite(n)?n.toLocaleString("en-US",{style:"currency",currency:"USD"}):"$0.00"};
-const rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
-const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const safeImg=u=>{try{const p=new URL(u);return p.protocol==="https:"?p.href:""}catch{return""}};
-const photos=p=>[...new Set([...(Array.isArray(p?.image_urls)?p.image_urls:[]),p?.image_url].map(safeImg).filter(Boolean))].slice(0,8);
-const qid=id=>encodeURIComponent(id);
-let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2800)}
-
-let products=[],favs=rd("mt_fav",[]),cart=rd("mt_cart",[]);
-
-/* ============ NAVIGATION ============ */
-const LEGAL=["shipping","returns","privacy","terms"];
-function go(id){
-  const page=$(id);if(!page)return;
-  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-  page.classList.add("active");$("links").classList.remove("open");
-  document.querySelectorAll(".links button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
-  window.scrollTo({top:0});
-  if(id==="shop")renderShop();if(id==="favorites")renderFav();if(id==="cart")renderCart();
-  if(id==="checkout")renderCheckout();if(id==="faq")renderFaq();if(LEGAL.includes(id))$(id+"Box").innerHTML=legal(id);
-  reveal();
-}
-
-/* ============ PRODUITS ============ */
-
-function card(p){
-  const id = qid(p.id);
-  const on = favs.includes(p.id);
-  const ph = photos(p)[0];
-
-  const demo = String(p.description || "")
-    .startsWith("Demo listing.");
-
-  const available = Number(p.stock) > 0;
-
-  return `
-  <article class="card rv" data-tilt>
-
-    <div class="pv"
-      role="button"
-      tabindex="0"
-      onclick="openProduct(decodeURIComponent('${id}'))"
-      onkeydown="if(event.key==='Enter')openProduct(decodeURIComponent('${id}'))">
-
-      ${ph
-        ? `<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy">`
-        : '<div class="ph">MT</div>'}
-
-      <span class="tag">
-        ${demo ? "DEMO · " : ""}${esc(p.category || "Technology")}
-      </span>
-
-      <button class="fav ${on ? "on" : ""}"
-        aria-label="Favorite"
-        onclick="event.stopPropagation();toggleFav(decodeURIComponent('${id}'))">
-        ${on ? "♥" : "♡"}
-      </button>
-    </div>
-
-    <div class="pb">
-      <div class="pc">${esc(p.category || "MAISON TECH")}</div>
-
-      <div class="pn">${esc(p.name)}</div>
-
-      <div class="pd">
-        ${esc(p.description || "Discover this product in our collection.")}
-      </div>
-
-      <div class="pf">
-        <span class="pp">${money(p.price)}</span>
-
-        <button class="add"
-          ${available ? "" : "disabled"}
-          style="${available ? "" : "opacity:.55;cursor:not-allowed"}"
-          onclick="addCart(decodeURIComponent('${id}'))">
-
-          ${available ? "＋ Add" : "Coming soon"}
-
-        </button>
-      </div>
-    </div>
-
-  </article>`;
-}
-
-async function loadProducts(){
-  try{
-    const{data,error}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,stock,active").eq("active",true).order("created_at",{ascending:false});
-    if(error)throw error;
-    products=data||[];
-    $("homeP").innerHTML=products.length?products.slice(0,4).map(card).join(""):'<div class="empty">New products are coming soon.</div>';
-    const cats=[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))].sort();
-    $("cf").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
-    renderShop();renderFav();renderCart();count();reveal();
-  }catch(e){console.error(e);$("homeP").innerHTML='<div class="empty">The catalog is temporarily unavailable. Please try again in a moment.</div>'}
-}
-function renderShop(){
-  const s=$("q").value.toLowerCase().trim(),c=$("cf").value,o=$("sf").value;
-  let l=products.filter(p=>[p.name,p.description,p.category].join(" ").toLowerCase().includes(s)&&(!c||p.category===c));
-  if(o==="a")l.sort((a,b)=>a.price-b.price);if(o==="d")l.sort((a,b)=>b.price-a.price);if(o==="n")l.sort((a,b)=>String(a.name).localeCompare(b.name));
-  $("shopP").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No products match your search.</div>';reveal();
-}
 function cat(k){go("shop");const s=$("cf"),o=[...s.options].find(x=>x.value.toLowerCase().includes(k.toLowerCase()));s.value=o?o.value:"";renderShop()}
 
 function openProduct(id){
@@ -530,7 +539,7 @@ async function fnCall(body){
       }
     }catch(parseError){console.warn("Could not read Edge Function error response",parseError)}
     console.error("Supabase checkout error:",{status,message:error.message,detail});
-    if(status===404)throw new Error("Fonction de paiement introuvable. Déploie dans Supabase une Edge Function nommée create-checkout (ou conserve l'ancien nom create-checkout).");
+    if(status===404)throw new Error("Fonction de paiement introuvable. Déploie dans Supabase une Edge Function nommée create-checkout (ou conserve l'ancien nom create-chekout).");
     if(status===401||status===403)throw new Error("Accès refusé par Supabase. Vérifie les paramètres d'authentification de la fonction.");
     if(status===500)throw new Error("La fonction de paiement Supabase a rencontré une erreur interne. Ouvre Edge Functions → Logs pour voir la cause.");
     throw new Error(detail||error.message||"Le service de paiement est temporairement indisponible.");
@@ -540,24 +549,6 @@ async function fnCall(body){
   if(body.action==="create" && !data.id)throw new Error("La fonction Supabase n'a pas renvoyé l'identifiant PayPal attendu (id). Vérifie sa réponse JSON.");
   return data;
 }
-async function renderCheckout(){
-  const t=totals();if(!t.lines.length)return go("cart");
-  $("coSum").innerHTML=t.lines.map(({p,qty})=>`<div class="mini"><span>${qty} × ${esc(p.name)}</span><span>${money(p.price*qty)}</span></div>`).join("")+totalsHTML(t);
-  $("coMsg").textContent="";lockPay();
-  if(rendered)return;
-  const box=$("paypal-box");
-  if(PAYPAL_CLIENT_ID.startsWith("COLLE")){$("coMsg").textContent="PayPal is not configured yet (Client ID missing).";return}
-  try{
-    await loadSdk();
-    window.paypal.Buttons({
-      style:{layout:"vertical",color:"gold",shape:"pill",label:"paypal",height:50},
-      onClick:(d,a)=>{if(!$("agree").checked){$("coMsg").textContent="Please accept the Terms, Return Policy and Shipping Policy to continue.";return a.reject()}$("coMsg").textContent=""},
-      createOrder:async()=>{const r=await fnCall({action:"create",items:cart.map(i=>({id:i.id,qty:i.qty}))});return r.id},
-      onApprove:async d=>{
-        box.classList.add("locked");$("coMsg").style.color="#bfeaef";$("coMsg").textContent="Confirming your payment...";
-        try{const r=await fnCall({action:"capture",orderID:d.orderID});
-          cart=[];wr("mt_cart",cart);count();renderCart();loadProducts();$("coMsg").textContent="";showConfirm(r.reference)}
-        catch(e){$("coMsg").style.color="";$("coMsg").textContent=e.message;box.classList.remove("locked")}
       },
       onCancel:()=>{$("coMsg").style.color="";$("coMsg").textContent="Payment cancelled. Your cart is still here."},
       onError:e=>{console.error(e);$("coMsg").style.color="";$("coMsg").textContent=(e&&e.message&&!/popup|window/i.test(e.message)?e.message:"PayPal encountered a problem. Please try again.")}
@@ -722,42 +713,6 @@ count();counters();reveal();loadProducts();
   <div id="ai-log"></div>
   <form id="ai-form" autocomplete="off"><input id="ai-in" placeholder="e.g. earbuds under $50" aria-label="Ask the assistant"><button>Send</button></form>
 </div>
-
-<script>
-(function(){
-"use strict";
-function safe(fn){try{fn()}catch(e){console.warn("[upgrade]",e)}}
-
-/* 1) Image de fond. Pour utiliser TA photo : mets son lien https dans BG_URL */
-safe(function(){
-  var BG_URL="";   // ex: "https://.../mon-image.jpg" (laisser vide = image générée)
-  var el=document.getElementById("bgimg");
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><defs><radialGradient id="a" cx="30%" cy="25%" r="70%"><stop offset="0" stop-color="#1d3a8a" stop-opacity=".9"/><stop offset="1" stop-color="#05060d" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="80%" cy="70%" r="60%"><stop offset="0" stop-color="#5b2bb5" stop-opacity=".8"/><stop offset="1" stop-color="#05060d" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="#05060d"/><rect width="1600" height="1000" fill="url(#a)"/><rect width="1600" height="1000" fill="url(#b)"/><g fill="none" stroke="#5cf0ff" stroke-opacity=".22" stroke-width="1.5"><path d="M0 220h380l60 60h340l50-50h420"/><path d="M0 520h260l80-80h300l70 70h500l90-90h300"/><path d="M0 800h520l60-60h380l70 70h570"/><path d="M380 0v180l70 70v290M900 0v140l60 60v340l-80 80v380M1300 0v260l-70 70v360l90 90v220"/></g><g fill="#5cf0ff" fill-opacity=".55"><circle cx="440" cy="280" r="5"/><circle cx="780" cy="280" r="5"/><circle cx="340" cy="440" r="5"/><circle cx="960" cy="200" r="5"/><circle cx="1230" cy="330" r="5"/><circle cx="580" cy="740" r="5"/><circle cx="1320" cy="810" r="5"/></g></svg>';
-  var url=/^https:\/\//.test(BG_URL)?BG_URL:'data:image/svg+xml,'+encodeURIComponent(svg);
-  el.style.backgroundImage='url("'+url+'")';
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
-    addEventListener("scroll",function(){el.style.transform="translateY("+(scrollY*-.05)+"px) scale(1.08)"},{passive:true});
-});
-
-/* 2) Lueur sur cartes/panneaux + ondulation boutons */
-safe(function(){
-  document.addEventListener("pointermove",function(e){
-    var c=e.target.closest&&e.target.closest(".card,.panel");if(!c)return;
-    var r=c.getBoundingClientRect();c.style.setProperty("--sx",(e.clientX-r.left)+"px");c.style.setProperty("--sy",(e.clientY-r.top)+"px");
-  },{passive:true});
-  document.addEventListener("pointerdown",function(e){
-    var b=e.target.closest&&e.target.closest(".btn,.add");if(!b)return;
-    var r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height);
-    s.className="rp";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
-    b.appendChild(s);setTimeout(function(){s.remove()},650);
-  });
-});
-
-/* 3) Paiement : bouton "Retry" si PayPal ne charge pas + protection hors-ligne */
-safe(function(){
-  var msg=document.getElementById("coMsg");if(!msg)return;
-  var rb=document.createElement("button");rb.id="retryPay";rb.className="btn ghost";rb.type="button";rb.textContent="Reload PayPal";
-  msg.parentNode.insertBefore(rb,msg.nextSibling);
   rb.addEventListener("click",function(){
     if(!navigator.onLine){toast("You appear to be offline.");return}
     rb.style.display="none";msg.textContent="";
@@ -810,6 +765,92 @@ safe(function(){
     log.scrollTop=log.scrollHeight;
   });
 });
+})();
+</script>
+
+<style id="maison-theme-system">
+/* MAISON TECH — dual premium theme */
+.theme-toggle{width:38px;height:38px;border:1px solid var(--line)!important;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07)!important;font-size:19px!important;color:var(--ink)!important;transition:transform .25s,background .25s,border-color .25s}
+.theme-toggle:hover{transform:rotate(18deg) scale(1.06);border-color:var(--cyan)!important}
+body[data-theme="light"]{--bg:#f7f8fb;--ink:#171a22;--mut:#687080;--line:rgba(25,35,55,.13);--cyan:#2467d8;--blue:#356fe5;--vio:#7854c7;--pink:#bd5b9c;--glass:rgba(255,255,255,.78);background:#f7f8fb;color:#171a22}
+body[data-theme="light"] .aurora i{opacity:.10!important;filter:blur(125px)}
+body[data-theme="light"] .aurora i:nth-child(1){background:#8ab6ff}
+body[data-theme="light"] .aurora i:nth-child(2){background:#c8b4f4}
+body[data-theme="light"] .aurora i:nth-child(3){background:#a6e5e5}
+body[data-theme="light"] .grid-bg{opacity:.24;background-image:linear-gradient(rgba(45,70,110,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(45,70,110,.06) 1px,transparent 1px)}
+body[data-theme="light"] #glow{opacity:.16}
+body[data-theme="light"] .bgimg{opacity:.13}
+body[data-theme="light"] .bgimg:after{background:linear-gradient(180deg,rgba(247,248,251,.65),rgba(247,248,251,.94) 75%,#f7f8fb)}
+body[data-theme="light"] .announce{background:rgba(255,255,255,.82);color:#5d6675}
+body[data-theme="light"] header,body[data-theme="light"] header.shrink{background:rgba(255,255,255,.84);border-color:var(--line)}
+body[data-theme="light"] .links button,body[data-theme="light"] .acts button{color:#303746}
+body[data-theme="light"] .hero p.lead{color:#596273}
+body[data-theme="light"] .pill{background:rgba(36,103,216,.07);border-color:rgba(36,103,216,.22)}
+body[data-theme="light"] .ring{border-color:rgba(67,111,190,.22)}
+body[data-theme="light"] .ring:nth-child(1){box-shadow:0 0 70px rgba(80,120,190,.10),inset 0 0 50px rgba(80,120,190,.07)}
+body[data-theme="light"] .device{background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.8),transparent 45%),linear-gradient(145deg,#dce8fa,#a9bce0 55%,#c8b5e8);border-color:rgba(75,95,130,.28);box-shadow:0 35px 80px rgba(50,70,110,.18),0 0 55px rgba(80,120,190,.14),inset 0 1px 0 #fff}
+body[data-theme="light"] .device b{color:#fff;text-shadow:0 2px 25px rgba(35,70,130,.45)}
+body[data-theme="light"] .chip{background:rgba(255,255,255,.82);border-color:rgba(35,55,90,.12);color:#252c3a;box-shadow:0 10px 30px rgba(30,50,90,.08)}
+body[data-theme="light"] .trust{background:rgba(255,255,255,.82)}
+body[data-theme="light"] .cat,body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f0f3f8);border-color:rgba(25,45,80,.12);box-shadow:0 8px 28px rgba(30,45,75,.055)}
+body[data-theme="light"] .cat:hover,body[data-theme="light"] .card:hover{box-shadow:0 22px 48px rgba(30,55,100,.12)}
+body[data-theme="light"] .pv{background:radial-gradient(circle at 50% 45%,rgba(80,130,210,.12),transparent 60%),#edf1f7}
+body[data-theme="light"] .banner{background:radial-gradient(circle at 85% 25%,rgba(139,91,255,.12),transparent 42%),linear-gradient(100deg,#e8eef9,#f7f8fb);border-color:rgba(80,100,150,.18)}
+body[data-theme="light"] .banner p{color:#596273}
+body[data-theme="light"] .panel{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(241,244,249,.98));border-color:var(--line);box-shadow:0 12px 35px rgba(30,45,75,.06)}
+body[data-theme="light"] .item{background:rgba(255,255,255,.9);border-color:var(--line)}
+body[data-theme="light"] .field input,body[data-theme="light"] #ai-form input{background:#fff;color:#202633;border-color:rgba(25,45,80,.2)}
+body[data-theme="light"] .dimg{background:radial-gradient(circle,#edf2fa,#e4eaf4);border-color:var(--line)}
+body[data-theme="light"] .prose p,body[data-theme="light"] .prose li,body[data-theme="light"] details p{color:#596273}
+body[data-theme="light"] details{background:rgba(255,255,255,.9);border-color:var(--line)}
+body[data-theme="light"] .notice{background:rgba(36,103,216,.06);color:#34445f;border-color:rgba(36,103,216,.2)}
+body[data-theme="light"] .notice-ck{background:rgba(255,255,255,.97);color:#4c5667;border-color:var(--line);box-shadow:0 10px 35px rgba(30,45,75,.12)}
+body[data-theme="light"] #ai-box{background:rgba(255,255,255,.98);border-color:var(--line);color:#202633;box-shadow:0 24px 70px rgba(30,45,75,.18)}
+body[data-theme="light"] #ai-box header{background:rgba(248,249,252,.95)}
+body[data-theme="light"] .ai-m.bot{background:#edf2fb;color:#27344a}
+body[data-theme="light"] .ai-p{background:#f7f9fc;border-color:var(--line)}
+body[data-theme="light"] .links.open{background:rgba(255,255,255,.98)}
+body[data-theme="light"] .tl li.done{color:#273247}
+body[data-theme="light"] .tl li:before{background:#fff}
+body[data-theme="light"] .head h2,body[data-theme="light"] .ph1 h1{background:linear-gradient(95deg,#172235,#476da9 60%,#2467d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme="light"] .btn.ghost{background:rgba(255,255,255,.72);color:#26344c;border-color:rgba(35,65,110,.22)}
+body[data-theme="light"] #toast{background:rgba(255,255,255,.98);color:#202633;border-color:rgba(36,103,216,.25);box-shadow:0 15px 45px rgba(30,45,75,.16)}
+@media(max-width:650px){body[data-theme="light"] .links{background:rgba(255,255,255,.98)}}
+</style>
+
+<script id="maison-theme-controller">
+(function(){
+  var body=document.body;
+  var btn=document.getElementById('themeToggle');
+  var meta=document.querySelector('meta[name="theme-color"]');
+
+  if(!btn)return;
+
+  var saved=null;
+  try{saved=localStorage.getItem('mt_theme')}catch(e){}
+
+  var initial=(saved==='light'||saved==='dark')
+    ?saved
+    :((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');
+
+  function apply(theme,save){
+    body.setAttribute('data-theme',theme);
+    btn.textContent=theme==='dark'?'☼':'☾';
+    btn.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');
+    btn.setAttribute('title',theme==='dark'?'Light mode':'Dark mode');
+
+    if(meta)meta.setAttribute('content',theme==='dark'?'#05060d':'#f7f8fb');
+
+    if(save){
+      try{localStorage.setItem('mt_theme',theme)}catch(e){}
+    }
+  }
+
+  apply(initial,false);
+
+  btn.addEventListener('click',function(){
+    apply(body.getAttribute('data-theme')==='dark'?'light':'dark',true);
+  });
 })();
 </script>
 
