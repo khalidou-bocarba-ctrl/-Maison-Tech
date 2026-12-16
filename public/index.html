@@ -315,7 +315,8 @@ section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{gri
 const SUPABASE_URL="https://wayvqsanymfvryyvcqjx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gzp6OOmnghxKU5ZLxbyzuA_BCqGIr-v";
 const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";   // clé PUBLIQUE (Client ID) PayPal LIVE
-const FN="create-chekout";
+const FN="create-checkout";
+const FN_LEGACY="create-chekout";
 const STORE={legalName:"MAISON TECH",email:"Khalidou-Bocar.ba@ism.esu.sn",address:"Gt53-bis, Dakar/Gt/Boghe 57436, Senegal",state:"Senegal",pMin:1,pMax:3,sMin:7,sMax:15,ret:30};
 const SHIP=5.99,FREE=75;   // identiques à la fonction
 
@@ -500,9 +501,19 @@ function loadSdk(){
 }
 function lockPay(){$("paypal-box").classList.toggle("locked",!$("agree").checked);if($("agree").checked)$("coMsg").textContent=""}
 async function fnCall(body){
-  const{data,error}=await db.functions.invoke(FN,{body});
-  if(error){let m="Checkout is temporarily unavailable. Please try again.";try{const j=await error.context.json();if(j&&typeof j.error==="string")m=j.error}catch{}throw new Error(m)}
-  if(data?.error)throw new Error(data.error);return data;
+  let result=await db.functions.invoke(FN,{body});
+  // Compatibilité si l'ancienne Edge Function a été créée avec la faute "chekout".
+  if(result.error && (result.error.context?.status===404 || /not found|function.*missing/i.test(result.error.message||""))){
+    result=await db.functions.invoke(FN_LEGACY,{body});
+  }
+  const{data,error}=result;
+  if(error){
+    let m="Checkout is temporarily unavailable. Please try again.";
+    try{const j=await error.context.json();if(j&&typeof j.error==="string")m=j.error}catch{}
+    throw new Error(m);
+  }
+  if(data?.error)throw new Error(data.error);
+  return data;
 }
 async function renderCheckout(){
   const t=totals();if(!t.lines.length)return go("cart");
@@ -625,6 +636,26 @@ count();counters();reveal();loadProducts();
 /* Fond image sombre (généré, aucune dépendance externe) */
 .bgimg{position:fixed;inset:0;z-index:-3;background:#05060d center/cover no-repeat;transform:scale(1.08);will-change:transform}
 .bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,13,.55),rgba(5,6,13,.88) 70%,#05060d)}
+/* Arrière-plan IA premium : halos, réseau neuronal et grille lumineuse */
+.bgimg:before{
+  content:"";position:absolute;inset:-12%;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(34,116,255,.30),transparent 34%),
+    radial-gradient(ellipse at 82% 28%,rgba(151,73,255,.25),transparent 32%),
+    radial-gradient(ellipse at 58% 82%,rgba(0,220,226,.17),transparent 34%),
+    linear-gradient(rgba(111,157,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,157,255,.055) 1px,transparent 1px);
+  background-size:auto,auto,auto,48px 48px,48px 48px;
+  mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);
+  animation:aiAtmosphere 24s ease-in-out infinite alternate;
+}
+@keyframes aiAtmosphere{
+  0%{transform:translate3d(-1%,0,0) scale(1);filter:hue-rotate(0deg)}
+  100%{transform:translate3d(1.5%,-1%,0) scale(1.06);filter:hue-rotate(24deg)}
+}
+.bgimg{background-color:#05060d}
+@media(prefers-reduced-motion:reduce){.bgimg:before{animation:none}}
+
 .aurora i{opacity:.28!important}
 /* Lueur qui suit le curseur sur les cartes */
 .card:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(92,240,255,.16),transparent 65%)}
