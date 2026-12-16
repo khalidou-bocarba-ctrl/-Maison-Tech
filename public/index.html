@@ -794,7 +794,7 @@ td small{color:var(--muted);display:block;margin-top:3px}
 <aside class="admin-menu">
 <button onclick="adminTab('list')">◈ Catalogue</button>
 <button onclick="adminTab('orders')">▤ Commandes</button>
-<button onclick="newProduct()">＋ Add un produit</button>
+<button onclick="newProduct()">＋ Ajouter un produit</button>
 <button onclick="adminLogout()">↗ Déconnexion</button>
 </aside>
 <div class="admin-content">
@@ -1681,11 +1681,21 @@ async function startCheckout() {
         items: cart.map(item => ({ id: item.id, qty: item.qty }))
       }
     });
-if (error) {
-  let detail = error.message;
-  try { detail = JSON.stringify(await error.context.json()); } catch {}
-  throw new Error(detail);
-}
+
+    if (error) {
+      /* Affiche le message lisible renvoyé par la fonction, pas le JSON brut */
+      let detail = "Checkout is temporarily unavailable. Please try again.";
+
+      try {
+        const body = await error.context.json();
+        if (body && typeof body.error === "string") detail = body.error;
+      } catch {
+        /* on garde le message par défaut */
+      }
+
+      throw new Error(detail);
+    }
+
     if (data?.error) throw new Error(data.error);
 
     const target = new URL(data?.url || "");
@@ -1817,7 +1827,10 @@ async function trackOrder() {
     }
 
     const index = TRACK_STEPS.findIndex(step => step[0] === order.status);
-    const current = order.status === "pending" ? 0 : Math.max(index, 0);
+    const current =
+      order.status === "pending_payment" || order.status === "pending"
+        ? 0
+        : Math.max(index, 0);
 
     const steps = TRACK_STEPS.map((step, i) =>
       `<li class="${i <= current ? "done" : ""}">${step[1]}</li>`
