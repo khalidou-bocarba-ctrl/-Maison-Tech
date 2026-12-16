@@ -155,7 +155,7 @@ footer p,footer a{font-size:12px;color:var(--mut);line-height:2.1;display:block;
 .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--mut);font-size:13px}
 .row.t{color:#fff;font:700 20px Sora;border-top:1px solid var(--line);margin-top:8px;padding-top:15px}
 .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--vio));transition:width .6s}
-.item{display:grid;grid-template-columns:80px minmax(0,1fr) auto 80px 34px;gap:14px;align-items:center;padding:13px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:rgba(14,22,50,.7);animation:pg .4s}
+.item{display:grid;grid-template-columns:80px minmax(0,1fr) auto 80px 34px;gap:14px;align-items:center;min-width:0;padding:13px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:rgba(14,22,50,.7);animation:pg .4s}.item>*{min-width:0}.item .lt{white-space:nowrap;font-variant-numeric:tabular-nums}.item .qty{white-space:nowrap}
 .th{width:80px;height:80px;border-radius:13px;overflow:hidden;background:#10193a;display:grid;place-items:center;font:700 20px Sora;color:#9cc4ff}.th img{width:100%;height:100%;object-fit:cover}
 .item strong{font:600 14px Sora;display:block}.item small{color:var(--mut)}
 .qty{display:flex;align-items:center;gap:9px}.qty button,.x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05)}.x{border-radius:50%;color:#ff9eae}
@@ -192,7 +192,7 @@ header{height:64px}.brand{font-size:17px}
 section.s{padding:60px 0}.head{flex-direction:column;align-items:start}.cats{grid-template-columns:repeat(2,1fr)}.cat{min-height:140px;padding:18px}
 .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pv{height:160px}.pb{padding:12px}.pn{font-size:13px}.pf{flex-direction:column;align-items:stretch}.add{width:100%}
 .trust,.benefits,.fg{grid-template-columns:1fr}.trust div{border-right:0;border-bottom:1px solid var(--line)}.banner{padding:32px 22px}.orb{display:none}
-.item{grid-template-columns:64px minmax(0,1fr) 34px}.th{width:64px;height:64px}.qty{grid-column:2}.item .lt{grid-column:3;grid-row:2}.view{padding:42px 0}
+.item{position:relative;grid-template-columns:64px minmax(0,1fr);gap:10px 12px;padding:12px 42px 14px 12px;align-items:start}.item .th{grid-column:1;grid-row:1 / span 3;width:64px;height:64px}.item>div:nth-child(2){grid-column:2;grid-row:1;overflow-wrap:anywhere;padding-right:2px}.item .qty{grid-column:2;grid-row:2;justify-self:start;gap:8px}.item .lt{grid-column:2;grid-row:3;text-align:left!important;justify-self:start;font-size:17px;white-space:nowrap}.item .x{position:absolute;right:10px;top:10px;width:28px;height:28px}.item strong{overflow-wrap:anywhere}.view{padding:42px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .w span,.hero p.lead,.hero .cta,.stats{opacity:1;transform:none}}
 </style>
@@ -501,18 +501,43 @@ function loadSdk(){
 }
 function lockPay(){$("paypal-box").classList.toggle("locked",!$("agree").checked);if($("agree").checked)$("coMsg").textContent=""}
 async function fnCall(body){
-  let result=await db.functions.invoke(FN,{body});
-  // Compatibilité si l'ancienne Edge Function a été créée avec la faute "chekout".
-  if(result.error && (result.error.context?.status===404 || /not found|function.*missing/i.test(result.error.message||""))){
-    result=await db.functions.invoke(FN_LEGACY,{body});
+  let result;
+  try{
+    result=await db.functions.invoke(FN,{body});
+    // Compatibilité avec l'ancien nom de fonction, si le nouveau n'existe pas.
+    if(result.error && result.error.context?.status===404){
+      result=await db.functions.invoke(FN_LEGACY,{body});
+    }
+  }catch(e){
+    console.error("Supabase function invocation failed:",e);
+    throw new Error("Impossible de contacter le service de paiement. Vérifie ta connexion et le déploiement de la fonction.");
   }
-  const{data,error}=result;
+  const {data,error}=result;
   if(error){
-    let m="Checkout is temporarily unavailable. Please try again.";
-    try{const j=await error.context.json();if(j&&typeof j.error==="string")m=j.error}catch{}
-    throw new Error(m);
+    const status=error.context?.status;
+    let detail="";
+    try{
+      const response=error.context;
+      if(response && typeof response.clone==="function"){
+        const copy=response.clone();
+        const type=copy.headers?.get("content-type")||"";
+        if(type.includes("application/json")){
+          const payload=await copy.json();
+          detail=payload?.error||payload?.message||payload?.msg||"";
+        }else{
+          detail=(await copy.text()).slice(0,240);
+        }
+      }
+    }catch(parseError){console.warn("Could not read Edge Function error response",parseError)}
+    console.error("Supabase checkout error:",{status,message:error.message,detail});
+    if(status===404)throw new Error("Fonction de paiement introuvable. Déploie dans Supabase une Edge Function nommée create-checkout (ou conserve l'ancien nom create-chekout).");
+    if(status===401||status===403)throw new Error("Accès refusé par Supabase. Vérifie les paramètres d'authentification de la fonction.");
+    if(status===500)throw new Error("La fonction de paiement Supabase a rencontré une erreur interne. Ouvre Edge Functions → Logs pour voir la cause.");
+    throw new Error(detail||error.message||"Le service de paiement est temporairement indisponible.");
   }
-  if(data?.error)throw new Error(data.error);
+  if(!data)throw new Error("Supabase n'a renvoyé aucune réponse pour le paiement.");
+  if(data.error)throw new Error(data.error);
+  if(body.action==="create" && !data.id)throw new Error("La fonction Supabase n'a pas renvoyé l'identifiant PayPal attendu (id). Vérifie sa réponse JSON.");
   return data;
 }
 async function renderCheckout(){
