@@ -441,8 +441,14 @@ function loadSdk(){
   if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((ok,ko)=>{
     const s=document.createElement("script");
-    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture&enable-funding=card
-    s.onload=ok;s.onerror=()=>{sdkPromise=null;ko(new Error("PayPal could not be loaded."))};document.head.appendChild(s);
+   s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture&enable-funding=card`;
+
+s.onload = ok;
+s.onerror = () => {
+  sdkPromise = null;
+  ko(new Error("PayPal could not be loaded."));
+};
+document.head.appendChild(s);
   });
   return sdkPromise;
 }
