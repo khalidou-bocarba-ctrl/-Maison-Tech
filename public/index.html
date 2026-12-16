@@ -491,7 +491,7 @@ function loadSdk(){
   if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((ok,ko)=>{
     const s=document.createElement("script");
-   s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture&enable-funding=card`;
+   s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";)}&currency=USD&intent=capture&enable-funding=card`;
 
 s.onload = ok;
 s.onerror = () => {
@@ -514,7 +514,7 @@ async function renderCheckout(){
   $("coMsg").textContent="";lockPay();
   if(rendered)return;
   const box=$("paypal-box");
-  if(PAYPAL_CLIENT_ID.startsWith("COLLE")){$("coMsg").textContent="PayPal is not configured yet (Client ID missing).";return}
+  if(const const PAYPAL_CLIENT_ID="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";="BAAsFpzH08fatZPMVDUqU-rgDDS4BF6PqQggbZrGbcCk1K82MO38GT2ShD02xxiwMY_m766oZiImqdyxaI";.startsWith("COLLE")){$("coMsg").textContent="PayPal is not configured yet (Client ID missing).";return}
   try{
     await loadSdk();
     window.paypal.Buttons({
