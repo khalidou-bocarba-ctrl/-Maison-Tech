@@ -349,17 +349,67 @@ function go(id){
 }
 
 /* ============ PRODUITS ============ */
+
 function card(p){
-  const id=qid(p.id),on=favs.includes(p.id),ph=photos(p)[0];
-  return `<article class="card rv" data-tilt>
-  <div class="pv" role="button" tabindex="0" onclick="openProduct(decodeURIComponent('${id}'))" onkeydown="if(event.key==='Enter')openProduct(decodeURIComponent('${id}'))">
-  ${ph?`<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="ph">MT</div>'}
-  <span class="tag">${esc(p.category||"Technology")}</span>
-  <button class="fav ${on?"on":""}" aria-label="Favorite" onclick="event.stopPropagation();toggleFav(decodeURIComponent('${id}'))">${on?"♥":"♡"}</button></div>
-  <div class="pb"><div class="pc">${esc(p.category||"MAISON TECH")}</div><div class="pn">${esc(p.name)}</div>
-  <div class="pd">${esc(p.description||"Discover this product in our collection.")}</div>
-  <div class="pf"><span class="pp">${money(p.price)}</span><button class="add" onclick="addCart(decodeURIComponent('${id}'))">＋ Add</button></div></div></article>`;
+  const id = qid(p.id);
+  const on = favs.includes(p.id);
+  const ph = photos(p)[0];
+
+  const demo = String(p.description || "")
+    .startsWith("Demo listing.");
+
+  const available = Number(p.stock) > 0;
+
+  return `
+  <article class="card rv" data-tilt>
+
+    <div class="pv"
+      role="button"
+      tabindex="0"
+      onclick="openProduct(decodeURIComponent('${id}'))"
+      onkeydown="if(event.key==='Enter')openProduct(decodeURIComponent('${id}'))">
+
+      ${ph
+        ? `<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy">`
+        : '<div class="ph">MT</div>'}
+
+      <span class="tag">
+        ${demo ? "DEMO · " : ""}${esc(p.category || "Technology")}
+      </span>
+
+      <button class="fav ${on ? "on" : ""}"
+        aria-label="Favorite"
+        onclick="event.stopPropagation();toggleFav(decodeURIComponent('${id}'))">
+        ${on ? "♥" : "♡"}
+      </button>
+    </div>
+
+    <div class="pb">
+      <div class="pc">${esc(p.category || "MAISON TECH")}</div>
+
+      <div class="pn">${esc(p.name)}</div>
+
+      <div class="pd">
+        ${esc(p.description || "Discover this product in our collection.")}
+      </div>
+
+      <div class="pf">
+        <span class="pp">${money(p.price)}</span>
+
+        <button class="add"
+          ${available ? "" : "disabled"}
+          style="${available ? "" : "opacity:.55;cursor:not-allowed"}"
+          onclick="addCart(decodeURIComponent('${id}'))">
+
+          ${available ? "＋ Add" : "Coming soon"}
+
+        </button>
+      </div>
+    </div>
+
+  </article>`;
 }
+
 async function loadProducts(){
   try{
     const{data,error}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,stock,active").eq("active",true).order("created_at",{ascending:false});
