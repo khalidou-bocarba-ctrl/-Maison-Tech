@@ -7,11 +7,12 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%232f6bff%22/%3E%3Cpath d=%22M15 47V19l17 19 17-19v28%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <title>MAISON TECH — Technology without limits</title>
 <meta name="description" content="Premium tech accessories shipped across the United States. Secure PayPal checkout, tracked delivery, easy returns.">
+<meta property="og:type" content="website"><meta property="og:title" content="MAISON TECH — Technology without limits"><meta property="og:description" content="Premium tech accessories shipped across the United States.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--bg:#080d1a;--bg2:#0f1628;--card:#0f1628;--ink:#f1f1ee;--mut:#9aa3b8;--line:rgba(140,175,255,.16);--acc:#3f86ff;--btn:#2f6bff;--btnink:#fff;--sh:0 18px 40px rgba(0,0,0,.45);--r:16px;--ff:"Bricolage Grotesque",-apple-system,"Segoe UI",system-ui,sans-serif;--hero-photo:url("https://images.unsplash.com/photo-1556196148-1fb724238998?auto=format&fit=crop&q=70&w=1920")}
+:root{--bg:#080d1a;--bg2:#0f1628;--card:#0f1628;--ink:#f1f1ee;--mut:#b0b9cc;--line:rgba(140,175,255,.16);--acc:#3f86ff;--btn:#2f6bff;--btnink:#fff;--sh:0 18px 40px rgba(0,0,0,.45);--r:16px;--ff:"Bricolage Grotesque",-apple-system,"Segoe UI",system-ui,sans-serif;--hero-photo:url("https://images.unsplash.com/photo-1556196148-1fb724238998?auto=format&fit=crop&q=70&w=1920")}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--ff);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -83,7 +84,7 @@ section.s{padding:112px 0}
 .banner h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;margin-bottom:12px}.banner p{opacity:.85;max-width:480px;margin-bottom:24px}.banner .btn{background:#fff;color:#0a1a3f}
 /* BENTO : visuels alignés sur les titres */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,auto);gap:16px}
-.bt{--ph:none;--photo:none;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:0;color:#fff;background:linear-gradient(90deg,rgba(5,10,26,.88) 30%,rgba(5,10,26,.35)),var(--photo) center/cover no-repeat,var(--ph) center right/cover no-repeat;transition:transform .3s}
+.bt{--ph:none;--photo:none;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:0;color:#fff;background:linear-gradient(90deg,rgba(5,10,26,.9) 35%,rgba(5,10,26,.5)),var(--photo) center/cover no-repeat,var(--ph) center right/cover no-repeat;transition:transform .3s}
 .bt:hover{transform:translateY(-5px)}
 .bt h3,.bt strong,.bt b{color:#fff}.bt h3{font-size:clamp(22px,2.8vw,32px)}.bt small,.bt p{color:rgba(255,255,255,.8)}
 .b1{grid-column:span 2;grid-row:span 2}.b4,.b5{grid-column:span 2}
@@ -98,8 +99,8 @@ section.s{padding:112px 0}
 .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--acc);transition:width .6s}
 /* FOOTER */
 footer{background:linear-gradient(rgba(10,26,63,.93),rgba(10,26,63,.97)),url("https://images.unsplash.com/photo-1556196148-1fb724238998?auto=format&fit=crop&q=70&w=1600") center/cover no-repeat;padding:56px 0 calc(24px + env(safe-area-inset-bottom,0px))}
-.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}footer h4{font-size:12px;letter-spacing:.14em;margin-bottom:12px;color:#fff}footer p,footer a{font-size:13px;color:#9fb0d6;line-height:2.1;display:block;cursor:pointer}footer a:hover{color:#fff}
-.fb{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:18px;color:#9fb0d6;font-size:12px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}footer h4{font-size:12px;letter-spacing:.14em;margin-bottom:12px;color:#fff}footer p,footer a{font-size:13px;color:#b4c2e4;line-height:2.1;display:block;cursor:pointer}footer a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:18px;color:#b4c2e4;font-size:12px}
 /* PAGES */
 .panel{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start}.sum{position:sticky;top:96px}
@@ -151,21 +152,28 @@ body:has(#ck:not([hidden])) .mini-cart{bottom:calc(86px + env(safe-area-inset-bo
 .b3{--photo:url("https://images.unsplash.com/photo-1618381297523-e6c0ab13a5b2?auto=format&fit=crop&q=70&w=1200")}
 .b4{--photo:url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=70&w=1200")}
 .b5{--photo:url("https://images.unsplash.com/photo-1604357209793-fca5dca89f97?auto=format&fit=crop&q=70&w=1200")}
+/* a11y, skeletons, text on photos */
+.skip{position:absolute;left:-999px;top:8px;z-index:400;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:600}.skip:focus{left:8px}
+main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.sk{background:linear-gradient(90deg,var(--bg2) 25%,rgba(140,175,255,.14) 50%,var(--bg2) 75%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:8px}
+.sk.l1{height:14px;width:60%;margin:14px 2px 8px}.sk.l2{height:14px;width:35%;margin:0 2px}.dimg.sk{min-height:380px}
+@keyframes shim{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
+<button class="skip" onclick="$('main').focus()">Skip to content</button>
 <div class="announce" id="announce"></div>
 <header><div class="wrap nav">
-<div class="brand" onclick="go('home')"><svg class="lg" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#0a9cff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg1)"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g><circle cx="32" cy="38" r="9" fill="none" stroke="#fff" stroke-opacity=".35"/></svg>MAISON <span>TECH</span></div>
+<a class="brand" href="#home" aria-label="MAISON TECH home"><svg class="lg" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#0a9cff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg1)"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g><circle cx="32" cy="38" r="9" fill="none" stroke="#fff" stroke-opacity=".35"/></svg>MAISON <span>TECH</span></a>
 <nav class="links" id="links"><button data-v="home" onclick="go('home')">Home</button><button data-v="shop" onclick="go('shop')">Shop</button><button data-v="track" onclick="go('track')">Track order</button><button data-v="faq" onclick="go('faq')">FAQ</button><button data-v="about" onclick="go('about')">About</button><button data-v="contact" onclick="go('contact')">Contact</button></nav>
 <div class="acts">
 <button class="ic" id="adminBtn" onclick="go('admin')" aria-label="Admin"><i data-ic="shield"></i></button>
 <button class="ic" onclick="go('favorites')" aria-label="Favorites"><i data-ic="heart"></i><span class="badge" id="favN" hidden>0</span></button>
 <button class="ic" onclick="go('cart')" aria-label="Cart"><i data-ic="bag"></i><span class="badge" id="cartN" hidden>0</span></button>
-<button class="ic burger" id="burger" aria-label="Menu" onclick="toggleMenu()"><i data-ic="menu"></i></button>
+<button class="ic burger" id="burger" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><i data-ic="menu"></i></button>
 </div></div></header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="view active" id="home">
 <div class="hero"><div class="wrap">
 <div><svg class="hero-lg" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2f6bff"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g></svg>
@@ -202,7 +210,7 @@ body:has(#ck:not([hidden])) .mini-cart{bottom:calc(86px + env(safe-area-inset-bo
 <div class="layout" id="cartLay"><div id="cartItems"></div><aside class="panel sum" id="cartSum"></aside></div></div></section>
 <section class="view" id="checkout"><div class="wrap"><div class="ph1"><h1>Checkout.</h1></div><div class="steps"><span>1 · Cart</span><span class="on">2 · Pay with PayPal</span><span>3 · Confirmation</span></div>
 <div class="layout"><div class="panel"><h2 style="font-size:20px;margin-bottom:10px">Pay securely</h2><p style="color:var(--mut);font-size:14px">Shipping address is collected by PayPal. U.S. addresses only.</p>
-<label class="agree"><input type="checkbox" id="agree" onchange="lockPay()"><span>I accept the <a onclick="go('terms')">Terms</a>, <a onclick="go('returns')">Return Policy</a> and <a onclick="go('shipping')">Shipping Policy</a>.</span></label>
+<label class="agree"><input type="checkbox" id="agree" onchange="lockPay()"><span>I accept the <a href="#terms">Terms</a>, <a href="#returns">Return Policy</a> and <a href="#shipping">Shipping Policy</a>.</span></label>
 <div id="paypal-box" class="locked"></div><div id="coMsg"></div></div>
 <aside class="panel sum"><h2 style="font-size:19px;margin-bottom:12px">Order summary</h2><div id="coSum"></div></aside></div></div></section>
 <section class="view" id="confirmation"><div class="wrap"><div class="steps"><span>1 · Cart</span><span>2 · Pay with PayPal</span><span class="on">3 · Confirmation</span></div><div id="confBox"></div></div></section>
@@ -221,6 +229,7 @@ body:has(#ck:not([hidden])) .mini-cart{bottom:calc(86px + env(safe-area-inset-bo
 <div class="g2"><button class="btn ghost sm" onclick="signUp()">Create account</button><button class="btn ghost sm" onclick="magic()">Email me a link</button></div>
 <button class="link" onclick="forgot()" style="text-align:left">Forgot password?</button>
 <p class="m" id="lm" role="alert"></p></div></div></div>
+<div id="aReset" hidden><div class="ph1"><h1>New password.</h1><p>Choose a new password for your account.</p></div><div class="box"><div class="panel"><input id="npw" type="password" placeholder="New password (6+ characters)" autocomplete="new-password" aria-label="New password" onkeydown="if(event.key==='Enter')setPw()"><button class="btn" onclick="setPw()">Update password</button><p class="m" id="rm" role="alert"></p></div></div></div>
 <div id="aApp" hidden><div class="abar"><div class="ph1" style="margin:0"><h1>Admin.</h1></div><div style="display:flex;gap:10px;align-items:center"><span class="m" id="who"></span><button class="btn ghost sm" onclick="out()">Sign out</button></div></div>
 <nav class="tabs"><button data-t="products" onclick="tab('products')">Products</button><button data-t="orders" onclick="tab('orders')">Orders</button><button data-t="settings" onclick="tab('settings')">Settings</button><button data-t="admins" onclick="tab('admins')">Admins</button></nav>
 <section class="pane" id="t_products" hidden><div class="abar"><h2>Products</h2><button class="btn sm" onclick="editP(-1)">New product</button></div>
@@ -241,13 +250,13 @@ body:has(#ck:not([hidden])) .mini-cart{bottom:calc(86px + env(safe-area-inset-bo
 
 <footer><div class="wrap"><div class="fg">
 <div><div class="brand" style="color:#fff"><svg class="lg" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2f6bff"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g></svg>MAISON <span>TECH</span></div><p style="max-width:300px;margin-top:12px">Technology without limits. Premium accessories shipped across the United States.</p><p>Secure payments with PayPal.</p></div>
-<div><h4>SHOP</h4><a onclick="go('shop')">Catalog</a><a onclick="go('about')">Our story</a><a onclick="go('favorites')">Favorites</a></div>
-<div><h4>HELP</h4><a onclick="go('track')">Track order</a><a onclick="go('shipping')">Shipping</a><a onclick="go('returns')">Returns &amp; refunds</a><a onclick="go('faq')">FAQ</a><a onclick="go('contact')">Contact</a></div>
-<div><h4>LEGAL</h4><a onclick="go('privacy')">Privacy Policy</a><a onclick="go('terms')">Terms of Service</a></div>
+<div><h4>SHOP</h4><a href="#shop">Catalog</a><a href="#about">Our story</a><a href="#favorites">Favorites</a></div>
+<div><h4>HELP</h4><a href="#track">Track order</a><a href="#shipping">Shipping</a><a href="#returns">Returns &amp; refunds</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<div><h4>LEGAL</h4><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a></div>
 </div><div class="fb">© 2026 MAISON TECH. All rights reserved.</div></div></footer>
 <button id="miniCart" class="mini-cart" onclick="go('cart')" hidden><i data-ic="bag"></i><span id="mcT"></span></button>
 <div id="toast" role="status"></div>
-<div class="notice-ck" id="ck" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a onclick="go('privacy')">Privacy Policy</a></span><button class="btn ghost sm" onclick="closeCk()">OK</button></div>
+<div class="notice-ck" id="ck" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a href="#privacy">Privacy Policy</a></span><button class="btn ghost sm" onclick="closeCk()">OK</button></div>
 
 <script>
 "use strict";
@@ -271,7 +280,10 @@ const safeImg=u=>{try{const p=new URL(u);return p.protocol==="https:"?p.href:""}
 const photos=p=>[...new Set([...(Array.isArray(p?.image_urls)?p.image_urls:[]),p?.image_url].map(safeImg).filter(Boolean))].slice(0,8);
 const qid=id=>encodeURIComponent(id);
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
-let products=[],favs=rd("mt_fav",[]),cart=rd("mt_cart",[]);
+let products=[],favs=rd("mt_fav",[]),cart=rd("mt_cart",[]),PLOAD=false;
+const SKEL=Array(4).fill('<div class="card"><div class="pv sk"></div><div class="pb"><div class="sk l1"></div><div class="sk l2"></div></div></div>').join("");
+const SKEL1='<div class="det"><div class="dimg sk"></div><div><div class="sk l1"></div><div class="sk l1" style="width:80%"></div><div class="sk l2"></div></div></div>';
+$("homeP").innerHTML=SKEL;$("shopP").innerHTML=SKEL;
 
 const svg=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f||"none"}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const HEART='<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',SHIELD='<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/>';
@@ -280,20 +292,32 @@ const IC={heart:svg(HEART),heartF:svg(HEART,"currentColor"),bag:svg('<path d="M6
  audio:svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),bolt:svg('<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>'),
  smart:svg('<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/>'),grid:svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>')};
 document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=IC[e.dataset.ic]);
-function toggleMenu(){const o=$("links").classList.toggle("open");$("burger").innerHTML=o?IC.x:IC.menu}
+function toggleMenu(){const o=$("links").classList.toggle("open");$("burger").innerHTML=o?IC.x:IC.menu;$("burger").setAttribute("aria-expanded",o)}
 
 /* ===== NAVIGATION ===== */
 const LEGAL=["shipping","returns","privacy","terms"];
-function go(id){
-  const page=$(id);if(!page)return;
-  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));page.classList.add("active");$("links").classList.remove("open");$("burger").innerHTML=IC.menu;
+const BASE="MAISON TECH",DESC0=document.querySelector('meta[name="description"]').content;
+const PAGES={shop:["Shop","Browse premium tech accessories: audio, charging and smart devices."],track:["Track your order","Enter your order number and email to follow your delivery."],faq:["FAQ","Answers about delivery, shipping costs, payment and returns."],about:["Our story","MAISON TECH is a store dedicated to premium tech accessories."],contact:["Contact us","Questions about an order, a product or a return? Get in touch."],cart:["Your cart"],checkout:["Checkout"],favorites:["Favorites"],shipping:["Shipping Policy","Processing times, delivery windows and shipping costs."],returns:["Returns & Refunds","Return window and how refunds work."],privacy:["Privacy Policy"],terms:["Terms of Service"],admin:["Staff sign in"],confirmation:["Order confirmed"]};
+function seo(t,d){document.title=t?t+" — "+BASE:BASE+" — Technology without limits";document.querySelector('meta[name="description"]').content=d||DESC0;const o=document.querySelector('meta[property="og:title"]');if(o)o.content=document.title}
+function ld(p){let e=$("ld");if(!p){if(e)e.remove();return}if(!e){e=document.createElement("script");e.type="application/ld+json";e.id="ld";document.head.appendChild(e)}
+  e.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.name,description:p.description||"",category:p.category||undefined,image:photos(p),offers:{"@type":"Offer",priceCurrency:"USD",price:Number(p.price).toFixed(2),availability:Number(p.stock)>0?"https://schema.org/InStock":"https://schema.org/OutOfStock"}})}
+/* Routing: the URL hash follows the page, so Back and shared links work */
+function go(id,pid){const h=pid?id+"/"+encodeURIComponent(pid):id;if(location.hash.slice(1)===h)route();else location.hash=h}
+function route(){const raw=location.hash.slice(1);if(raw.includes("="))return;const[id,pid]=(raw||"home").split("/"),pg=$(id);
+  if(!pg||!pg.classList.contains("view")||(id==="confirmation"&&!$("confBox").innerHTML))return show("home");
+  show(id,pid?decodeURIComponent(pid):undefined)}
+function show(id,pid){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");$("links").classList.remove("open");$("burger").innerHTML=IC.menu;$("burger").setAttribute("aria-expanded","false");
   document.querySelectorAll(".links button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
   scrollTo({top:0});setTimeout(widgets,0);
+  if(id==="product"){renderProduct(pid);const p=products.find(x=>x.id===pid);seo(p?p.name:"Product",p?String(p.description||"").slice(0,155):"")}else{const m=PAGES[id];seo(m&&m[0],m&&m[1]);ld(null)}
   if(id==="shop")renderShop();if(id==="favorites")renderFav();if(id==="cart")renderCart();if(id==="checkout")renderCheckout();if(id==="faq")renderFaq();if(id==="admin")boot();if(LEGAL.includes(id))$(id+"Box").innerHTML=legal(id);
+  $("main").focus({preventScroll:true});
 }
+addEventListener("hashchange",route);
 function legal(id){const S=STORE,h=(t,b)=>`<h1>${t}</h1>${b}`;
   const m={
-  shipping:h("Shipping Policy",`<h2>Processing</h2><p>Orders are processed in ${S.pMin}–${S.pMax} business days.</p><h2>Delivery</h2><p>Delivery takes ${S.sMin}–${S.sMax} business days to U.S. addresses. Shipping is ${money(SHIP)}, free over ${money(FREE)}.</p><h2>Tracking</h2><p>A tracking number is available in <a onclick="go('track')">Track order</a> once your order ships.</p>`),
+  shipping:h("Shipping Policy",`<h2>Processing</h2><p>Orders are processed in ${S.pMin}–${S.pMax} business days.</p><h2>Delivery</h2><p>Delivery takes ${S.sMin}–${S.sMax} business days to U.S. addresses. Shipping is ${money(SHIP)}, free over ${money(FREE)}.</p><h2>Tracking</h2><p>A tracking number is available in <a href="#track">Track order</a> once your order ships.</p>`),
   returns:h("Returns &amp; Refunds",`<h2>${S.ret}-day returns</h2><p>Return unused items in original packaging within ${S.ret} days of delivery. Email ${esc(S.email)} with your order number to start a return.</p><h2>Refunds</h2><p>Approved refunds are issued to your PayPal account after we receive the item.</p><h2>Damaged items</h2><p>Contact us within 7 days of delivery with photos.</p>`),
   privacy:h("Privacy Policy",`<p>${esc(S.legalName)} collects only the information needed to fulfill your order (name, email, shipping address via PayPal). We do not sell personal data. Your browser stores your cart and favorites locally. Contact ${esc(S.email)} for any data request.</p>`),
   terms:h("Terms of Service",`<p>By placing an order with ${esc(S.legalName)} you agree to these terms. Prices are in USD. Payment is processed by PayPal. Delivery estimates are not guarantees. Returns follow our Returns Policy. ${esc(S.legalName)}, ${esc(S.address)}.</p>`)};
@@ -305,7 +329,7 @@ function card(p){
   return `<article class="card"><div class="pv" role="button" tabindex="0" onclick="openProduct(decodeURIComponent('${id}'))" onkeydown="if(event.key==='Enter')openProduct(decodeURIComponent('${id}'))">
   ${ph?`<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="ph">MT</div>'}<span class="tag">${demo?"DEMO · ":""}${esc(p.category||"Technology")}</span>
   <button class="fav ${on?"on":""}" aria-label="Favorite" onclick="event.stopPropagation();toggleFav(decodeURIComponent('${id}'))">${on?IC.heartF:IC.heart}</button></div>
-  <div class="pb"><div class="pc">${esc(p.category||"MAISON TECH")}</div><div class="pn">${esc(p.name)}</div><div class="pd">${esc(p.description||"Discover this product in our collection.")}</div>
+  <div class="pb"><div class="pc">${esc(p.category||"MAISON TECH")}</div><div class="pn"><a href="#product/${id}">${esc(p.name)}</a></div><div class="pd">${esc(p.description||"Discover this product in our collection.")}</div>
   <div class="pf"><span class="pp">${money(p.price)}</span><button class="add" ${ok?"":"disabled"} onclick="addCart(decodeURIComponent('${id}'))">${ok?"Add":"Sold out"}</button></div></div></article>`;
 }
 async function loadProducts(){
@@ -316,30 +340,33 @@ async function loadProducts(){
     const cats=[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))].sort();
     $("cf").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
     renderShop();renderFav();renderCart();count();
-  }catch(e){console.error(e);$("homeP").innerHTML='<div class="empty">The catalog is temporarily unavailable. Please try again shortly.</div>'}
+  }catch(e){console.error(e);const m='<div class="empty">The catalog is temporarily unavailable. Please try again shortly.</div>';$("homeP").innerHTML=m;$("shopP").innerHTML=m}
+  if(!PLOAD){PLOAD=true;route()}
 }
 function renderShop(){
+  if(!PLOAD){$("shopP").innerHTML=SKEL;return}
   const s=$("q").value.toLowerCase().trim(),c=$("cf").value,o=$("sf").value;
   let l=products.filter(p=>[p.name,p.description,p.category].join(" ").toLowerCase().includes(s)&&(!c||p.category===c));
   if(o==="a")l.sort((a,b)=>a.price-b.price);if(o==="d")l.sort((a,b)=>b.price-a.price);if(o==="n")l.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   $("shopP").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No products match your search.</div>';
 }
 function cat(k){go("shop");const s=$("cf"),o=[...s.options].find(x=>k&&x.value.toLowerCase().includes(k));s.value=o?o.value:"";renderShop()}
-function openProduct(id){
-  const p=products.find(x=>x.id===id);if(!p)return toast("Product not found.");const ph=photos(p),q=qid(p.id);
+function openProduct(id){go("product",id)}
+function renderProduct(id){
+  const p=products.find(x=>x.id===id);if(!p){$("detail").innerHTML=PLOAD?'<div class="empty">Product not found.</div>':SKEL1;ld(null);return}const ph=photos(p),q=qid(p.id);
   $("detail").innerHTML=`<div class="det"><div><div class="dimg">${ph.length?`<img id="mainImg" src="${esc(ph[0])}" alt="${esc(p.name)}">`:'<div class="ph">MT</div>'}</div>
   ${ph.length>1?`<div class="thumbs">${ph.map((u,i)=>`<button class="${i?"":"on"}" aria-label="Photo ${i+1}" onclick="$('mainImg').src=this.querySelector('img').src;document.querySelectorAll('.thumbs button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}</div>
   <div><div class="pc">${esc(p.category||"Technology")}</div><h1>${esc(p.name)}</h1><div class="price">${money(p.price)}</div><p>${esc(p.description||"A product selected by MAISON TECH.")}</p>
   <p>${Number(p.stock)>0?`In stock. Estimated delivery: ${STORE.sMin}–${STORE.sMax} business days.`:"Currently out of stock."}</p>
-  <p style="font-size:13px">Pay with PayPal · <a style="color:var(--acc);cursor:pointer" onclick="go('returns')">${STORE.ret}-day returns</a> · <a style="color:var(--acc);cursor:pointer" onclick="go('shipping')">Shipping info</a></p>
+  <p style="font-size:13px">Pay with PayPal · <a style="color:var(--acc);cursor:pointer" href="#returns">${STORE.ret}-day returns</a> · <a style="color:var(--acc);cursor:pointer" href="#shipping">Shipping info</a></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn" onclick="addCart(decodeURIComponent('${q}'))">Add to cart</button><button class="btn ghost" onclick="toggleFav(decodeURIComponent('${q}'))">Favorite</button></div></div></div>`;
-  go("product");
+  ld(p);
 }
 
 /* ===== FAVORITES & CART ===== */
 function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];wr("mt_fav",favs);count("fav");
   $("homeP").innerHTML=products.slice(0,4).map(card).join("");renderShop();renderFav();toast("Favorites updated.")}
-function renderFav(){const l=products.filter(p=>favs.includes(p.id));$("favP").innerHTML=l.length?l.map(card).join(""):'<div class="empty">You have no favorites yet.</div>'}
+function renderFav(){if(!PLOAD){$("favP").innerHTML=SKEL;return}const l=products.filter(p=>favs.includes(p.id));$("favP").innerHTML=l.length?l.map(card).join(""):'<div class="empty">You have no favorites yet.</div>'}
 function count(w){setTimeout(widgets,0);$("favN").textContent=favs.length;$("favN").hidden=!favs.length;$("cartN").textContent=cart.reduce((s,i)=>s+Number(i.qty||0),0);
   $("cartN").hidden=$("cartN").textContent==="0";if(w){const b=$(w==="fav"?"favN":"cartN");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
 function addCart(id){
@@ -437,7 +464,7 @@ async function trackOrder(){
   try{
     const{data,error}=await db.rpc("track_order",{p_reference:ref,p_email:mail});if(error)throw error;
     const o=Array.isArray(data)?data[0]:null;
-    if(!o){box.innerHTML=m('No order found with these details. Check them or <a style="color:var(--acc);cursor:pointer" onclick="go(\'contact\')">contact us</a>.');return}
+    if(!o){box.innerHTML=m('No order found with these details. Check them or <a style="color:var(--acc);cursor:pointer" href="#contact">contact us</a>.');return}
     if(["cancelled","refunded"].includes(o.status)){box.innerHTML=m(`<b>Order ${esc(o.reference)}</b><br>This order was ${esc(o.status)}.`);return}
     const cur=Math.max(STEPS.findIndex(s=>s[0]===o.status),0);
     const items=(Array.isArray(o.items)?o.items:[]).map(i=>`${Number(i.qty)} × ${esc(i.name)}`).join("<br>");
@@ -460,7 +487,7 @@ function renderFaq(){const S=STORE;
   ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
 
 /* ===== ADMIN (access enforced by database policies: is_admin) ===== */
-const say=m=>toast(m);let curTab="products";
+const say=m=>toast(m);let curTab="products",recovering=false;
 function setAdmin(v){$("adminBtn").classList.toggle("on",!!v)}
 async function checkAdmin(){try{const{data:{session}}=await db.auth.getSession();if(!session)return setAdmin(false);const{data}=await db.rpc("is_admin");setAdmin(!!data)}catch(e){}}
 const REDIR=location.protocol.startsWith("http")?location.origin+location.pathname:undefined;
@@ -487,14 +514,20 @@ async function forgot(){const c=creds(false);if(!c)return;
   const{error}=await db.auth.resetPasswordForEmail(c.email,{redirectTo:REDIR});error?lmsg(error.message):lmsg("Check your inbox to reset your password.",1)}
 async function out(){await db.auth.signOut();setAdmin(false);go("home")}
 async function boot(){
+  if(recovering){$("aLogin").hidden=true;$("aApp").hidden=true;$("aReset").hidden=false;return}
   const{data:{session}}=await db.auth.getSession();
   if(!session){setAdmin(false);$("aLogin").hidden=false;$("aApp").hidden=true;return}
   const{data,error}=await db.rpc("is_admin");
   if(error){$("aLogin").hidden=false;$("aApp").hidden=true;lmsg("Admin check failed: "+error.message+". Run supabase-admin.sql in Supabase first.");return}
   if(!data){await db.auth.signOut();setAdmin(false);$("aLogin").hidden=false;$("aApp").hidden=true;lmsg("“"+session.user.email+"” doesn't have admin access.");return}
   setAdmin(true);$("aLogin").hidden=true;$("aApp").hidden=false;$("who").textContent=session.user.email;tab(curTab)}
+async function setPw(){const pw=$("npw").value,r=$("rm");
+  if(pw.length<6){r.textContent="Use at least 6 characters.";r.style.color="#ff6b6b";return}
+  const{error}=await db.auth.updateUser({password:pw});
+  if(error){r.textContent=error.message;r.style.color="#ff6b6b";return}
+  recovering=false;$("aReset").hidden=true;$("npw").value="";say("Password updated");boot()}
 db.auth.onAuthStateChange(e=>{
-  if(e==="PASSWORD_RECOVERY"){setTimeout(async()=>{const pw=prompt("Choose a new password (at least 6 characters)");if(pw&&pw.length>=6){const r=await db.auth.updateUser({password:pw});say(r.error?r.error.message:"Password updated");go("admin")}},0);return}
+  if(e==="PASSWORD_RECOVERY"){recovering=true;setTimeout(()=>go("admin"),0);return}
   if(e!=="SIGNED_IN"&&e!=="SIGNED_OUT")return;
   setTimeout(()=>{let f=null;try{f=sessionStorage.getItem("mt_adm")}catch{}
     if(e==="SIGNED_IN"&&f){try{sessionStorage.removeItem("mt_adm")}catch{}go("admin")}else if($("admin").classList.contains("active"))boot();else checkAdmin()},0)});
@@ -555,7 +588,7 @@ async function start(){await loadSettings();walk();
 $("announce").innerHTML=`<b>Free U.S. shipping</b> on orders over ${money(FREE)} · Secure checkout with PayPal · ${STORE.ret}-day returns`;
 $("cMail").href="mailto:"+STORE.email;$("cMail").textContent=STORE.email;$("cAddr").textContent=STORE.legalName+" · "+STORE.address;
 try{if(!localStorage.getItem("mt_ck"))$("ck").hidden=false}catch{}
-if(window.ANN)$("announce").textContent=window.ANN;checkAdmin();if(location.hash==="#admin")go("admin");count();loadProducts()}
+if(window.ANN)$("announce").textContent=window.ANN;checkAdmin();route();count();loadProducts()}
 start();
 </script>
 </body>
