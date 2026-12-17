@@ -152,6 +152,14 @@ body:has(#ck:not([hidden])) .mini-cart{bottom:calc(86px + env(safe-area-inset-bo
 .b3{--photo:url("https://images.unsplash.com/photo-1618381297523-e6c0ab13a5b2?auto=format&fit=crop&q=70&w=1200")}
 .b4{--photo:url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=70&w=1200")}
 .b5{--photo:url("https://images.unsplash.com/photo-1604357209793-fca5dca89f97?auto=format&fit=crop&q=70&w=1200")}
+/* admin v2 + payment badges + dialog */
+.pm{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.pm span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--mut)}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);color:var(--ink);padding:26px;max-width:420px;width:90%;margin:auto}dialog::backdrop{background:rgba(0,0,0,.65)}
+#admin .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}#admin .kpi small{display:block}#admin .kpi strong{font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#admin .chart{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:14px}#admin .chart i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
+#admin .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--mut);margin-left:6px}#admin .pill.warn{color:#ffb224;border-color:#ffb224}#admin .pill.ok{color:#4ade80;border-color:#4ade80}
+#admin .tools{margin-bottom:16px}#admin .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:650px){#admin .kpis{grid-template-columns:1fr 1fr}#admin .two{grid-template-columns:1fr}}
 /* a11y, skeletons, text on photos */
 .skip{position:absolute;left:-999px;top:8px;z-index:400;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:600}.skip:focus{left:8px}
 main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 12px rgba(0,0,0,.55)}
@@ -196,7 +204,7 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <div class="bt b1 gl"><div><small>Shipping</small><h3>Free U.S. shipping over $75.</h3><p>Tracked from warehouse to your door.</p></div><div><div class="big">$75</div><div class="bar"><i class="wBar"></i></div><p class="wShip"></p></div></div>
 <div class="bt b2 gl"><small>Returns</small><div class="rw"><b class="wRet">30</b></div><p>days to change your mind.</p></div>
 <div class="bt b3 gl"><small>Delivery</small><h3 class="wEst">—</h3><p>Estimated arrival</p></div>
-<div class="bt b4 gl"><small>Checkout</small><h3>Protected by PayPal.</h3><p>Pay with your balance or linked cards.</p></div>
+<div class="bt b4 gl"><small>Checkout</small><h3>Protected by PayPal.</h3><p>PayPal, Venmo, Pay Later or card.</p></div>
 <div class="bt b5 gl"><small>Track an order</small><div class="trk"><input id="bRef" placeholder="MT-XXXXXXXX" aria-label="Order number"><button class="btn sm" onclick="$('tRef').value=$('bRef').value;go('track')">Track</button></div></div>
 </div></div></section>
 </section>
@@ -210,6 +218,7 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <div class="layout" id="cartLay"><div id="cartItems"></div><aside class="panel sum" id="cartSum"></aside></div></div></section>
 <section class="view" id="checkout"><div class="wrap"><div class="ph1"><h1>Checkout.</h1></div><div class="steps"><span>1 · Cart</span><span class="on">2 · Pay with PayPal</span><span>3 · Confirmation</span></div>
 <div class="layout"><div class="panel"><h2 style="font-size:20px;margin-bottom:10px">Pay securely</h2><p style="color:var(--mut);font-size:14px">Shipping address is collected by PayPal. U.S. addresses only.</p>
+<div class="pm"><span>PayPal</span><span>Venmo</span><span>Pay Later</span><span>Debit &amp; credit cards</span></div>
 <label class="agree"><input type="checkbox" id="agree" onchange="lockPay()"><span>I accept the <a href="#terms">Terms</a>, <a href="#returns">Return Policy</a> and <a href="#shipping">Shipping Policy</a>.</span></label>
 <div id="paypal-box" class="locked"></div><div id="coMsg"></div></div>
 <aside class="panel sum"><h2 style="font-size:19px;margin-bottom:12px">Order summary</h2><div id="coSum"></div></aside></div></div></section>
@@ -231,8 +240,10 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <p class="m" id="lm" role="alert"></p></div></div></div>
 <div id="aReset" hidden><div class="ph1"><h1>New password.</h1><p>Choose a new password for your account.</p></div><div class="box"><div class="panel"><input id="npw" type="password" placeholder="New password (6+ characters)" autocomplete="new-password" aria-label="New password" onkeydown="if(event.key==='Enter')setPw()"><button class="btn" onclick="setPw()">Update password</button><p class="m" id="rm" role="alert"></p></div></div></div>
 <div id="aApp" hidden><div class="abar"><div class="ph1" style="margin:0"><h1>Admin.</h1></div><div style="display:flex;gap:10px;align-items:center"><span class="m" id="who"></span><button class="btn ghost sm" onclick="out()">Sign out</button></div></div>
-<nav class="tabs"><button data-t="products" onclick="tab('products')">Products</button><button data-t="orders" onclick="tab('orders')">Orders</button><button data-t="settings" onclick="tab('settings')">Settings</button><button data-t="admins" onclick="tab('admins')">Admins</button></nav>
+<nav class="tabs"><button data-t="dash" onclick="tab('dash')">Dashboard</button><button data-t="products" onclick="tab('products')">Products</button><button data-t="orders" onclick="tab('orders')">Orders</button><button data-t="settings" onclick="tab('settings')">Settings</button><button data-t="admins" onclick="tab('admins')">Admins</button></nav>
+<section class="pane" id="t_dash" hidden><div class="abar"><h2>Dashboard</h2><button class="btn ghost sm" onclick="loadD()">Refresh</button></div><div id="dash"></div></section>
 <section class="pane" id="t_products" hidden><div class="abar"><h2>Products</h2><button class="btn sm" onclick="editP(-1)">New product</button></div>
+<div class="tools"><input id="pq" placeholder="Search products" oninput="renderP()" aria-label="Search products"></div>
 <div class="panel" id="pf" hidden><input type="hidden" id="f_id">
 <div class="g2"><div class="f"><label>Name</label><input id="f_name"></div><div class="f"><label>Category</label><input id="f_cat" placeholder="Audio, Charging, Smart…"></div></div>
 <div class="g2"><div class="f"><label>Price (USD)</label><input id="f_price" type="number" min="0" step="0.01"></div><div class="f"><label>Stock</label><input id="f_stock" type="number" min="0" step="1"></div></div>
@@ -242,19 +253,21 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <label class="sw" style="margin:6px 0 16px"><input type="checkbox" id="f_active"> Visible in the store</label>
 <button class="btn sm" onclick="saveP()">Save product</button> <button class="btn ghost sm" onclick="$('pf').hidden=true">Cancel</button></div>
 <div id="pl"></div></section>
-<section class="pane" id="t_orders" hidden><div class="abar"><h2>Orders</h2><button class="btn ghost sm" onclick="loadO()">Refresh</button></div><div id="ol"></div></section>
+<section class="pane" id="t_orders" hidden><div class="abar"><h2>Orders</h2><div style="display:flex;gap:8px"><button class="btn ghost sm" onclick="exportCSV()">Export CSV</button><button class="btn ghost sm" onclick="loadO()">Refresh</button></div></div>
+<div class="tools"><input id="oq" placeholder="Search order, email or product" oninput="renderO()" aria-label="Search orders"><select id="of" onchange="renderO()" aria-label="Filter by status"><option value="">All statuses</option></select></div><div id="ol"></div></section>
 <section class="pane" id="t_settings" hidden><div class="abar"><h2>Store settings</h2></div><div class="panel"><div id="a_sf"></div><button class="btn sm" style="margin-top:12px" onclick="saveS()">Save settings</button><p class="m" style="margin-top:12px">Shipping price and free-shipping threshold must match what your create-checkout function charges.</p></div></section>
 <section class="pane" id="t_admins" hidden><div class="abar"><h2>Admins</h2></div><div class="panel"><div class="g2"><input id="ae" type="email" placeholder="new.admin@example.com" aria-label="Admin email"><button class="btn sm" onclick="addA()">Grant admin access</button></div></div><div id="al"></div></section>
 </div></div></section>
 </main>
 
 <footer><div class="wrap"><div class="fg">
-<div><div class="brand" style="color:#fff"><svg class="lg" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2f6bff"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g></svg>MAISON <span>TECH</span></div><p style="max-width:300px;margin-top:12px">Technology without limits. Premium accessories shipped across the United States.</p><p>Secure payments with PayPal.</p></div>
+<div><div class="brand" style="color:#fff"><svg class="lg" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2f6bff"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g></svg>MAISON <span>TECH</span></div><p style="max-width:300px;margin-top:12px">Technology without limits. Premium accessories shipped across the United States.</p><p>Secure payments with PayPal, Venmo, Pay Later and cards.</p></div>
 <div><h4>SHOP</h4><a href="#shop">Catalog</a><a href="#about">Our story</a><a href="#favorites">Favorites</a></div>
 <div><h4>HELP</h4><a href="#track">Track order</a><a href="#shipping">Shipping</a><a href="#returns">Returns &amp; refunds</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <div><h4>LEGAL</h4><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a></div>
 </div><div class="fb">© 2026 MAISON TECH. All rights reserved.</div></div></footer>
 <button id="miniCart" class="mini-cart" onclick="go('cart')" hidden><i data-ic="bag"></i><span id="mcT"></span></button>
+<dialog id="cm"><p id="cmT"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px"><button class="btn ghost sm" id="cmN">Cancel</button><button class="btn sm" id="cmY">Confirm</button></div></dialog>
 <div id="toast" role="status"></div>
 <div class="notice-ck" id="ck" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a href="#privacy">Privacy Policy</a></span><button class="btn ghost sm" onclick="closeCk()">OK</button></div>
 
@@ -358,7 +371,7 @@ function renderProduct(id){
   ${ph.length>1?`<div class="thumbs">${ph.map((u,i)=>`<button class="${i?"":"on"}" aria-label="Photo ${i+1}" onclick="$('mainImg').src=this.querySelector('img').src;document.querySelectorAll('.thumbs button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}</div>
   <div><div class="pc">${esc(p.category||"Technology")}</div><h1>${esc(p.name)}</h1><div class="price">${money(p.price)}</div><p>${esc(p.description||"A product selected by MAISON TECH.")}</p>
   <p>${Number(p.stock)>0?`In stock. Estimated delivery: ${STORE.sMin}–${STORE.sMax} business days.`:"Currently out of stock."}</p>
-  <p style="font-size:13px">Pay with PayPal · <a style="color:var(--acc);cursor:pointer" href="#returns">${STORE.ret}-day returns</a> · <a style="color:var(--acc);cursor:pointer" href="#shipping">Shipping info</a></p>
+  <p style="font-size:13px">Pay with PayPal, Venmo or card · <a style="color:var(--acc);cursor:pointer" href="#returns">${STORE.ret}-day returns</a> · <a style="color:var(--acc);cursor:pointer" href="#shipping">Shipping info</a></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn" onclick="addCart(decodeURIComponent('${q}'))">Add to cart</button><button class="btn ghost" onclick="toggleFav(decodeURIComponent('${q}'))">Favorite</button></div></div></div>`;
   ld(p);
 }
@@ -396,15 +409,16 @@ function renderCart(){
     return `<article class="item"><div class="th">${im?`<img src="${esc(im)}" alt="">`:"MT"}</div><div><small>${esc(p.category||"")}</small><strong>${esc(p.name)}</strong><small>${money(p.price)} each</small></div>
     <div class="qty"><button aria-label="Decrease" onclick="chQty(decodeURIComponent('${id}'),-1)">${IC.minus}</button><strong>${qty}</strong><button aria-label="Increase" onclick="chQty(decodeURIComponent('${id}'),1)">${IC.plus}</button></div>
     <div class="lt">${money(p.price*qty)}</div><button class="x" aria-label="Remove" onclick="chQty(decodeURIComponent('${id}'),-999)">${IC.x}</button></article>`}).join("");
-  $("cartSum").innerHTML=`<h2 style="font-size:19px;margin-bottom:12px">Order summary</h2>${totalsHTML(t)}<button class="btn" style="width:100%;margin-top:18px" onclick="go('checkout')">Checkout</button><button class="link" style="margin-top:12px" onclick="go('shop')">← Continue shopping</button>`;
+  $("cartSum").innerHTML=`<h2 style="font-size:19px;margin-bottom:12px">Order summary</h2>${totalsHTML(t)}<button class="btn" style="width:100%;margin-top:18px" onclick="go('checkout')">Checkout</button><button class="link" style="margin-top:12px" onclick="go('shop')">← Continue shopping</button><div id="ppMsg" style="margin-top:14px;font-size:13px"></div>`;ppMsg(t.total);
 }
 
 /* ===== PAYPAL ===== */
 let sdkPromise=null,rendered=false;
+function ppMsg(a){const e=$("ppMsg");if(!e||!window.paypal||!window.paypal.Messages)return;try{window.paypal.Messages({amount:a,style:{layout:"text",logo:{type:"inline"},text:{color:"white"}}}).render("#ppMsg")}catch(x){}}
 function loadSdk(){
   if(window.paypal)return Promise.resolve();if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((ok,ko)=>{const s=document.createElement("script");
-    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&components=buttons&currency=USD&intent=capture&enable-funding=card`;
+    s.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&components=buttons,messages&currency=USD&intent=capture&enable-funding=venmo,paylater,card`;
     s.onload=ok;s.onerror=()=>{sdkPromise=null;ko(new Error("PayPal could not be loaded."))};document.head.appendChild(s)});
   return sdkPromise;
 }
@@ -479,7 +493,7 @@ function renderFaq(){const S=STORE;
   $("faqBox").innerHTML=[
     ["How long does delivery take?",`Orders are processed in ${S.pMin}–${S.pMax} business days, then delivered in ${S.sMin}–${S.sMax} business days.`],
     ["How much is shipping?",`${money(SHIP)}, free on orders of ${money(FREE)} or more.`],
-    ["Which payment method do you accept?","PayPal only. You can pay with your PayPal balance or the cards linked to your PayPal account."],
+    ["Which payment methods do you accept?","Everything goes through PayPal: your PayPal balance, Venmo, Pay Later (pay in installments, when eligible) and debit or credit cards. No PayPal account is required to pay by card."],
     ["Do you ship outside the United States?","Not at the moment. U.S. addresses only."],
     ["How do I track my order?","Open Track order and enter your order number and PayPal email. The tracking number appears once your order ships."],
     ["Can I return an item?",`Yes, within ${S.ret} days of delivery. See Returns &amp; Refunds.`],
@@ -487,7 +501,7 @@ function renderFaq(){const S=STORE;
   ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
 
 /* ===== ADMIN (access enforced by database policies: is_admin) ===== */
-const say=m=>toast(m);let curTab="products",recovering=false;
+const say=m=>toast(m);let curTab="dash",recovering=false;
 function setAdmin(v){$("adminBtn").classList.toggle("on",!!v)}
 async function checkAdmin(){try{const{data:{session}}=await db.auth.getSession();if(!session)return setAdmin(false);const{data}=await db.rpc("is_admin");setAdmin(!!data)}catch(e){}}
 const REDIR=location.protocol.startsWith("http")?location.origin+location.pathname:undefined;
@@ -531,16 +545,19 @@ db.auth.onAuthStateChange(e=>{
   if(e!=="SIGNED_IN"&&e!=="SIGNED_OUT")return;
   setTimeout(()=>{let f=null;try{f=sessionStorage.getItem("mt_adm")}catch{}
     if(e==="SIGNED_IN"&&f){try{sessionStorage.removeItem("mt_adm")}catch{}go("admin")}else if($("admin").classList.contains("active"))boot();else checkAdmin()},0)});
-const LOAD={products:()=>loadP(),orders:()=>loadO(),settings:()=>loadS(),admins:()=>loadA()};
+const LOAD={dash:()=>loadD(),products:()=>loadP(),orders:()=>loadO(),settings:()=>loadS(),admins:()=>loadA()};
 function tab(n){curTab=n;document.querySelectorAll("#admin .pane").forEach(p=>p.hidden=p.id!=="t_"+n);document.querySelectorAll("#admin .tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===n));LOAD[n]()}
-let P=[];
-async function loadP(){const{data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error)return say(error.message);P=data||[];
-  $("pl").innerHTML=P.length?P.map((p,i)=>{const im=safeImg((Array.isArray(p.image_urls)&&p.image_urls[0])||p.image_url||"");
-  return `<div class="r"><div class="th">${im?`<img src="${esc(im)}" alt="">`:"MT"}</div><div class="g"><b>${esc(p.name)}</b><small>${esc(p.category||"")} · ${money(p.price)} · stock ${Number(p.stock)}</small></div>
-  <label class="sw"><input type="checkbox" ${p.active?"checked":""} onchange="tog(${i},this.checked)"> Live</label><button class="btn ghost sm" onclick="editP(${i})">Edit</button><button class="btn ghost sm" onclick="delP(${i})">Delete</button></div>`}).join(""):'<p class="m">No products yet.</p>'}
+function askConfirm(msg){return new Promise(r=>{const d=$("cm");$("cmT").textContent=msg;const done=v=>{d.close();r(v)};$("cmY").onclick=()=>done(true);$("cmN").onclick=()=>done(false);d.oncancel=()=>r(false);d.showModal()})}
+let P=[],OV=[];
+async function loadP(){const{data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error)return say(error.message);P=data||[];renderP()}
+function renderP(){const q=($("pq").value||"").toLowerCase().trim();
+  const l=P.map((p,i)=>[p,i]).filter(([p])=>[p.name,p.category,p.description].join(" ").toLowerCase().includes(q));
+  $("pl").innerHTML=l.length?l.map(([p,i])=>{const im=safeImg((Array.isArray(p.image_urls)&&p.image_urls[0])||p.image_url||""),st=Number(p.stock);
+  return `<div class="r"><div class="th">${im?`<img src="${esc(im)}" alt="">`:"MT"}</div><div class="g"><b>${esc(p.name)}${st<=0?'<span class="pill warn">Sold out</span>':st<=5?'<span class="pill warn">Low stock</span>':""}${p.active?"":'<span class="pill">Hidden</span>'}</b><small>${esc(p.category||"")} · ${money(p.price)} · stock ${st}</small></div>
+  <label class="sw"><input type="checkbox" ${p.active?"checked":""} onchange="tog(${i},this.checked)"> Live</label><button class="btn ghost sm" onclick="editP(${i})">Edit</button><button class="btn ghost sm" onclick="editP(${i},true)">Duplicate</button><button class="btn ghost sm" onclick="delP(${i})">Delete</button></div>`}).join(""):'<p class="m">No products match.</p>'}
 async function tog(i,v){const{error}=await db.from("products").update({active:v}).eq("id",P[i].id);say(error?error.message:"Saved")}
-function editP(i){const p=i<0?{active:true,stock:0}:P[i];$("pf").hidden=false;$("f_id").value=p.id||"";$("f_name").value=p.name||"";$("f_cat").value=p.category||"";$("f_price").value=p.price??"";$("f_stock").value=p.stock??0;$("f_desc").value=p.description||"";$("f_active").checked=!!p.active;
-  $("f_imgs").value=(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:[p.image_url].filter(Boolean)).join("\n");$("f_file").value="";$("pf").scrollIntoView({behavior:"smooth"})}
+function editP(i,dup){const p=i<0?{active:true,stock:0}:P[i];$("pf").hidden=false;$("f_id").value=p.id||"";$("f_name").value=p.name||"";$("f_cat").value=p.category||"";$("f_price").value=p.price??"";$("f_stock").value=p.stock??0;$("f_desc").value=p.description||"";$("f_active").checked=!!p.active;
+  $("f_imgs").value=(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:[p.image_url].filter(Boolean)).join("\n");$("f_file").value="";if(dup){$("f_id").value="";$("f_name").value=(p.name||"")+" (copy)";$("f_active").checked=false}$("pf").scrollIntoView({behavior:"smooth"})}
 async function saveP(){
   const name=$("f_name").value.trim(),price=Number($("f_price").value),stock=parseInt($("f_stock").value,10);
   if(!name)return say("Enter a product name.");if(!Number.isFinite(price)||price<0)return say("Enter a valid price.");if(!Number.isInteger(stock)||stock<0)return say("Enter a valid stock.");
@@ -550,14 +567,36 @@ async function saveP(){
   const row={name,category:$("f_cat").value.trim()||null,description:$("f_desc").value.trim()||null,price,stock,active:$("f_active").checked,image_url:urls[0]||null,image_urls:urls};
   const id=$("f_id").value,{error}=await(id?db.from("products").update(row).eq("id",id):db.from("products").insert(row));
   if(error)return say(error.message);say("Product saved");$("pf").hidden=true;loadP();loadProducts()}
-async function delP(i){if(!confirm("Delete "+P[i].name+"? This can't be undone."))return;const{error}=await db.from("products").delete().eq("id",P[i].id);say(error?error.message:"Deleted");loadP();loadProducts()}
+async function delP(i){if(!await askConfirm("Delete "+P[i].name+"? This can't be undone."))return;const{error}=await db.from("products").delete().eq("id",P[i].id);say(error?error.message:"Deleted");loadP();loadProducts()}
 const ST=["paid","processing","shipped","delivered","cancelled","refunded"],CA=["","USPS","UPS","FedEx","DHL"];let O=[];
-async function loadO(){const{data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(200);if(error)return say(error.message);O=data||[];
-  $("ol").innerHTML=O.length?O.map((o,i)=>`<div class="panel"><div class="top"><b>${esc(o.reference)}</b><small>${esc(o.created_at?new Date(o.created_at).toLocaleString():"")} · ${esc(o.email||o.payer_email||o.customer_email||"")}${o.total!=null?" · "+money(o.total):""}</small></div>
-  <small>${(Array.isArray(o.items)?o.items:[]).map(x=>Number(x.qty)+" × "+esc(x.name)).join(", ")}</small>
+async function fetchOrders(){const{data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(1000);if(error){say(error.message);return false}O=data||[];return true}
+const oMail=o=>o.email||o.payer_email||o.customer_email||"",oItems=o=>Array.isArray(o.items)?o.items:[];
+async function loadO(){if(!await fetchOrders())return;const cur=$("of").value,c={};O.forEach(o=>c[o.status]=(c[o.status]||0)+1);
+  $("of").innerHTML='<option value="">All statuses ('+O.length+')</option>'+ST.map(x=>`<option value="${x}">${x} (${c[x]||0})</option>`).join("");$("of").value=cur;renderO()}
+function renderO(){const q=($("oq").value||"").toLowerCase().trim(),f=$("of").value;
+  OV=O.filter(o=>(!f||o.status===f)&&[o.reference,oMail(o),oItems(o).map(x=>x.name).join(" ")].join(" ").toLowerCase().includes(q));
+  $("ol").innerHTML=OV.length?OV.map((o,i)=>`<div class="panel"><div class="top"><b>${esc(o.reference)}<span class="pill ${["delivered"].includes(o.status)?"ok":["cancelled","refunded"].includes(o.status)?"warn":""}">${esc(o.status)}</span></b><small>${esc(o.created_at?new Date(o.created_at).toLocaleString():"")} · ${esc(oMail(o))}${o.total!=null?" · "+money(o.total):""}</small></div>
+  <small>${oItems(o).map(x=>Number(x.qty)+" × "+esc(x.name)).join(", ")}</small>
   <div class="fr"><select id="os${i}" aria-label="Status">${ST.map(x=>`<option ${x===o.status?"selected":""}>${x}</option>`).join("")}</select><select id="oc${i}" aria-label="Carrier">${CA.map(c=>`<option value="${c}" ${c===(o.carrier||"")?"selected":""}>${c||"Carrier"}</option>`).join("")}</select>
-  <input id="ot${i}" placeholder="Tracking number" value="${esc(o.tracking_number||"")}"><button class="btn sm" onclick="saveO(${i})">Save</button></div></div>`).join(""):'<p class="m">No orders yet.</p>'}
-async function saveO(i){const{error}=await db.from("orders").update({status:$("os"+i).value,carrier:$("oc"+i).value||null,tracking_number:$("ot"+i).value.trim()||null}).eq("id",O[i].id);say(error?error.message:"Order updated")}
+  <input id="ot${i}" placeholder="Tracking number" value="${esc(o.tracking_number||"")}"><button class="btn sm" onclick="saveO(${i})">Save</button></div></div>`).join(""):'<p class="m">No orders match.</p>'}
+async function saveO(i){const o=OV[i],row={status:$("os"+i).value,carrier:$("oc"+i).value||null,tracking_number:$("ot"+i).value.trim()||null};
+  const{error}=await db.from("orders").update(row).eq("id",o.id);if(!error)Object.assign(o,row);say(error?error.message:"Order updated")}
+function exportCSV(){const rows=[["reference","date","email","total","status","carrier","tracking","items"]];
+  OV.forEach(o=>rows.push([o.reference,o.created_at,oMail(o),o.total??"",o.status,o.carrier||"",o.tracking_number||"",oItems(o).map(x=>x.qty+"x "+x.name).join("; ")]));
+  const csv=rows.map(r=>r.map(v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="orders-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(a.href)}
+/* dashboard */
+async function loadD(){
+  const[ok,pr]=await Promise.all([fetchOrders(),db.from("products").select("id,name,stock,active")]);if(!ok)return;
+  const prods=pr.data||[],live=O.filter(o=>!["cancelled","refunded"].includes(o.status)),sum=a=>a.reduce((s,o)=>s+Number(o.total||0),0);
+  const todo=O.filter(o=>["paid","processing"].includes(o.status)),low=prods.filter(p=>p.active&&Number(p.stock)<=5).sort((a,b)=>a.stock-b.stock);
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);return d});
+  const per=days.map(d=>{const e=new Date(d);e.setDate(e.getDate()+1);return sum(live.filter(o=>{const t=new Date(o.created_at);return t>=d&&t<e}))}),mx=Math.max(...per,1);
+  const k=(l,v)=>`<div class="panel kpi"><small>${l}</small><strong>${v}</strong></div>`;
+  $("dash").innerHTML=`<div class="kpis">${k("Revenue",money(sum(live)))}${k("Orders",live.length)}${k("To ship",todo.length)}${k("Avg. order",money(live.length?sum(live)/live.length:0))}</div>
+  <div class="panel"><b>Revenue, last 14 days</b><div class="chart">${per.map((v,i)=>`<i style="height:${Math.max(2,v/mx*100)}%" title="${esc(days[i].toLocaleDateString("en-US",{month:"short",day:"numeric"}))}: ${money(v)}"></i>`).join("")}</div></div>
+  <div class="two"><div class="panel"><b>Orders to ship</b>${todo.length?todo.slice(0,6).map(o=>`<div class="mini"><span>${esc(o.reference)}</span><span>${o.total!=null?money(o.total):""}</span></div>`).join(""):'<p class="m" style="margin-top:8px">Nothing waiting.</p>'}<button class="link" style="margin-top:10px" onclick="$('of').value='paid';tab('orders')">Open orders →</button></div>
+  <div class="panel"><b>Low stock</b>${low.length?low.slice(0,6).map(p=>`<div class="mini"><span>${esc(p.name)}</span><span class="pill warn">${Number(p.stock)} left</span></div>`).join(""):'<p class="m" style="margin-top:8px">All good.</p>'}<button class="link" style="margin-top:10px" onclick="tab('products')">Open products →</button></div></div>`}
 const SF=[["announcement","Announcement bar text","text"],["contact_email","Contact email","email"],["address","Business address","text"],["ship_price","Shipping price (USD)","number"],["free_from","Free shipping from (USD)","number"],["process_min","Processing days, min","number"],["process_max","Processing days, max","number"],["ship_min","Delivery days, min","number"],["ship_max","Delivery days, max","number"],["return_days","Return window (days)","number"]];
 async function loadS(){const{data}=await db.from("store_settings").select("*").eq("id",1).maybeSingle();const s=data||{};
   $("a_sf").innerHTML=SF.map(([k,l,t])=>`<div class="f"><label>${l}</label><input id="s_${k}" type="${t}" step="any" value="${esc(s[k]??"")}"></div>`).join("")}
@@ -566,7 +605,7 @@ async function saveS(){const row={id:1,updated_at:new Date().toISOString()};SF.f
 async function loadA(){const{data,error}=await db.from("admins").select("email").order("email");if(error)return say(error.message);
   $("al").innerHTML=(data||[]).map(a=>`<div class="r"><div class="g"><b>${esc(a.email)}</b></div><button class="btn ghost sm" data-e="${esc(a.email)}" onclick="delA(this.dataset.e)">Remove</button></div>`).join("")}
 async function addA(){const e=$("ae").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e))return say("Enter a valid email.");const{error}=await db.from("admins").insert({email:e});if(error)return say(error.message);$("ae").value="";say("Admin access granted");loadA()}
-async function delA(e){if(e===$("who").textContent.toLowerCase())return say("You can't remove your own access.");if(!confirm("Remove admin access for "+e+"?"))return;const{error}=await db.from("admins").delete().eq("email",e);say(error?error.message:"Access removed");loadA()}
+async function delA(e){if(e===$("who").textContent.toLowerCase())return say("You can't remove your own access.");if(!await askConfirm("Remove admin access for "+e+"?"))return;const{error}=await db.from("admins").delete().eq("email",e);say(error?error.message:"Access removed");loadA()}
 
 /* ===== WIDGETS & SETTINGS ===== */
 function addBiz(n){const d=new Date();let c=0;while(c<n){d.setDate(d.getDate()+1);if(d.getDay()%6)c++}return d}
@@ -588,7 +627,7 @@ async function start(){await loadSettings();walk();
 $("announce").innerHTML=`<b>Free U.S. shipping</b> on orders over ${money(FREE)} · Secure checkout with PayPal · ${STORE.ret}-day returns`;
 $("cMail").href="mailto:"+STORE.email;$("cMail").textContent=STORE.email;$("cAddr").textContent=STORE.legalName+" · "+STORE.address;
 try{if(!localStorage.getItem("mt_ck"))$("ck").hidden=false}catch{}
-if(window.ANN)$("announce").textContent=window.ANN;checkAdmin();route();count();loadProducts()}
+if(window.ANN)$("announce").textContent=window.ANN;checkAdmin();route();count();loadProducts();if(!PAYPAL_CLIENT_ID.startsWith("YOUR_"))loadSdk().then(()=>renderCart()).catch(()=>{})}
 start();
 </script>
 </body>
