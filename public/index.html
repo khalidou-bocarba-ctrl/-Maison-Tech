@@ -162,6 +162,7 @@ dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)
 @media(max-width:650px){#admin .kpis{grid-template-columns:1fr 1fr}#admin .two{grid-template-columns:1fr}}
 /* a11y, skeletons, text on photos */
 .skip{position:absolute;left:-999px;top:8px;z-index:400;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:600}.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 12px rgba(0,0,0,.55)}
 .sk{background:linear-gradient(90deg,var(--bg2) 25%,rgba(140,175,255,.14) 50%,var(--bg2) 75%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:8px}
 .sk.l1{height:14px;width:60%;margin:14px 2px 8px}.sk.l2{height:14px;width:35%;margin:0 2px}.dimg.sk{min-height:380px}
@@ -169,16 +170,17 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 </style>
 </head>
 <body>
-<button class="skip" onclick="$('main').focus()">Skip to content</button>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><div style="padding:16px;text-align:center;background:#1d2740">JavaScript is required to use this store.</div></noscript>
 <div class="announce" id="announce"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="MAISON TECH home"><svg class="lg" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#0a9cff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg1)"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="15" cy="19" r="4.5"/><circle cx="32" cy="38" r="4.5"/><circle cx="49" cy="19" r="4.5"/></g><circle cx="32" cy="38" r="9" fill="none" stroke="#fff" stroke-opacity=".35"/></svg>MAISON <span>TECH</span></a>
-<nav class="links" id="links"><button data-v="home" onclick="go('home')">Home</button><button data-v="shop" onclick="go('shop')">Shop</button><button data-v="track" onclick="go('track')">Track order</button><button data-v="faq" onclick="go('faq')">FAQ</button><button data-v="about" onclick="go('about')">About</button><button data-v="contact" onclick="go('contact')">Contact</button></nav>
+<nav class="links" id="links" aria-label="Primary navigation"><button type="button" data-v="home" onclick="go('home')">Home</button><button type="button" data-v="shop" onclick="go('shop')">Shop</button><button type="button" data-v="track" onclick="go('track')">Track order</button><button type="button" data-v="faq" onclick="go('faq')">FAQ</button><button type="button" data-v="about" onclick="go('about')">About</button><button type="button" data-v="contact" onclick="go('contact')">Contact</button></nav>
 <div class="acts">
-<button class="ic" id="adminBtn" onclick="go('admin')" aria-label="Admin"><i data-ic="shield"></i></button>
-<button class="ic" onclick="go('favorites')" aria-label="Favorites"><i data-ic="heart"></i><span class="badge" id="favN" hidden>0</span></button>
-<button class="ic" onclick="go('cart')" aria-label="Cart"><i data-ic="bag"></i><span class="badge" id="cartN" hidden>0</span></button>
-<button class="ic burger" id="burger" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><i data-ic="menu"></i></button>
+<button type="button" class="ic" id="adminBtn" onclick="go('admin')" aria-label="Admin"><i data-ic="shield"></i></button>
+<button type="button" class="ic" onclick="go('favorites')" aria-label="Favorites"><i data-ic="heart"></i><span class="badge" id="favN" hidden>0</span></button>
+<button type="button" class="ic" onclick="go('cart')" aria-label="Cart"><i data-ic="bag"></i><span class="badge" id="cartN" hidden>0</span></button>
+<button type="button" class="ic burger" id="burger" aria-label="Menu" aria-controls="links" aria-expanded="false" onclick="toggleMenu()"><i data-ic="menu"></i></button>
 </div></div></header>
 
 <main id="main" tabindex="-1">
@@ -197,7 +199,7 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <div class="trust"><div><strong>Free U.S. shipping</strong>On orders over $75</div><div><strong>Secure payment</strong>Powered by PayPal</div><div><strong>30-day returns</strong>Hassle-free</div></div>
 <section class="s"><div class="wrap"><div class="head"><div><h2>Shop by category.</h2><p>Find the right piece for your setup.</p></div></div>
 <div class="cats"><button class="cat" onclick="cat('audio')"><em><i data-ic="audio"></i></em><strong>Audio</strong><small>Sound, refined</small></button><button class="cat" onclick="cat('charg')"><em><i data-ic="bolt"></i></em><strong>Charging</strong><small>Power, simplified</small></button><button class="cat" onclick="cat('smart')"><em><i data-ic="smart"></i></em><strong>Smart</strong><small>Home &amp; wearables</small></button><button class="cat" onclick="cat('')"><em><i data-ic="grid"></i></em><strong>All products</strong><small>Browse everything</small></button></div></div></section>
-<section class="s" style="padding-top:0"><div class="wrap"><div class="head"><div><h2>Featured.</h2><p>The latest arrivals.</p></div><button class="link" onclick="go('shop')">View all →</button></div><div class="pgrid" id="homeP"><div class="empty">Loading…</div></div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><div class="head"><div><h2>Featured.</h2><p>The latest arrivals.</p></div><button type="button" class="link" onclick="go('shop')">View all →</button></div><div class="pgrid" id="homeP" aria-live="polite"><div class="empty">Loading…</div></div></div></section>
 <section class="s" style="padding-top:0"><div class="wrap"><div class="banner"><div><h2>Free shipping over $75.</h2><p>Tracked delivery and a 30-day return window on every order.</p><button class="btn" onclick="go('shop')">Start shopping</button></div></div></div></section>
 <section class="s" style="padding-top:0"><div class="wrap"><div class="head"><div><h2>Made for details.</h2><p>Everything you need to shop with confidence.</p></div></div>
 <div class="bento">
@@ -211,8 +213,8 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 
 <section class="view" id="shop"><div class="wrap"><div class="ph1"><h1>Shop.</h1><p>Everything in the collection.</p></div>
 <div class="tools"><input id="q" placeholder="Search products" oninput="renderShop()" aria-label="Search"><select id="cf" onchange="renderShop()" aria-label="Category"></select><select id="sf" onchange="renderShop()" aria-label="Sort"><option value="">Newest</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option><option value="n">Name</option></select></div>
-<div class="pgrid" id="shopP"></div></div></section>
-<section class="view" id="favorites"><div class="wrap"><div class="ph1"><h1>Favorites.</h1></div><div class="pgrid" id="favP"></div></div></section>
+<div class="pgrid" id="shopP" aria-live="polite"></div></div></section>
+<section class="view" id="favorites"><div class="wrap"><div class="ph1"><h1>Favorites.</h1></div><div class="pgrid" id="favP" aria-live="polite"></div></div></section>
 <section class="view" id="product"><div class="wrap"><button class="link" onclick="go('shop')" style="margin-bottom:20px">← Back to shop</button><div id="detail"></div></div></section>
 <section class="view" id="cart"><div class="wrap"><div class="ph1"><h1>Your cart.</h1></div><div class="steps"><span class="on">1 · Cart</span><span>2 · Pay with PayPal</span><span>3 · Confirmation</span></div>
 <div class="layout" id="cartLay"><div id="cartItems"></div><aside class="panel sum" id="cartSum"></aside></div></div></section>
@@ -224,7 +226,7 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <aside class="panel sum"><h2 style="font-size:19px;margin-bottom:12px">Order summary</h2><div id="coSum"></div></aside></div></div></section>
 <section class="view" id="confirmation"><div class="wrap"><div class="steps"><span>1 · Cart</span><span>2 · Pay with PayPal</span><span class="on">3 · Confirmation</span></div><div id="confBox"></div></div></section>
 <section class="view" id="track"><div class="wrap"><div class="ph1"><h1>Track your order.</h1><p>Enter the order number and the PayPal email used at checkout.</p></div>
-<div class="panel" style="max-width:520px"><div class="field"><label>Order number</label><input id="tRef" placeholder="MT-XXXXXXXX" autocomplete="off"></div><div class="field"><label>Email</label><input id="tMail" type="email" placeholder="you@example.com" autocomplete="email"></div><button class="btn" id="tBtn" onclick="trackOrder()">Track order</button><div id="tRes" style="margin-top:22px"></div></div></div></section>
+<div class="panel" style="max-width:520px"><div class="field"><label for="tRef">Order number</label><input id="tRef" placeholder="MT-XXXXXXXX" autocomplete="off"></div><div class="field"><label for="tMail">Email</label><input id="tMail" type="email" placeholder="you@example.com" autocomplete="email"></div><button type="button" class="btn" id="tBtn" onclick="trackOrder()">Track order</button><div id="tRes" style="margin-top:22px" role="status" aria-live="polite"></div></div></div></section>
 <section class="view" id="faq"><div class="wrap"><div class="ph1"><h1>Questions.</h1></div><div id="faqBox"></div></div></section>
 <section class="view" id="shipping"><div class="wrap"><div class="prose" id="shippingBox"></div></div></section>
 <section class="view" id="returns"><div class="wrap"><div class="prose" id="returnsBox"></div></div></section>
@@ -266,10 +268,10 @@ main:focus{outline:none}.pn a:hover{color:var(--acc)}.bt,.cat{text-shadow:0 1px 
 <div><h4>HELP</h4><a href="#track">Track order</a><a href="#shipping">Shipping</a><a href="#returns">Returns &amp; refunds</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <div><h4>LEGAL</h4><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a></div>
 </div><div class="fb">© 2026 MAISON TECH. All rights reserved.</div></div></footer>
-<button id="miniCart" class="mini-cart" onclick="go('cart')" hidden><i data-ic="bag"></i><span id="mcT"></span></button>
-<dialog id="cm"><p id="cmT"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px"><button class="btn ghost sm" id="cmN">Cancel</button><button class="btn sm" id="cmY">Confirm</button></div></dialog>
+<button type="button" id="miniCart" class="mini-cart" onclick="go('cart')" hidden><i data-ic="bag"></i><span id="mcT"></span></button>
+<dialog id="cm" aria-labelledby="cmT"><p id="cmT"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px"><button type="button" class="btn ghost sm" id="cmN">Cancel</button><button type="button" class="btn sm" id="cmY">Confirm</button></div></dialog>
 <div id="toast" role="status"></div>
-<div class="notice-ck" id="ck" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a href="#privacy">Privacy Policy</a></span><button class="btn ghost sm" onclick="closeCk()">OK</button></div>
+<aside class="notice-ck" id="ck" role="region" aria-label="Privacy notice" hidden><span>We only use essential browser storage for your cart and favorites. No ad trackers. <a href="#privacy">Privacy Policy</a></span><button type="button" class="btn ghost sm" onclick="closeCk()">OK</button></aside>
 
 <script>
 "use strict";
@@ -305,7 +307,8 @@ const IC={heart:svg(HEART),heartF:svg(HEART,"currentColor"),bag:svg('<path d="M6
  audio:svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),bolt:svg('<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>'),
  smart:svg('<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/>'),grid:svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>')};
 document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=IC[e.dataset.ic]);
-function toggleMenu(){const o=$("links").classList.toggle("open");$("burger").innerHTML=o?IC.x:IC.menu;$("burger").setAttribute("aria-expanded",o)}
+function toggleMenu(){const o=$("links").classList.toggle("open");$("burger").innerHTML=o?IC.x:IC.menu;$("burger").setAttribute("aria-expanded",String(o))}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("links").classList.contains("open")){toggleMenu();$("burger").focus()}});
 
 /* ===== NAVIGATION ===== */
 const LEGAL=["shipping","returns","privacy","terms"];
@@ -321,7 +324,7 @@ function route(){const raw=location.hash.slice(1);if(raw.includes("="))return;co
   show(id,pid?decodeURIComponent(pid):undefined)}
 function show(id,pid){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");$("links").classList.remove("open");$("burger").innerHTML=IC.menu;$("burger").setAttribute("aria-expanded","false");
-  document.querySelectorAll(".links button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+  document.querySelectorAll(".links button").forEach(b=>{const active=b.dataset.v===id;b.classList.toggle("on",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   scrollTo({top:0});setTimeout(widgets,0);
   if(id==="product"){renderProduct(pid);const p=products.find(x=>x.id===pid);seo(p?p.name:"Product",p?String(p.description||"").slice(0,155):"")}else{const m=PAGES[id];seo(m&&m[0],m&&m[1]);ld(null)}
   if(id==="shop")renderShop();if(id==="favorites")renderFav();if(id==="cart")renderCart();if(id==="checkout")renderCheckout();if(id==="faq")renderFaq();if(id==="admin")boot();if(LEGAL.includes(id))$(id+"Box").innerHTML=legal(id);
